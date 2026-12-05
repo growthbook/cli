@@ -17,6 +17,7 @@ const (
 	PutEventWebhookPayloadTypeJSON    PutEventWebhookPayloadType = "json"
 	PutEventWebhookPayloadTypeSlack   PutEventWebhookPayloadType = "slack"
 	PutEventWebhookPayloadTypeDiscord PutEventWebhookPayloadType = "discord"
+	PutEventWebhookPayloadTypeDatadog PutEventWebhookPayloadType = "datadog"
 )
 
 func (e PutEventWebhookPayloadType) ToPointer() *PutEventWebhookPayloadType {
@@ -35,6 +36,8 @@ func (e *PutEventWebhookPayloadType) UnmarshalJSON(data []byte) error {
 	case "slack":
 		fallthrough
 	case "discord":
+		fallthrough
+	case "datadog":
 		*e = PutEventWebhookPayloadType(v)
 		return nil
 	default:
@@ -71,19 +74,34 @@ func (e *PutEventWebhookMethod) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type PutEventWebhookDatadog struct {
+	// The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.
+	Service *string `json:"service,omitzero"`
+}
+
+func (p *PutEventWebhookDatadog) GetService() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Service
+}
+
 type PutEventWebhookRequestBody struct {
-	Events       []string                    `json:"events,omitzero"`
-	Projects     []string                    `json:"projects,omitzero"`
-	Tags         []string                    `json:"tags,omitzero"`
-	Environments []string                    `json:"environments,omitzero"`
-	URL          *string                     `json:"url,omitzero"`
-	Name         *string                     `json:"name,omitzero"`
-	Enabled      *bool                       `json:"enabled,omitzero"`
-	PayloadType  *PutEventWebhookPayloadType `json:"payloadType,omitzero"`
-	Method       *PutEventWebhookMethod      `json:"method,omitzero"`
-	Headers      map[string]string           `json:"headers,omitzero"`
+	// Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports.
+	Events       []string `json:"events,omitzero"`
+	Projects     []string `json:"projects,omitzero"`
+	Tags         []string `json:"tags,omitzero"`
+	Environments []string `json:"environments,omitzero"`
+	// Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`.
+	URL         *string                     `json:"url,omitzero"`
+	Name        *string                     `json:"name,omitzero"`
+	Enabled     *bool                       `json:"enabled,omitzero"`
+	PayloadType *PutEventWebhookPayloadType `json:"payloadType,omitzero"`
+	Method      *PutEventWebhookMethod      `json:"method,omitzero"`
+	Headers     map[string]string           `json:"headers,omitzero"`
 	// Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.
 	TimeoutSeconds optionalnullable.OptionalNullable[int64] `json:"timeoutSeconds,omitzero"`
+	Datadog        *PutEventWebhookDatadog                  `json:"datadog,omitzero"`
 }
 
 func (p PutEventWebhookRequestBody) MarshalJSON() ([]byte, error) {
@@ -172,6 +190,13 @@ func (p *PutEventWebhookRequestBody) GetTimeoutSeconds() optionalnullable.Option
 		return nil
 	}
 	return p.TimeoutSeconds
+}
+
+func (p *PutEventWebhookRequestBody) GetDatadog() *PutEventWebhookDatadog {
+	if p == nil {
+		return nil
+	}
+	return p.Datadog
 }
 
 type PutEventWebhookRequest struct {

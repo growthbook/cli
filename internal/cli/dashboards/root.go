@@ -44,6 +44,30 @@ func InitDashboardsRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initGetDashboardDraftCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initUpdateDashboardDraftCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initAddDashboardDraftBlockCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initReplaceDashboardDraftBlockCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initRemoveDashboardDraftBlockCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initPublishDashboardDraftCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
 	if err := initListForExperimentCmd(DashboardsCmd); err != nil {
 		return err
 	}

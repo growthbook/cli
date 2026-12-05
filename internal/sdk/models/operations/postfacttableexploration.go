@@ -645,8 +645,10 @@ func (p *PostFactTableExplorationDateRangeRequest) GetEndDate() optionalnullable
 type PostFactTableExplorationShowAsRequest string
 
 const (
-	PostFactTableExplorationShowAsRequestTotal   PostFactTableExplorationShowAsRequest = "total"
-	PostFactTableExplorationShowAsRequestPerUnit PostFactTableExplorationShowAsRequest = "per_unit"
+	PostFactTableExplorationShowAsRequestTotal               PostFactTableExplorationShowAsRequest = "total"
+	PostFactTableExplorationShowAsRequestPerUnit             PostFactTableExplorationShowAsRequest = "per_unit"
+	PostFactTableExplorationShowAsRequestPercentOfPopulation PostFactTableExplorationShowAsRequest = "percent_of_population"
+	PostFactTableExplorationShowAsRequestPerPopulationMember PostFactTableExplorationShowAsRequest = "per_population_member"
 )
 
 func (e PostFactTableExplorationShowAsRequest) ToPointer() *PostFactTableExplorationShowAsRequest {
@@ -661,6 +663,10 @@ func (e *PostFactTableExplorationShowAsRequest) UnmarshalJSON(data []byte) error
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = PostFactTableExplorationShowAsRequest(v)
 		return nil
 	default:
@@ -673,6 +679,8 @@ type PostFactTableExplorationChartSettingsRequest struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostFactTableExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -694,6 +702,13 @@ func (p *PostFactTableExplorationChartSettingsRequest) GetAnchorYAxisToZero() *b
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostFactTableExplorationChartSettingsRequest) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type PostFactTableExplorationRowFilterOperatorRequest string
@@ -2039,8 +2054,10 @@ func (p *PostFactTableExplorationDateRangeResponse) GetEndDate() optionalnullabl
 type PostFactTableExplorationShowAsResponse string
 
 const (
-	PostFactTableExplorationShowAsResponseTotal   PostFactTableExplorationShowAsResponse = "total"
-	PostFactTableExplorationShowAsResponsePerUnit PostFactTableExplorationShowAsResponse = "per_unit"
+	PostFactTableExplorationShowAsResponseTotal               PostFactTableExplorationShowAsResponse = "total"
+	PostFactTableExplorationShowAsResponsePerUnit             PostFactTableExplorationShowAsResponse = "per_unit"
+	PostFactTableExplorationShowAsResponsePercentOfPopulation PostFactTableExplorationShowAsResponse = "percent_of_population"
+	PostFactTableExplorationShowAsResponsePerPopulationMember PostFactTableExplorationShowAsResponse = "per_population_member"
 )
 
 func (e PostFactTableExplorationShowAsResponse) ToPointer() *PostFactTableExplorationShowAsResponse {
@@ -2051,7 +2068,7 @@ func (e PostFactTableExplorationShowAsResponse) ToPointer() *PostFactTableExplor
 func (e *PostFactTableExplorationShowAsResponse) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -2063,6 +2080,8 @@ type PostFactTableExplorationChartSettingsResponse struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostFactTableExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2084,6 +2103,13 @@ func (p *PostFactTableExplorationChartSettingsResponse) GetAnchorYAxisToZero() *
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostFactTableExplorationChartSettingsResponse) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type PostFactTableExplorationExplorationRowFilterOperator string

@@ -24,8 +24,8 @@ var listOrganizationsCmdMeta = []flagutil.FlagMeta{
 func initListOrganizationsCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "list",
-		Short:   "Get all organizations (only for super admins on multi-org Enterprise Plan only)",
-		Long:    "Get all organizations (only for super admins on multi-org Enterprise Plan only)",
+		Short:   "Get all organizations (requires a super admin token on a multi-org Enterprise Plan)",
+		Long:    "Get all organizations (requires a super admin token on a multi-org Enterprise Plan)",
 		Example: "  growthbook organizations list",
 		RunE:    runListOrganizationsCmd,
 	}

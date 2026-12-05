@@ -327,8 +327,10 @@ func (c *CreateDashboardDateRangeMetric) GetEndDate() optionalnullable.OptionalN
 type CreateDashboardShowAsMetric1 string
 
 const (
-	CreateDashboardShowAsMetric1Total   CreateDashboardShowAsMetric1 = "total"
-	CreateDashboardShowAsMetric1PerUnit CreateDashboardShowAsMetric1 = "per_unit"
+	CreateDashboardShowAsMetric1Total               CreateDashboardShowAsMetric1 = "total"
+	CreateDashboardShowAsMetric1PerUnit             CreateDashboardShowAsMetric1 = "per_unit"
+	CreateDashboardShowAsMetric1PercentOfPopulation CreateDashboardShowAsMetric1 = "percent_of_population"
+	CreateDashboardShowAsMetric1PerPopulationMember CreateDashboardShowAsMetric1 = "per_population_member"
 )
 
 func (e CreateDashboardShowAsMetric1) ToPointer() *CreateDashboardShowAsMetric1 {
@@ -343,6 +345,10 @@ func (e *CreateDashboardShowAsMetric1) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardShowAsMetric1(v)
 		return nil
 	default:
@@ -355,6 +361,8 @@ type CreateDashboardChartSettingsMetric struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (c CreateDashboardChartSettingsMetric) MarshalJSON() ([]byte, error) {
@@ -387,6 +395,13 @@ func (c *CreateDashboardChartSettingsMetric) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return c.AnchorYAxisToZero
+}
+
+func (c *CreateDashboardChartSettingsMetric) GetSeparateValueCharts() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SeparateValueCharts
 }
 
 type CreateDashboardRowFilterOperatorMetric string
@@ -513,12 +528,14 @@ func (c *CreateDashboardRowFilterMetric) GetValues() []string {
 	return c.Values
 }
 
-// CreateDashboardShowAsMetric2 - How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+// CreateDashboardShowAsMetric2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type CreateDashboardShowAsMetric2 string
 
 const (
-	CreateDashboardShowAsMetric2Total   CreateDashboardShowAsMetric2 = "total"
-	CreateDashboardShowAsMetric2PerUnit CreateDashboardShowAsMetric2 = "per_unit"
+	CreateDashboardShowAsMetric2Total               CreateDashboardShowAsMetric2 = "total"
+	CreateDashboardShowAsMetric2PerUnit             CreateDashboardShowAsMetric2 = "per_unit"
+	CreateDashboardShowAsMetric2PercentOfPopulation CreateDashboardShowAsMetric2 = "percent_of_population"
+	CreateDashboardShowAsMetric2PerPopulationMember CreateDashboardShowAsMetric2 = "per_population_member"
 )
 
 func (e CreateDashboardShowAsMetric2) ToPointer() *CreateDashboardShowAsMetric2 {
@@ -533,6 +550,10 @@ func (e *CreateDashboardShowAsMetric2) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardShowAsMetric2(v)
 		return nil
 	default:
@@ -548,7 +569,7 @@ type CreateDashboardValueMetric struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *CreateDashboardShowAsMetric2 `json:"showAs,omitzero"`
 }
 

@@ -24,8 +24,8 @@ var updateCmdMeta = []flagutil.FlagMeta{
 func initUpdateCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "update",
-		Short:   "Edit a single organization (only for super admins on multi-org Enterprise Plan only)",
-		Long:    "Edit a single organization (only for super admins on multi-org Enterprise Plan only)",
+		Short:   "Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)",
+		Long:    "Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)",
 		Example: "  growthbook organizations update --id <id>",
 		RunE:    runUpdateCmd,
 	}

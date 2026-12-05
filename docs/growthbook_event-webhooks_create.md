@@ -4,7 +4,7 @@ Create an event webhook
 
 ### Synopsis
 
-The URL and header values can reference webhook secrets as `{ { KEY } }`, which are filled in at send time.
+The URL and header values can reference webhook secrets as `{ { KEY } }`, which are filled in at send time. A `datadog` webhook must use `POST` and send its API key in a `DD-API-KEY` header; see [Send changes to Datadog](https://docs.growthbook.io/integrations/datadog#send-changes-to-datadog).
 
 ```
 growthbook event-webhooks create [flags]
@@ -13,25 +13,26 @@ growthbook event-webhooks create [flags]
 ### Examples
 
 ```
-  growthbook event-webhooks create --events '["<value 1>"]' --url https://ajar-hippodrome.org --name <value> --enabled false --payload-type slack
+  growthbook event-webhooks create --url https://ajar-hippodrome.org --name <value> --enabled false --payload-type slack
 ```
 
 ### Options
 
 ```
       --body string                Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+      --datadog string             JSON object
       --enabled                    [required]
       --environments stringArray   list of values
-      --events stringArray         [required]
+      --events datadog             Event names or wildcards such as "feature.*", or "*" for every event. Required, except a datadog webhook defaults to "*" and sends only the events it supports.
       --headers string             value
   -h, --help                       help for create
   -m, --method string              options: POST, PUT, PATCH
   -n, --name string                [required]
-      --payload-type string        options: raw, json, slack, discord [required]
+      --payload-type string        options: raw, json, slack, discord, datadog [required]
       --projects stringArray       list of values
       --tags stringArray           list of values
       --timeout-seconds string     Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.
-  -u, --url string                 [required]
+  -u, --url datadog                Where events are sent. For a datadog webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`. [required]
 ```
 
 ### Options inherited from parent commands

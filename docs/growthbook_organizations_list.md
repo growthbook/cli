@@ -1,10 +1,10 @@
 ## growthbook organizations list
 
-Get all organizations (only for super admins on multi-org Enterprise Plan only)
+Get all organizations (requires a super admin token on a multi-org Enterprise Plan)
 
 ### Synopsis
 
-Get all organizations (only for super admins on multi-org Enterprise Plan only)
+Get all organizations (requires a super admin token on a multi-org Enterprise Plan)
 
 ```
 growthbook organizations list [flags]

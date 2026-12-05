@@ -219,26 +219,26 @@ func (u UpdateSchedule) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type UpdateSchedule: all fields are null")
 }
 
-type GlobalControlsPredefined string
+type DashboardGlobalControlsPredefined string
 
 const (
-	GlobalControlsPredefinedToday            GlobalControlsPredefined = "today"
-	GlobalControlsPredefinedYesterday        GlobalControlsPredefined = "yesterday"
-	GlobalControlsPredefinedLast7Days        GlobalControlsPredefined = "last7Days"
-	GlobalControlsPredefinedLast30Days       GlobalControlsPredefined = "last30Days"
-	GlobalControlsPredefinedLast90Days       GlobalControlsPredefined = "last90Days"
-	GlobalControlsPredefinedLast12Months     GlobalControlsPredefined = "last12Months"
-	GlobalControlsPredefinedLastCalendarYear GlobalControlsPredefined = "lastCalendarYear"
-	GlobalControlsPredefinedCustomLookback   GlobalControlsPredefined = "customLookback"
-	GlobalControlsPredefinedCustomDateRange  GlobalControlsPredefined = "customDateRange"
+	DashboardGlobalControlsPredefinedToday            DashboardGlobalControlsPredefined = "today"
+	DashboardGlobalControlsPredefinedYesterday        DashboardGlobalControlsPredefined = "yesterday"
+	DashboardGlobalControlsPredefinedLast7Days        DashboardGlobalControlsPredefined = "last7Days"
+	DashboardGlobalControlsPredefinedLast30Days       DashboardGlobalControlsPredefined = "last30Days"
+	DashboardGlobalControlsPredefinedLast90Days       DashboardGlobalControlsPredefined = "last90Days"
+	DashboardGlobalControlsPredefinedLast12Months     DashboardGlobalControlsPredefined = "last12Months"
+	DashboardGlobalControlsPredefinedLastCalendarYear DashboardGlobalControlsPredefined = "lastCalendarYear"
+	DashboardGlobalControlsPredefinedCustomLookback   DashboardGlobalControlsPredefined = "customLookback"
+	DashboardGlobalControlsPredefinedCustomDateRange  DashboardGlobalControlsPredefined = "customDateRange"
 )
 
-func (e GlobalControlsPredefined) ToPointer() *GlobalControlsPredefined {
+func (e DashboardGlobalControlsPredefined) ToPointer() *DashboardGlobalControlsPredefined {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *GlobalControlsPredefined) IsExact() bool {
+func (e *DashboardGlobalControlsPredefined) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -248,21 +248,21 @@ func (e *GlobalControlsPredefined) IsExact() bool {
 	return false
 }
 
-type GlobalControlsLookbackUnit string
+type DashboardGlobalControlsLookbackUnit string
 
 const (
-	GlobalControlsLookbackUnitHour  GlobalControlsLookbackUnit = "hour"
-	GlobalControlsLookbackUnitDay   GlobalControlsLookbackUnit = "day"
-	GlobalControlsLookbackUnitWeek  GlobalControlsLookbackUnit = "week"
-	GlobalControlsLookbackUnitMonth GlobalControlsLookbackUnit = "month"
+	DashboardGlobalControlsLookbackUnitHour  DashboardGlobalControlsLookbackUnit = "hour"
+	DashboardGlobalControlsLookbackUnitDay   DashboardGlobalControlsLookbackUnit = "day"
+	DashboardGlobalControlsLookbackUnitWeek  DashboardGlobalControlsLookbackUnit = "week"
+	DashboardGlobalControlsLookbackUnitMonth DashboardGlobalControlsLookbackUnit = "month"
 )
 
-func (e GlobalControlsLookbackUnit) ToPointer() *GlobalControlsLookbackUnit {
+func (e DashboardGlobalControlsLookbackUnit) ToPointer() *DashboardGlobalControlsLookbackUnit {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *GlobalControlsLookbackUnit) IsExact() bool {
+func (e *DashboardGlobalControlsLookbackUnit) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -272,66 +272,66 @@ func (e *GlobalControlsLookbackUnit) IsExact() bool {
 	return false
 }
 
-type GlobalControlsDateRange struct {
-	Predefined    GlobalControlsPredefined                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                    `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[GlobalControlsLookbackUnit] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                     `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                     `json:"endDate,omitzero"`
+type DashboardGlobalControlsDateRange struct {
+	Predefined    DashboardGlobalControlsPredefined                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                             `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[DashboardGlobalControlsLookbackUnit] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                              `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                              `json:"endDate,omitzero"`
 }
 
-func (g *GlobalControlsDateRange) GetPredefined() GlobalControlsPredefined {
-	if g == nil {
-		return GlobalControlsPredefined("")
+func (d *DashboardGlobalControlsDateRange) GetPredefined() DashboardGlobalControlsPredefined {
+	if d == nil {
+		return DashboardGlobalControlsPredefined("")
 	}
-	return g.Predefined
+	return d.Predefined
 }
 
-func (g *GlobalControlsDateRange) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if g == nil {
+func (d *DashboardGlobalControlsDateRange) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if d == nil {
 		return nil
 	}
-	return g.LookbackValue
+	return d.LookbackValue
 }
 
-func (g *GlobalControlsDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[GlobalControlsLookbackUnit] {
-	if g == nil {
+func (d *DashboardGlobalControlsDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[DashboardGlobalControlsLookbackUnit] {
+	if d == nil {
 		return nil
 	}
-	return g.LookbackUnit
+	return d.LookbackUnit
 }
 
-func (g *GlobalControlsDateRange) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if g == nil {
+func (d *DashboardGlobalControlsDateRange) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return g.StartDate
+	return d.StartDate
 }
 
-func (g *GlobalControlsDateRange) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if g == nil {
+func (d *DashboardGlobalControlsDateRange) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return g.EndDate
+	return d.EndDate
 }
 
-type GlobalControlsDateGranularity string
+type DashboardGlobalControlsDateGranularity string
 
 const (
-	GlobalControlsDateGranularityAuto  GlobalControlsDateGranularity = "auto"
-	GlobalControlsDateGranularityHour  GlobalControlsDateGranularity = "hour"
-	GlobalControlsDateGranularityDay   GlobalControlsDateGranularity = "day"
-	GlobalControlsDateGranularityWeek  GlobalControlsDateGranularity = "week"
-	GlobalControlsDateGranularityMonth GlobalControlsDateGranularity = "month"
-	GlobalControlsDateGranularityYear  GlobalControlsDateGranularity = "year"
+	DashboardGlobalControlsDateGranularityAuto  DashboardGlobalControlsDateGranularity = "auto"
+	DashboardGlobalControlsDateGranularityHour  DashboardGlobalControlsDateGranularity = "hour"
+	DashboardGlobalControlsDateGranularityDay   DashboardGlobalControlsDateGranularity = "day"
+	DashboardGlobalControlsDateGranularityWeek  DashboardGlobalControlsDateGranularity = "week"
+	DashboardGlobalControlsDateGranularityMonth DashboardGlobalControlsDateGranularity = "month"
+	DashboardGlobalControlsDateGranularityYear  DashboardGlobalControlsDateGranularity = "year"
 )
 
-func (e GlobalControlsDateGranularity) ToPointer() *GlobalControlsDateGranularity {
+func (e DashboardGlobalControlsDateGranularity) ToPointer() *DashboardGlobalControlsDateGranularity {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *GlobalControlsDateGranularity) IsExact() bool {
+func (e *DashboardGlobalControlsDateGranularity) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "auto", "hour", "day", "week", "month", "year":
@@ -341,50 +341,50 @@ func (e *GlobalControlsDateGranularity) IsExact() bool {
 	return false
 }
 
-type GlobalControls struct {
-	DateRange              *GlobalControlsDateRange       `json:"dateRange,omitzero"`
-	DateGranularity        *GlobalControlsDateGranularity `json:"dateGranularity,omitzero"`
-	Projects               []string                       `json:"projects,omitzero"`
-	ExperimentSearchString *string                        `json:"experimentSearchString,omitzero"`
+type DashboardGlobalControls struct {
+	DateRange              *DashboardGlobalControlsDateRange       `json:"dateRange,omitzero"`
+	DateGranularity        *DashboardGlobalControlsDateGranularity `json:"dateGranularity,omitzero"`
+	Projects               []string                                `json:"projects,omitzero"`
+	ExperimentSearchString *string                                 `json:"experimentSearchString,omitzero"`
 }
 
-func (g GlobalControls) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControls) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControls) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControls) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControls) GetDateRange() *GlobalControlsDateRange {
-	if g == nil {
+func (d *DashboardGlobalControls) GetDateRange() *DashboardGlobalControlsDateRange {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-func (g *GlobalControls) GetDateGranularity() *GlobalControlsDateGranularity {
-	if g == nil {
+func (d *DashboardGlobalControls) GetDateGranularity() *DashboardGlobalControlsDateGranularity {
+	if d == nil {
 		return nil
 	}
-	return g.DateGranularity
+	return d.DateGranularity
 }
 
-func (g *GlobalControls) GetProjects() []string {
-	if g == nil {
+func (d *DashboardGlobalControls) GetProjects() []string {
+	if d == nil {
 		return nil
 	}
-	return g.Projects
+	return d.Projects
 }
 
-func (g *GlobalControls) GetExperimentSearchString() *string {
-	if g == nil {
+func (d *DashboardGlobalControls) GetExperimentSearchString() *string {
+	if d == nil {
 		return nil
 	}
-	return g.ExperimentSearchString
+	return d.ExperimentSearchString
 }
 
 type DashboardMode string
@@ -412,26 +412,26 @@ func (e *DashboardMode) IsExact() bool {
 	return false
 }
 
-type PreviousTimeFramePredefined string
+type DashboardPreviousTimeFramePredefined string
 
 const (
-	PreviousTimeFramePredefinedToday            PreviousTimeFramePredefined = "today"
-	PreviousTimeFramePredefinedYesterday        PreviousTimeFramePredefined = "yesterday"
-	PreviousTimeFramePredefinedLast7Days        PreviousTimeFramePredefined = "last7Days"
-	PreviousTimeFramePredefinedLast30Days       PreviousTimeFramePredefined = "last30Days"
-	PreviousTimeFramePredefinedLast90Days       PreviousTimeFramePredefined = "last90Days"
-	PreviousTimeFramePredefinedLast12Months     PreviousTimeFramePredefined = "last12Months"
-	PreviousTimeFramePredefinedLastCalendarYear PreviousTimeFramePredefined = "lastCalendarYear"
-	PreviousTimeFramePredefinedCustomLookback   PreviousTimeFramePredefined = "customLookback"
-	PreviousTimeFramePredefinedCustomDateRange  PreviousTimeFramePredefined = "customDateRange"
+	DashboardPreviousTimeFramePredefinedToday            DashboardPreviousTimeFramePredefined = "today"
+	DashboardPreviousTimeFramePredefinedYesterday        DashboardPreviousTimeFramePredefined = "yesterday"
+	DashboardPreviousTimeFramePredefinedLast7Days        DashboardPreviousTimeFramePredefined = "last7Days"
+	DashboardPreviousTimeFramePredefinedLast30Days       DashboardPreviousTimeFramePredefined = "last30Days"
+	DashboardPreviousTimeFramePredefinedLast90Days       DashboardPreviousTimeFramePredefined = "last90Days"
+	DashboardPreviousTimeFramePredefinedLast12Months     DashboardPreviousTimeFramePredefined = "last12Months"
+	DashboardPreviousTimeFramePredefinedLastCalendarYear DashboardPreviousTimeFramePredefined = "lastCalendarYear"
+	DashboardPreviousTimeFramePredefinedCustomLookback   DashboardPreviousTimeFramePredefined = "customLookback"
+	DashboardPreviousTimeFramePredefinedCustomDateRange  DashboardPreviousTimeFramePredefined = "customDateRange"
 )
 
-func (e PreviousTimeFramePredefined) ToPointer() *PreviousTimeFramePredefined {
+func (e DashboardPreviousTimeFramePredefined) ToPointer() *DashboardPreviousTimeFramePredefined {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PreviousTimeFramePredefined) IsExact() bool {
+func (e *DashboardPreviousTimeFramePredefined) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -441,21 +441,21 @@ func (e *PreviousTimeFramePredefined) IsExact() bool {
 	return false
 }
 
-type PreviousTimeFrameLookbackUnit string
+type DashboardPreviousTimeFrameLookbackUnit string
 
 const (
-	PreviousTimeFrameLookbackUnitHour  PreviousTimeFrameLookbackUnit = "hour"
-	PreviousTimeFrameLookbackUnitDay   PreviousTimeFrameLookbackUnit = "day"
-	PreviousTimeFrameLookbackUnitWeek  PreviousTimeFrameLookbackUnit = "week"
-	PreviousTimeFrameLookbackUnitMonth PreviousTimeFrameLookbackUnit = "month"
+	DashboardPreviousTimeFrameLookbackUnitHour  DashboardPreviousTimeFrameLookbackUnit = "hour"
+	DashboardPreviousTimeFrameLookbackUnitDay   DashboardPreviousTimeFrameLookbackUnit = "day"
+	DashboardPreviousTimeFrameLookbackUnitWeek  DashboardPreviousTimeFrameLookbackUnit = "week"
+	DashboardPreviousTimeFrameLookbackUnitMonth DashboardPreviousTimeFrameLookbackUnit = "month"
 )
 
-func (e PreviousTimeFrameLookbackUnit) ToPointer() *PreviousTimeFrameLookbackUnit {
+func (e DashboardPreviousTimeFrameLookbackUnit) ToPointer() *DashboardPreviousTimeFrameLookbackUnit {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PreviousTimeFrameLookbackUnit) IsExact() bool {
+func (e *DashboardPreviousTimeFrameLookbackUnit) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -465,85 +465,85 @@ func (e *PreviousTimeFrameLookbackUnit) IsExact() bool {
 	return false
 }
 
-type PreviousTimeFrame struct {
-	Predefined    PreviousTimeFramePredefined                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                       `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[PreviousTimeFrameLookbackUnit] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                        `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                        `json:"endDate,omitzero"`
+type DashboardPreviousTimeFrame struct {
+	Predefined    DashboardPreviousTimeFramePredefined                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                                `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[DashboardPreviousTimeFrameLookbackUnit] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                                 `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                                 `json:"endDate,omitzero"`
 }
 
-func (p *PreviousTimeFrame) GetPredefined() PreviousTimeFramePredefined {
-	if p == nil {
-		return PreviousTimeFramePredefined("")
+func (d *DashboardPreviousTimeFrame) GetPredefined() DashboardPreviousTimeFramePredefined {
+	if d == nil {
+		return DashboardPreviousTimeFramePredefined("")
 	}
-	return p.Predefined
+	return d.Predefined
 }
 
-func (p *PreviousTimeFrame) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if p == nil {
+func (d *DashboardPreviousTimeFrame) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if d == nil {
 		return nil
 	}
-	return p.LookbackValue
+	return d.LookbackValue
 }
 
-func (p *PreviousTimeFrame) GetLookbackUnit() optionalnullable.OptionalNullable[PreviousTimeFrameLookbackUnit] {
-	if p == nil {
+func (d *DashboardPreviousTimeFrame) GetLookbackUnit() optionalnullable.OptionalNullable[DashboardPreviousTimeFrameLookbackUnit] {
+	if d == nil {
 		return nil
 	}
-	return p.LookbackUnit
+	return d.LookbackUnit
 }
 
-func (p *PreviousTimeFrame) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if p == nil {
+func (d *DashboardPreviousTimeFrame) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return p.StartDate
+	return d.StartDate
 }
 
-func (p *PreviousTimeFrame) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if p == nil {
+func (d *DashboardPreviousTimeFrame) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return p.EndDate
+	return d.EndDate
 }
 
-type Comparison struct {
-	Enabled           bool               `json:"enabled"`
-	Mode              *DashboardMode     `json:"mode,omitzero"`
-	PreviousTimeFrame *PreviousTimeFrame `json:"previousTimeFrame,omitzero"`
+type DashboardComparison struct {
+	Enabled           bool                        `json:"enabled"`
+	Mode              *DashboardMode              `json:"mode,omitzero"`
+	PreviousTimeFrame *DashboardPreviousTimeFrame `json:"previousTimeFrame,omitzero"`
 }
 
-func (c Comparison) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+func (d DashboardComparison) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (c *Comparison) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+func (d *DashboardComparison) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *Comparison) GetEnabled() bool {
-	if c == nil {
+func (d *DashboardComparison) GetEnabled() bool {
+	if d == nil {
 		return false
 	}
-	return c.Enabled
+	return d.Enabled
 }
 
-func (c *Comparison) GetMode() *DashboardMode {
-	if c == nil {
+func (d *DashboardComparison) GetMode() *DashboardMode {
+	if d == nil {
 		return nil
 	}
-	return c.Mode
+	return d.Mode
 }
 
-func (c *Comparison) GetPreviousTimeFrame() *PreviousTimeFrame {
-	if c == nil {
+func (d *DashboardComparison) GetPreviousTimeFrame() *DashboardPreviousTimeFrame {
+	if d == nil {
 		return nil
 	}
-	return c.PreviousTimeFrame
+	return d.PreviousTimeFrame
 }
 
 type Grid struct {
@@ -576,7 +576,7 @@ func (g *Grid) GetRowHeight() *int64 {
 	return g.RowHeight
 }
 
-type Layout17 struct {
+type DashboardLayout17 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -584,54 +584,54 @@ type Layout17 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout17) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout17) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout17) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout17) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout17) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout17) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout17) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout17) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout17) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout17) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout17) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout17) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout17) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout17) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout17
-// #endregion class-body-layout17
+// #region class-body-dashboardlayout17
+// #endregion class-body-dashboardlayout17
 
 type BlockMode9 string
 
@@ -809,64 +809,64 @@ func (b *BlockComparison9) GetPreviousTimeFrame() *BlockPreviousTimeFrame9 {
 // #region class-body-blockcomparison9
 // #endregion class-body-blockcomparison9
 
-type GlobalControlSettings9 struct {
+type DashboardGlobalControlSettings9 struct {
 	DateRange *bool `json:"dateRange,omitzero"`
 }
 
-func (g GlobalControlSettings9) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings9) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings9) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings9) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings9) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings9) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-// #region class-body-globalcontrolsettings9
-// #endregion class-body-globalcontrolsettings9
+// #region class-body-dashboardglobalcontrolsettings9
+// #endregion class-body-dashboardglobalcontrolsettings9
 
-type DimensionOperatorFunnel string
+type DashboardDimensionOperatorFunnel string
 
 const (
-	DimensionOperatorFunnelEqual             DimensionOperatorFunnel = "="
-	DimensionOperatorFunnelNotEqual          DimensionOperatorFunnel = "!="
-	DimensionOperatorFunnelLessThan          DimensionOperatorFunnel = "<"
-	DimensionOperatorFunnelLessThanEqual     DimensionOperatorFunnel = "<="
-	DimensionOperatorFunnelGreaterThan       DimensionOperatorFunnel = ">"
-	DimensionOperatorFunnelGreaterThanEqual  DimensionOperatorFunnel = ">="
-	DimensionOperatorFunnelBetween           DimensionOperatorFunnel = "between"
-	DimensionOperatorFunnelNotBetween        DimensionOperatorFunnel = "not_between"
-	DimensionOperatorFunnelIn                DimensionOperatorFunnel = "in"
-	DimensionOperatorFunnelNotIn             DimensionOperatorFunnel = "not_in"
-	DimensionOperatorFunnelContains          DimensionOperatorFunnel = "contains"
-	DimensionOperatorFunnelNotContains       DimensionOperatorFunnel = "not_contains"
-	DimensionOperatorFunnelMatchesPattern    DimensionOperatorFunnel = "matches_pattern"
-	DimensionOperatorFunnelNotMatchesPattern DimensionOperatorFunnel = "not_matches_pattern"
-	DimensionOperatorFunnelStartsWith        DimensionOperatorFunnel = "starts_with"
-	DimensionOperatorFunnelEndsWith          DimensionOperatorFunnel = "ends_with"
-	DimensionOperatorFunnelIsNull            DimensionOperatorFunnel = "is_null"
-	DimensionOperatorFunnelNotNull           DimensionOperatorFunnel = "not_null"
-	DimensionOperatorFunnelIsTrue            DimensionOperatorFunnel = "is_true"
-	DimensionOperatorFunnelIsFalse           DimensionOperatorFunnel = "is_false"
-	DimensionOperatorFunnelSQLExpr           DimensionOperatorFunnel = "sql_expr"
-	DimensionOperatorFunnelSavedFilter       DimensionOperatorFunnel = "saved_filter"
+	DashboardDimensionOperatorFunnelEqual             DashboardDimensionOperatorFunnel = "="
+	DashboardDimensionOperatorFunnelNotEqual          DashboardDimensionOperatorFunnel = "!="
+	DashboardDimensionOperatorFunnelLessThan          DashboardDimensionOperatorFunnel = "<"
+	DashboardDimensionOperatorFunnelLessThanEqual     DashboardDimensionOperatorFunnel = "<="
+	DashboardDimensionOperatorFunnelGreaterThan       DashboardDimensionOperatorFunnel = ">"
+	DashboardDimensionOperatorFunnelGreaterThanEqual  DashboardDimensionOperatorFunnel = ">="
+	DashboardDimensionOperatorFunnelBetween           DashboardDimensionOperatorFunnel = "between"
+	DashboardDimensionOperatorFunnelNotBetween        DashboardDimensionOperatorFunnel = "not_between"
+	DashboardDimensionOperatorFunnelIn                DashboardDimensionOperatorFunnel = "in"
+	DashboardDimensionOperatorFunnelNotIn             DashboardDimensionOperatorFunnel = "not_in"
+	DashboardDimensionOperatorFunnelContains          DashboardDimensionOperatorFunnel = "contains"
+	DashboardDimensionOperatorFunnelNotContains       DashboardDimensionOperatorFunnel = "not_contains"
+	DashboardDimensionOperatorFunnelMatchesPattern    DashboardDimensionOperatorFunnel = "matches_pattern"
+	DashboardDimensionOperatorFunnelNotMatchesPattern DashboardDimensionOperatorFunnel = "not_matches_pattern"
+	DashboardDimensionOperatorFunnelStartsWith        DashboardDimensionOperatorFunnel = "starts_with"
+	DashboardDimensionOperatorFunnelEndsWith          DashboardDimensionOperatorFunnel = "ends_with"
+	DashboardDimensionOperatorFunnelIsNull            DashboardDimensionOperatorFunnel = "is_null"
+	DashboardDimensionOperatorFunnelNotNull           DashboardDimensionOperatorFunnel = "not_null"
+	DashboardDimensionOperatorFunnelIsTrue            DashboardDimensionOperatorFunnel = "is_true"
+	DashboardDimensionOperatorFunnelIsFalse           DashboardDimensionOperatorFunnel = "is_false"
+	DashboardDimensionOperatorFunnelSQLExpr           DashboardDimensionOperatorFunnel = "sql_expr"
+	DashboardDimensionOperatorFunnelSavedFilter       DashboardDimensionOperatorFunnel = "saved_filter"
 )
 
-func (e DimensionOperatorFunnel) ToPointer() *DimensionOperatorFunnel {
+func (e DashboardDimensionOperatorFunnel) ToPointer() *DashboardDimensionOperatorFunnel {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DimensionOperatorFunnel) IsExact() bool {
+func (e *DashboardDimensionOperatorFunnel) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "=", "!=", "<", "<=", ">", ">=", "between", "not_between", "in", "not_in", "contains", "not_contains", "matches_pattern", "not_matches_pattern", "starts_with", "ends_with", "is_null", "not_null", "is_true", "is_false", "sql_expr", "saved_filter":
@@ -876,191 +876,191 @@ func (e *DimensionOperatorFunnel) IsExact() bool {
 	return false
 }
 
-type FilterFunnel struct {
-	Operator DimensionOperatorFunnel `json:"operator"`
-	Column   *string                 `json:"column,omitzero"`
-	Values   []string                `json:"values,omitzero"`
+type DashboardFilterFunnel struct {
+	Operator DashboardDimensionOperatorFunnel `json:"operator"`
+	Column   *string                          `json:"column,omitzero"`
+	Values   []string                         `json:"values,omitzero"`
 }
 
-func (f FilterFunnel) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(f, "", false)
-}
-
-func (f *FilterFunnel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &f, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (f *FilterFunnel) GetOperator() DimensionOperatorFunnel {
-	if f == nil {
-		return DimensionOperatorFunnel("")
-	}
-	return f.Operator
-}
-
-func (f *FilterFunnel) GetColumn() *string {
-	if f == nil {
-		return nil
-	}
-	return f.Column
-}
-
-func (f *FilterFunnel) GetValues() []string {
-	if f == nil {
-		return nil
-	}
-	return f.Values
-}
-
-type SliceFunnel struct {
-	Name    string         `json:"name"`
-	Filters []FilterFunnel `json:"filters"`
-}
-
-func (s SliceFunnel) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
-}
-
-func (s *SliceFunnel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (s *SliceFunnel) GetName() string {
-	if s == nil {
-		return ""
-	}
-	return s.Name
-}
-
-func (s *SliceFunnel) GetFilters() []FilterFunnel {
-	if s == nil {
-		return []FilterFunnel{}
-	}
-	return s.Filters
-}
-
-type DimensionFunnelSlice struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string        `const:"slice" json:"dimensionType"`
-	Slices        []SliceFunnel `json:"slices"`
-}
-
-func (d DimensionFunnelSlice) MarshalJSON() ([]byte, error) {
+func (d DashboardFilterFunnel) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFunnelSlice) UnmarshalJSON(data []byte) error {
+func (d *DashboardFilterFunnel) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFunnelSlice) GetDimensionType() string {
+func (d *DashboardFilterFunnel) GetOperator() DashboardDimensionOperatorFunnel {
+	if d == nil {
+		return DashboardDimensionOperatorFunnel("")
+	}
+	return d.Operator
+}
+
+func (d *DashboardFilterFunnel) GetColumn() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Column
+}
+
+func (d *DashboardFilterFunnel) GetValues() []string {
+	if d == nil {
+		return nil
+	}
+	return d.Values
+}
+
+type DashboardSliceFunnel struct {
+	Name    string                  `json:"name"`
+	Filters []DashboardFilterFunnel `json:"filters"`
+}
+
+func (d DashboardSliceFunnel) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardSliceFunnel) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardSliceFunnel) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+func (d *DashboardSliceFunnel) GetFilters() []DashboardFilterFunnel {
+	if d == nil {
+		return []DashboardFilterFunnel{}
+	}
+	return d.Filters
+}
+
+type DashboardDimensionFunnelSlice struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string                 `const:"slice" json:"dimensionType"`
+	Slices        []DashboardSliceFunnel `json:"slices"`
+}
+
+func (d DashboardDimensionFunnelSlice) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionFunnelSlice) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionFunnelSlice) GetDimensionType() string {
 	return "slice"
 }
 
-func (d *DimensionFunnelSlice) GetSlices() []SliceFunnel {
+func (d *DashboardDimensionFunnelSlice) GetSlices() []DashboardSliceFunnel {
 	if d == nil {
-		return []SliceFunnel{}
+		return []DashboardSliceFunnel{}
 	}
 	return d.Slices
 }
 
-type DimensionFunnelStatic struct {
+type DashboardDimensionFunnelStatic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string   `const:"static" json:"dimensionType"`
 	Column        string   `json:"column"`
 	Values        []string `json:"values"`
 }
 
-func (d DimensionFunnelStatic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionFunnelStatic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFunnelStatic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionFunnelStatic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFunnelStatic) GetDimensionType() string {
+func (d *DashboardDimensionFunnelStatic) GetDimensionType() string {
 	return "static"
 }
 
-func (d *DimensionFunnelStatic) GetColumn() string {
+func (d *DashboardDimensionFunnelStatic) GetColumn() string {
 	if d == nil {
 		return ""
 	}
 	return d.Column
 }
 
-func (d *DimensionFunnelStatic) GetValues() []string {
+func (d *DashboardDimensionFunnelStatic) GetValues() []string {
 	if d == nil {
 		return []string{}
 	}
 	return d.Values
 }
 
-type DimensionFunnelDynamic struct {
+type DashboardDimensionFunnelDynamic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string  `const:"dynamic" json:"dimensionType"`
 	Column        *string `json:"column"`
 	MaxValues     float64 `json:"maxValues"`
 }
 
-func (d DimensionFunnelDynamic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionFunnelDynamic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFunnelDynamic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionFunnelDynamic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFunnelDynamic) GetDimensionType() string {
+func (d *DashboardDimensionFunnelDynamic) GetDimensionType() string {
 	return "dynamic"
 }
 
-func (d *DimensionFunnelDynamic) GetColumn() *string {
+func (d *DashboardDimensionFunnelDynamic) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionFunnelDynamic) GetMaxValues() float64 {
+func (d *DashboardDimensionFunnelDynamic) GetMaxValues() float64 {
 	if d == nil {
 		return 0.0
 	}
 	return d.MaxValues
 }
 
-type DateGranularityFunnel string
+type BlockDateGranularityFunnel string
 
 const (
-	DateGranularityFunnelAuto  DateGranularityFunnel = "auto"
-	DateGranularityFunnelHour  DateGranularityFunnel = "hour"
-	DateGranularityFunnelDay   DateGranularityFunnel = "day"
-	DateGranularityFunnelWeek  DateGranularityFunnel = "week"
-	DateGranularityFunnelMonth DateGranularityFunnel = "month"
-	DateGranularityFunnelYear  DateGranularityFunnel = "year"
+	BlockDateGranularityFunnelAuto  BlockDateGranularityFunnel = "auto"
+	BlockDateGranularityFunnelHour  BlockDateGranularityFunnel = "hour"
+	BlockDateGranularityFunnelDay   BlockDateGranularityFunnel = "day"
+	BlockDateGranularityFunnelWeek  BlockDateGranularityFunnel = "week"
+	BlockDateGranularityFunnelMonth BlockDateGranularityFunnel = "month"
+	BlockDateGranularityFunnelYear  BlockDateGranularityFunnel = "year"
 )
 
-func (e DateGranularityFunnel) ToPointer() *DateGranularityFunnel {
+func (e BlockDateGranularityFunnel) ToPointer() *BlockDateGranularityFunnel {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DateGranularityFunnel) IsExact() bool {
+func (e *BlockDateGranularityFunnel) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "auto", "hour", "day", "week", "month", "year":
@@ -1070,114 +1070,114 @@ func (e *DateGranularityFunnel) IsExact() bool {
 	return false
 }
 
-type DimensionFunnelDate struct {
+type DashboardDimensionFunnelDate struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType   string                `const:"date" json:"dimensionType"`
-	Column          *string               `json:"column"`
-	DateGranularity DateGranularityFunnel `json:"dateGranularity"`
+	dimensionType   string                     `const:"date" json:"dimensionType"`
+	Column          *string                    `json:"column"`
+	DateGranularity BlockDateGranularityFunnel `json:"dateGranularity"`
 }
 
-func (d DimensionFunnelDate) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionFunnelDate) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFunnelDate) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionFunnelDate) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFunnelDate) GetDimensionType() string {
+func (d *DashboardDimensionFunnelDate) GetDimensionType() string {
 	return "date"
 }
 
-func (d *DimensionFunnelDate) GetColumn() *string {
+func (d *DashboardDimensionFunnelDate) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionFunnelDate) GetDateGranularity() DateGranularityFunnel {
+func (d *DashboardDimensionFunnelDate) GetDateGranularity() BlockDateGranularityFunnel {
 	if d == nil {
-		return DateGranularityFunnel("")
+		return BlockDateGranularityFunnel("")
 	}
 	return d.DateGranularity
 }
 
-type DimensionFunnelUnionType string
+type DashboardDimensionFunnelUnionType string
 
 const (
-	DimensionFunnelUnionTypeDate    DimensionFunnelUnionType = "date"
-	DimensionFunnelUnionTypeDynamic DimensionFunnelUnionType = "dynamic"
-	DimensionFunnelUnionTypeStatic  DimensionFunnelUnionType = "static"
-	DimensionFunnelUnionTypeSlice   DimensionFunnelUnionType = "slice"
-	DimensionFunnelUnionTypeUnknown DimensionFunnelUnionType = "UNKNOWN"
+	DashboardDimensionFunnelUnionTypeDate    DashboardDimensionFunnelUnionType = "date"
+	DashboardDimensionFunnelUnionTypeDynamic DashboardDimensionFunnelUnionType = "dynamic"
+	DashboardDimensionFunnelUnionTypeStatic  DashboardDimensionFunnelUnionType = "static"
+	DashboardDimensionFunnelUnionTypeSlice   DashboardDimensionFunnelUnionType = "slice"
+	DashboardDimensionFunnelUnionTypeUnknown DashboardDimensionFunnelUnionType = "UNKNOWN"
 )
 
-type DimensionFunnelUnion struct {
-	DimensionFunnelDate    *DimensionFunnelDate    `queryParam:"inline" union:"member"`
-	DimensionFunnelDynamic *DimensionFunnelDynamic `queryParam:"inline" union:"member"`
-	DimensionFunnelStatic  *DimensionFunnelStatic  `queryParam:"inline" union:"member"`
-	DimensionFunnelSlice   *DimensionFunnelSlice   `queryParam:"inline" union:"member"`
-	UnknownRaw             json.RawMessage         `json:"-" union:"unknown"`
+type DashboardDimensionFunnelUnion struct {
+	DashboardDimensionFunnelDate    *DashboardDimensionFunnelDate    `queryParam:"inline" union:"member"`
+	DashboardDimensionFunnelDynamic *DashboardDimensionFunnelDynamic `queryParam:"inline" union:"member"`
+	DashboardDimensionFunnelStatic  *DashboardDimensionFunnelStatic  `queryParam:"inline" union:"member"`
+	DashboardDimensionFunnelSlice   *DashboardDimensionFunnelSlice   `queryParam:"inline" union:"member"`
+	UnknownRaw                      json.RawMessage                  `json:"-" union:"unknown"`
 
-	Type DimensionFunnelUnionType
+	Type DashboardDimensionFunnelUnionType
 }
 
-func CreateDimensionFunnelUnionDate(date DimensionFunnelDate) DimensionFunnelUnion {
-	typ := DimensionFunnelUnionTypeDate
+func CreateDashboardDimensionFunnelUnionDate(date DashboardDimensionFunnelDate) DashboardDimensionFunnelUnion {
+	typ := DashboardDimensionFunnelUnionTypeDate
 
-	return DimensionFunnelUnion{
-		DimensionFunnelDate: &date,
-		Type:                typ,
+	return DashboardDimensionFunnelUnion{
+		DashboardDimensionFunnelDate: &date,
+		Type:                         typ,
 	}
 }
 
-func CreateDimensionFunnelUnionDynamic(dynamic DimensionFunnelDynamic) DimensionFunnelUnion {
-	typ := DimensionFunnelUnionTypeDynamic
+func CreateDashboardDimensionFunnelUnionDynamic(dynamic DashboardDimensionFunnelDynamic) DashboardDimensionFunnelUnion {
+	typ := DashboardDimensionFunnelUnionTypeDynamic
 
-	return DimensionFunnelUnion{
-		DimensionFunnelDynamic: &dynamic,
-		Type:                   typ,
+	return DashboardDimensionFunnelUnion{
+		DashboardDimensionFunnelDynamic: &dynamic,
+		Type:                            typ,
 	}
 }
 
-func CreateDimensionFunnelUnionStatic(static DimensionFunnelStatic) DimensionFunnelUnion {
-	typ := DimensionFunnelUnionTypeStatic
+func CreateDashboardDimensionFunnelUnionStatic(static DashboardDimensionFunnelStatic) DashboardDimensionFunnelUnion {
+	typ := DashboardDimensionFunnelUnionTypeStatic
 
-	return DimensionFunnelUnion{
-		DimensionFunnelStatic: &static,
-		Type:                  typ,
+	return DashboardDimensionFunnelUnion{
+		DashboardDimensionFunnelStatic: &static,
+		Type:                           typ,
 	}
 }
 
-func CreateDimensionFunnelUnionSlice(slice DimensionFunnelSlice) DimensionFunnelUnion {
-	typ := DimensionFunnelUnionTypeSlice
+func CreateDashboardDimensionFunnelUnionSlice(slice DashboardDimensionFunnelSlice) DashboardDimensionFunnelUnion {
+	typ := DashboardDimensionFunnelUnionTypeSlice
 
-	return DimensionFunnelUnion{
-		DimensionFunnelSlice: &slice,
-		Type:                 typ,
+	return DashboardDimensionFunnelUnion{
+		DashboardDimensionFunnelSlice: &slice,
+		Type:                          typ,
 	}
 }
 
-func CreateDimensionFunnelUnionUnknown(raw json.RawMessage) DimensionFunnelUnion {
-	return DimensionFunnelUnion{
+func CreateDashboardDimensionFunnelUnionUnknown(raw json.RawMessage) DashboardDimensionFunnelUnion {
+	return DashboardDimensionFunnelUnion{
 		UnknownRaw: raw,
-		Type:       DimensionFunnelUnionTypeUnknown,
+		Type:       DashboardDimensionFunnelUnionTypeUnknown,
 	}
 }
 
-func (u DimensionFunnelUnion) GetUnknownRaw() json.RawMessage {
+func (u DashboardDimensionFunnelUnion) GetUnknownRaw() json.RawMessage {
 	return u.UnknownRaw
 }
 
-func (u DimensionFunnelUnion) IsUnknown() bool {
-	return u.Type == DimensionFunnelUnionTypeUnknown
+func (u DashboardDimensionFunnelUnion) IsUnknown() bool {
+	return u.Type == DashboardDimensionFunnelUnionTypeUnknown
 }
 
-func (u *DimensionFunnelUnion) UnmarshalJSON(data []byte) error {
+func (u *DashboardDimensionFunnelUnion) UnmarshalJSON(data []byte) error {
 
 	type discriminator struct {
 		DimensionType string `json:"dimensionType"`
@@ -1186,104 +1186,104 @@ func (u *DimensionFunnelUnion) UnmarshalJSON(data []byte) error {
 	dis := new(discriminator)
 	if err := json.Unmarshal(data, &dis); err != nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionFunnelUnionTypeUnknown
+		u.Type = DashboardDimensionFunnelUnionTypeUnknown
 		return nil
 	}
 	if dis == nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionFunnelUnionTypeUnknown
+		u.Type = DashboardDimensionFunnelUnionTypeUnknown
 		return nil
 	}
 
 	switch dis.DimensionType {
 	case "date":
-		dimensionFunnelDate := new(DimensionFunnelDate)
-		if err := utils.UnmarshalJSON(data, &dimensionFunnelDate, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DimensionFunnelDate within DimensionFunnelUnion: %w", string(data), err)
+		dashboardDimensionFunnelDate := new(DashboardDimensionFunnelDate)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFunnelDate, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DashboardDimensionFunnelDate within DashboardDimensionFunnelUnion: %w", string(data), err)
 		}
 
-		u.DimensionFunnelDate = dimensionFunnelDate
-		u.Type = DimensionFunnelUnionTypeDate
+		u.DashboardDimensionFunnelDate = dashboardDimensionFunnelDate
+		u.Type = DashboardDimensionFunnelUnionTypeDate
 		return nil
 	case "dynamic":
-		dimensionFunnelDynamic := new(DimensionFunnelDynamic)
-		if err := utils.UnmarshalJSON(data, &dimensionFunnelDynamic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DimensionFunnelDynamic within DimensionFunnelUnion: %w", string(data), err)
+		dashboardDimensionFunnelDynamic := new(DashboardDimensionFunnelDynamic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFunnelDynamic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DashboardDimensionFunnelDynamic within DashboardDimensionFunnelUnion: %w", string(data), err)
 		}
 
-		u.DimensionFunnelDynamic = dimensionFunnelDynamic
-		u.Type = DimensionFunnelUnionTypeDynamic
+		u.DashboardDimensionFunnelDynamic = dashboardDimensionFunnelDynamic
+		u.Type = DashboardDimensionFunnelUnionTypeDynamic
 		return nil
 	case "static":
-		dimensionFunnelStatic := new(DimensionFunnelStatic)
-		if err := utils.UnmarshalJSON(data, &dimensionFunnelStatic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DimensionFunnelStatic within DimensionFunnelUnion: %w", string(data), err)
+		dashboardDimensionFunnelStatic := new(DashboardDimensionFunnelStatic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFunnelStatic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DashboardDimensionFunnelStatic within DashboardDimensionFunnelUnion: %w", string(data), err)
 		}
 
-		u.DimensionFunnelStatic = dimensionFunnelStatic
-		u.Type = DimensionFunnelUnionTypeStatic
+		u.DashboardDimensionFunnelStatic = dashboardDimensionFunnelStatic
+		u.Type = DashboardDimensionFunnelUnionTypeStatic
 		return nil
 	case "slice":
-		dimensionFunnelSlice := new(DimensionFunnelSlice)
-		if err := utils.UnmarshalJSON(data, &dimensionFunnelSlice, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DimensionFunnelSlice within DimensionFunnelUnion: %w", string(data), err)
+		dashboardDimensionFunnelSlice := new(DashboardDimensionFunnelSlice)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFunnelSlice, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DashboardDimensionFunnelSlice within DashboardDimensionFunnelUnion: %w", string(data), err)
 		}
 
-		u.DimensionFunnelSlice = dimensionFunnelSlice
-		u.Type = DimensionFunnelUnionTypeSlice
+		u.DashboardDimensionFunnelSlice = dashboardDimensionFunnelSlice
+		u.Type = DashboardDimensionFunnelUnionTypeSlice
 		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionFunnelUnionTypeUnknown
+		u.Type = DashboardDimensionFunnelUnionTypeUnknown
 		return nil
 	}
 
 }
 
-func (u DimensionFunnelUnion) MarshalJSON() ([]byte, error) {
-	if u.DimensionFunnelDate != nil {
-		return utils.MarshalJSON(u.DimensionFunnelDate, "", true)
+func (u DashboardDimensionFunnelUnion) MarshalJSON() ([]byte, error) {
+	if u.DashboardDimensionFunnelDate != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFunnelDate, "", true)
 	}
 
-	if u.DimensionFunnelDynamic != nil {
-		return utils.MarshalJSON(u.DimensionFunnelDynamic, "", true)
+	if u.DashboardDimensionFunnelDynamic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFunnelDynamic, "", true)
 	}
 
-	if u.DimensionFunnelStatic != nil {
-		return utils.MarshalJSON(u.DimensionFunnelStatic, "", true)
+	if u.DashboardDimensionFunnelStatic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFunnelStatic, "", true)
 	}
 
-	if u.DimensionFunnelSlice != nil {
-		return utils.MarshalJSON(u.DimensionFunnelSlice, "", true)
+	if u.DashboardDimensionFunnelSlice != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFunnelSlice, "", true)
 	}
 
 	if u.UnknownRaw != nil {
 		return json.RawMessage(u.UnknownRaw), nil
 	}
-	return nil, errors.New("could not marshal union type DimensionFunnelUnion: all fields are null")
+	return nil, errors.New("could not marshal union type DashboardDimensionFunnelUnion: all fields are null")
 }
 
-type ChartTypeFunnel string
+type DashboardChartTypeFunnel string
 
 const (
-	ChartTypeFunnelLine                 ChartTypeFunnel = "line"
-	ChartTypeFunnelArea                 ChartTypeFunnel = "area"
-	ChartTypeFunnelTimeseriesTable      ChartTypeFunnel = "timeseries-table"
-	ChartTypeFunnelTable                ChartTypeFunnel = "table"
-	ChartTypeFunnelBar                  ChartTypeFunnel = "bar"
-	ChartTypeFunnelStackedBar           ChartTypeFunnel = "stackedBar"
-	ChartTypeFunnelHorizontalBar        ChartTypeFunnel = "horizontalBar"
-	ChartTypeFunnelStackedHorizontalBar ChartTypeFunnel = "stackedHorizontalBar"
-	ChartTypeFunnelBigNumber            ChartTypeFunnel = "bigNumber"
-	ChartTypeFunnelRawTable             ChartTypeFunnel = "rawTable"
+	DashboardChartTypeFunnelLine                 DashboardChartTypeFunnel = "line"
+	DashboardChartTypeFunnelArea                 DashboardChartTypeFunnel = "area"
+	DashboardChartTypeFunnelTimeseriesTable      DashboardChartTypeFunnel = "timeseries-table"
+	DashboardChartTypeFunnelTable                DashboardChartTypeFunnel = "table"
+	DashboardChartTypeFunnelBar                  DashboardChartTypeFunnel = "bar"
+	DashboardChartTypeFunnelStackedBar           DashboardChartTypeFunnel = "stackedBar"
+	DashboardChartTypeFunnelHorizontalBar        DashboardChartTypeFunnel = "horizontalBar"
+	DashboardChartTypeFunnelStackedHorizontalBar DashboardChartTypeFunnel = "stackedHorizontalBar"
+	DashboardChartTypeFunnelBigNumber            DashboardChartTypeFunnel = "bigNumber"
+	DashboardChartTypeFunnelRawTable             DashboardChartTypeFunnel = "rawTable"
 )
 
-func (e ChartTypeFunnel) ToPointer() *ChartTypeFunnel {
+func (e DashboardChartTypeFunnel) ToPointer() *DashboardChartTypeFunnel {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ChartTypeFunnel) IsExact() bool {
+func (e *DashboardChartTypeFunnel) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "line", "area", "timeseries-table", "table", "bar", "stackedBar", "horizontalBar", "stackedHorizontalBar", "bigNumber", "rawTable":
@@ -1293,26 +1293,26 @@ func (e *ChartTypeFunnel) IsExact() bool {
 	return false
 }
 
-type PredefinedFunnel string
+type BlockPredefinedFunnel string
 
 const (
-	PredefinedFunnelToday            PredefinedFunnel = "today"
-	PredefinedFunnelYesterday        PredefinedFunnel = "yesterday"
-	PredefinedFunnelLast7Days        PredefinedFunnel = "last7Days"
-	PredefinedFunnelLast30Days       PredefinedFunnel = "last30Days"
-	PredefinedFunnelLast90Days       PredefinedFunnel = "last90Days"
-	PredefinedFunnelLast12Months     PredefinedFunnel = "last12Months"
-	PredefinedFunnelLastCalendarYear PredefinedFunnel = "lastCalendarYear"
-	PredefinedFunnelCustomLookback   PredefinedFunnel = "customLookback"
-	PredefinedFunnelCustomDateRange  PredefinedFunnel = "customDateRange"
+	BlockPredefinedFunnelToday            BlockPredefinedFunnel = "today"
+	BlockPredefinedFunnelYesterday        BlockPredefinedFunnel = "yesterday"
+	BlockPredefinedFunnelLast7Days        BlockPredefinedFunnel = "last7Days"
+	BlockPredefinedFunnelLast30Days       BlockPredefinedFunnel = "last30Days"
+	BlockPredefinedFunnelLast90Days       BlockPredefinedFunnel = "last90Days"
+	BlockPredefinedFunnelLast12Months     BlockPredefinedFunnel = "last12Months"
+	BlockPredefinedFunnelLastCalendarYear BlockPredefinedFunnel = "lastCalendarYear"
+	BlockPredefinedFunnelCustomLookback   BlockPredefinedFunnel = "customLookback"
+	BlockPredefinedFunnelCustomDateRange  BlockPredefinedFunnel = "customDateRange"
 )
 
-func (e PredefinedFunnel) ToPointer() *PredefinedFunnel {
+func (e BlockPredefinedFunnel) ToPointer() *BlockPredefinedFunnel {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PredefinedFunnel) IsExact() bool {
+func (e *BlockPredefinedFunnel) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -1322,21 +1322,21 @@ func (e *PredefinedFunnel) IsExact() bool {
 	return false
 }
 
-type LookbackUnitFunnel string
+type BlockLookbackUnitFunnel string
 
 const (
-	LookbackUnitFunnelHour  LookbackUnitFunnel = "hour"
-	LookbackUnitFunnelDay   LookbackUnitFunnel = "day"
-	LookbackUnitFunnelWeek  LookbackUnitFunnel = "week"
-	LookbackUnitFunnelMonth LookbackUnitFunnel = "month"
+	BlockLookbackUnitFunnelHour  BlockLookbackUnitFunnel = "hour"
+	BlockLookbackUnitFunnelDay   BlockLookbackUnitFunnel = "day"
+	BlockLookbackUnitFunnelWeek  BlockLookbackUnitFunnel = "week"
+	BlockLookbackUnitFunnelMonth BlockLookbackUnitFunnel = "month"
 )
 
-func (e LookbackUnitFunnel) ToPointer() *LookbackUnitFunnel {
+func (e BlockLookbackUnitFunnel) ToPointer() *BlockLookbackUnitFunnel {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *LookbackUnitFunnel) IsExact() bool {
+func (e *BlockLookbackUnitFunnel) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -1346,122 +1346,133 @@ func (e *LookbackUnitFunnel) IsExact() bool {
 	return false
 }
 
-type DateRangeFunnel struct {
-	Predefined    PredefinedFunnel                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]            `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[LookbackUnitFunnel] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]             `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]             `json:"endDate,omitzero"`
+type BlockDateRangeFunnel struct {
+	Predefined    BlockPredefinedFunnel                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                 `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[BlockLookbackUnitFunnel] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                  `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                  `json:"endDate,omitzero"`
 }
 
-func (d DateRangeFunnel) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
+func (b BlockDateRangeFunnel) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
 }
 
-func (d *DateRangeFunnel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+func (b *BlockDateRangeFunnel) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DateRangeFunnel) GetPredefined() PredefinedFunnel {
-	if d == nil {
-		return PredefinedFunnel("")
+func (b *BlockDateRangeFunnel) GetPredefined() BlockPredefinedFunnel {
+	if b == nil {
+		return BlockPredefinedFunnel("")
 	}
-	return d.Predefined
+	return b.Predefined
 }
 
-func (d *DateRangeFunnel) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if d == nil {
+func (b *BlockDateRangeFunnel) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackValue
+	return b.LookbackValue
 }
 
-func (d *DateRangeFunnel) GetLookbackUnit() optionalnullable.OptionalNullable[LookbackUnitFunnel] {
-	if d == nil {
+func (b *BlockDateRangeFunnel) GetLookbackUnit() optionalnullable.OptionalNullable[BlockLookbackUnitFunnel] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackUnit
+	return b.LookbackUnit
 }
 
-func (d *DateRangeFunnel) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeFunnel) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.StartDate
+	return b.StartDate
 }
 
-func (d *DateRangeFunnel) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeFunnel) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.EndDate
+	return b.EndDate
 }
 
-// ShowAsFunnel - Deprecated: use `showAs` on each metric value.
+// DashboardShowAsFunnel - Deprecated: use `showAs` on each metric value.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-type ShowAsFunnel string
+type DashboardShowAsFunnel string
 
 const (
-	ShowAsFunnelTotal   ShowAsFunnel = "total"
-	ShowAsFunnelPerUnit ShowAsFunnel = "per_unit"
+	DashboardShowAsFunnelTotal               DashboardShowAsFunnel = "total"
+	DashboardShowAsFunnelPerUnit             DashboardShowAsFunnel = "per_unit"
+	DashboardShowAsFunnelPercentOfPopulation DashboardShowAsFunnel = "percent_of_population"
+	DashboardShowAsFunnelPerPopulationMember DashboardShowAsFunnel = "per_population_member"
 )
 
-func (e ShowAsFunnel) ToPointer() *ShowAsFunnel {
+func (e DashboardShowAsFunnel) ToPointer() *DashboardShowAsFunnel {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ShowAsFunnel) IsExact() bool {
+func (e *DashboardShowAsFunnel) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
 	return false
 }
 
-type ChartSettingsFunnel struct {
+type DashboardChartSettingsFunnel struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
-func (c ChartSettingsFunnel) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+func (d DashboardChartSettingsFunnel) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (c *ChartSettingsFunnel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+func (d *DashboardChartSettingsFunnel) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *ChartSettingsFunnel) GetCategoryAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsFunnel) GetCategoryAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.CategoryAxisLabel
+	return d.CategoryAxisLabel
 }
 
-func (c *ChartSettingsFunnel) GetValueAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsFunnel) GetValueAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.ValueAxisLabel
+	return d.ValueAxisLabel
 }
 
-func (c *ChartSettingsFunnel) GetAnchorYAxisToZero() *bool {
-	if c == nil {
+func (d *DashboardChartSettingsFunnel) GetAnchorYAxisToZero() *bool {
+	if d == nil {
 		return nil
 	}
-	return c.AnchorYAxisToZero
+	return d.AnchorYAxisToZero
+}
+
+func (d *DashboardChartSettingsFunnel) GetSeparateValueCharts() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.SeparateValueCharts
 }
 
 type DashboardStepOperator string
@@ -1728,15 +1739,15 @@ func (d *DashboardDatasetFunnel) GetYAxisScale() *DashboardYAxisScale {
 
 type DashboardConfigFunnel struct {
 	// ID of the datasource to query
-	Datasource string                 `json:"datasource"`
-	Dimensions []DimensionFunnelUnion `json:"dimensions"`
-	ChartType  ChartTypeFunnel        `json:"chartType"`
-	DateRange  DateRangeFunnel        `json:"dateRange"`
+	Datasource string                          `json:"datasource"`
+	Dimensions []DashboardDimensionFunnelUnion `json:"dimensions"`
+	ChartType  DashboardChartTypeFunnel        `json:"chartType"`
+	DateRange  BlockDateRangeFunnel            `json:"dateRange"`
 	// Deprecated: use `showAs` on each metric value.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	ShowAs        *ShowAsFunnel        `json:"showAs,omitzero"`
-	ChartSettings *ChartSettingsFunnel `json:"chartSettings,omitzero"`
+	ShowAs        *DashboardShowAsFunnel        `json:"showAs,omitzero"`
+	ChartSettings *DashboardChartSettingsFunnel `json:"chartSettings,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_   string                 `const:"funnel" json:"type"`
 	Dataset DashboardDatasetFunnel `json:"dataset"`
@@ -1760,35 +1771,35 @@ func (d *DashboardConfigFunnel) GetDatasource() string {
 	return d.Datasource
 }
 
-func (d *DashboardConfigFunnel) GetDimensions() []DimensionFunnelUnion {
+func (d *DashboardConfigFunnel) GetDimensions() []DashboardDimensionFunnelUnion {
 	if d == nil {
-		return []DimensionFunnelUnion{}
+		return []DashboardDimensionFunnelUnion{}
 	}
 	return d.Dimensions
 }
 
-func (d *DashboardConfigFunnel) GetChartType() ChartTypeFunnel {
+func (d *DashboardConfigFunnel) GetChartType() DashboardChartTypeFunnel {
 	if d == nil {
-		return ChartTypeFunnel("")
+		return DashboardChartTypeFunnel("")
 	}
 	return d.ChartType
 }
 
-func (d *DashboardConfigFunnel) GetDateRange() DateRangeFunnel {
+func (d *DashboardConfigFunnel) GetDateRange() BlockDateRangeFunnel {
 	if d == nil {
-		return DateRangeFunnel{}
+		return BlockDateRangeFunnel{}
 	}
 	return d.DateRange
 }
 
-func (d *DashboardConfigFunnel) GetShowAs() *ShowAsFunnel {
+func (d *DashboardConfigFunnel) GetShowAs() *DashboardShowAsFunnel {
 	if d == nil {
 		return nil
 	}
 	return d.ShowAs
 }
 
-func (d *DashboardConfigFunnel) GetChartSettings() *ChartSettingsFunnel {
+func (d *DashboardConfigFunnel) GetChartSettings() *DashboardChartSettingsFunnel {
 	if d == nil {
 		return nil
 	}
@@ -1815,11 +1826,11 @@ type BlockFunnelExploration struct {
 	Title                        string                                    `json:"title"`
 	Description                  string                                    `json:"description"`
 	SnapshotID                   *string                                   `json:"snapshotId,omitzero"`
-	Layout                       *Layout17                                 `json:"layout,omitzero"`
+	Layout                       *DashboardLayout17                        `json:"layout,omitzero"`
 	ExplorerAnalysisID           string                                    `json:"explorerAnalysisId"`
 	Comparison                   *BlockComparison9                         `json:"comparison,omitzero"`
 	ComparisonExplorerAnalysisID *string                                   `json:"comparisonExplorerAnalysisId,omitzero"`
-	GlobalControlSettings        *GlobalControlSettings9                   `json:"globalControlSettings,omitzero"`
+	GlobalControlSettings        *DashboardGlobalControlSettings9          `json:"globalControlSettings,omitzero"`
 	Config                       DashboardConfigFunnel                     `json:"config"`
 	LinkedFunnelMetricID         optionalnullable.OptionalNullable[string] `json:"linkedFunnelMetricId,omitzero"`
 }
@@ -1881,7 +1892,7 @@ func (b *BlockFunnelExploration) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockFunnelExploration) GetLayout() *Layout17 {
+func (b *BlockFunnelExploration) GetLayout() *DashboardLayout17 {
 	if b == nil {
 		return nil
 	}
@@ -1909,7 +1920,7 @@ func (b *BlockFunnelExploration) GetComparisonExplorerAnalysisID() *string {
 	return b.ComparisonExplorerAnalysisID
 }
 
-func (b *BlockFunnelExploration) GetGlobalControlSettings() *GlobalControlSettings9 {
+func (b *BlockFunnelExploration) GetGlobalControlSettings() *DashboardGlobalControlSettings9 {
 	if b == nil {
 		return nil
 	}
@@ -1930,7 +1941,7 @@ func (b *BlockFunnelExploration) GetLinkedFunnelMetricID() optionalnullable.Opti
 	return b.LinkedFunnelMetricID
 }
 
-type Layout16 struct {
+type DashboardLayout16 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -1938,54 +1949,54 @@ type Layout16 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout16) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout16) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout16) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout16) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout16) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout16) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout16) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout16) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout16) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout16) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout16) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout16) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout16) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout16) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout16
-// #endregion class-body-layout16
+// #region class-body-dashboardlayout16
+// #endregion class-body-dashboardlayout16
 
 type BlockMode8 string
 
@@ -2163,64 +2174,64 @@ func (b *BlockComparison8) GetPreviousTimeFrame() *BlockPreviousTimeFrame8 {
 // #region class-body-blockcomparison8
 // #endregion class-body-blockcomparison8
 
-type GlobalControlSettings8 struct {
+type DashboardGlobalControlSettings8 struct {
 	DateRange *bool `json:"dateRange,omitzero"`
 }
 
-func (g GlobalControlSettings8) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings8) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings8) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings8) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings8) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings8) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-// #region class-body-globalcontrolsettings8
-// #endregion class-body-globalcontrolsettings8
+// #region class-body-dashboardglobalcontrolsettings8
+// #endregion class-body-dashboardglobalcontrolsettings8
 
-type DimensionOperatorSQL string
+type DashboardDimensionOperatorSQL string
 
 const (
-	DimensionOperatorSQLEqual             DimensionOperatorSQL = "="
-	DimensionOperatorSQLNotEqual          DimensionOperatorSQL = "!="
-	DimensionOperatorSQLLessThan          DimensionOperatorSQL = "<"
-	DimensionOperatorSQLLessThanEqual     DimensionOperatorSQL = "<="
-	DimensionOperatorSQLGreaterThan       DimensionOperatorSQL = ">"
-	DimensionOperatorSQLGreaterThanEqual  DimensionOperatorSQL = ">="
-	DimensionOperatorSQLBetween           DimensionOperatorSQL = "between"
-	DimensionOperatorSQLNotBetween        DimensionOperatorSQL = "not_between"
-	DimensionOperatorSQLIn                DimensionOperatorSQL = "in"
-	DimensionOperatorSQLNotIn             DimensionOperatorSQL = "not_in"
-	DimensionOperatorSQLContains          DimensionOperatorSQL = "contains"
-	DimensionOperatorSQLNotContains       DimensionOperatorSQL = "not_contains"
-	DimensionOperatorSQLMatchesPattern    DimensionOperatorSQL = "matches_pattern"
-	DimensionOperatorSQLNotMatchesPattern DimensionOperatorSQL = "not_matches_pattern"
-	DimensionOperatorSQLStartsWith        DimensionOperatorSQL = "starts_with"
-	DimensionOperatorSQLEndsWith          DimensionOperatorSQL = "ends_with"
-	DimensionOperatorSQLIsNull            DimensionOperatorSQL = "is_null"
-	DimensionOperatorSQLNotNull           DimensionOperatorSQL = "not_null"
-	DimensionOperatorSQLIsTrue            DimensionOperatorSQL = "is_true"
-	DimensionOperatorSQLIsFalse           DimensionOperatorSQL = "is_false"
-	DimensionOperatorSQLSQLExpr           DimensionOperatorSQL = "sql_expr"
-	DimensionOperatorSQLSavedFilter       DimensionOperatorSQL = "saved_filter"
+	DashboardDimensionOperatorSQLEqual             DashboardDimensionOperatorSQL = "="
+	DashboardDimensionOperatorSQLNotEqual          DashboardDimensionOperatorSQL = "!="
+	DashboardDimensionOperatorSQLLessThan          DashboardDimensionOperatorSQL = "<"
+	DashboardDimensionOperatorSQLLessThanEqual     DashboardDimensionOperatorSQL = "<="
+	DashboardDimensionOperatorSQLGreaterThan       DashboardDimensionOperatorSQL = ">"
+	DashboardDimensionOperatorSQLGreaterThanEqual  DashboardDimensionOperatorSQL = ">="
+	DashboardDimensionOperatorSQLBetween           DashboardDimensionOperatorSQL = "between"
+	DashboardDimensionOperatorSQLNotBetween        DashboardDimensionOperatorSQL = "not_between"
+	DashboardDimensionOperatorSQLIn                DashboardDimensionOperatorSQL = "in"
+	DashboardDimensionOperatorSQLNotIn             DashboardDimensionOperatorSQL = "not_in"
+	DashboardDimensionOperatorSQLContains          DashboardDimensionOperatorSQL = "contains"
+	DashboardDimensionOperatorSQLNotContains       DashboardDimensionOperatorSQL = "not_contains"
+	DashboardDimensionOperatorSQLMatchesPattern    DashboardDimensionOperatorSQL = "matches_pattern"
+	DashboardDimensionOperatorSQLNotMatchesPattern DashboardDimensionOperatorSQL = "not_matches_pattern"
+	DashboardDimensionOperatorSQLStartsWith        DashboardDimensionOperatorSQL = "starts_with"
+	DashboardDimensionOperatorSQLEndsWith          DashboardDimensionOperatorSQL = "ends_with"
+	DashboardDimensionOperatorSQLIsNull            DashboardDimensionOperatorSQL = "is_null"
+	DashboardDimensionOperatorSQLNotNull           DashboardDimensionOperatorSQL = "not_null"
+	DashboardDimensionOperatorSQLIsTrue            DashboardDimensionOperatorSQL = "is_true"
+	DashboardDimensionOperatorSQLIsFalse           DashboardDimensionOperatorSQL = "is_false"
+	DashboardDimensionOperatorSQLSQLExpr           DashboardDimensionOperatorSQL = "sql_expr"
+	DashboardDimensionOperatorSQLSavedFilter       DashboardDimensionOperatorSQL = "saved_filter"
 )
 
-func (e DimensionOperatorSQL) ToPointer() *DimensionOperatorSQL {
+func (e DashboardDimensionOperatorSQL) ToPointer() *DashboardDimensionOperatorSQL {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DimensionOperatorSQL) IsExact() bool {
+func (e *DashboardDimensionOperatorSQL) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "=", "!=", "<", "<=", ">", ">=", "between", "not_between", "in", "not_in", "contains", "not_contains", "matches_pattern", "not_matches_pattern", "starts_with", "ends_with", "is_null", "not_null", "is_true", "is_false", "sql_expr", "saved_filter":
@@ -2230,191 +2241,191 @@ func (e *DimensionOperatorSQL) IsExact() bool {
 	return false
 }
 
-type FilterSQL struct {
-	Operator DimensionOperatorSQL `json:"operator"`
-	Column   *string              `json:"column,omitzero"`
-	Values   []string             `json:"values,omitzero"`
+type DashboardFilterSQL struct {
+	Operator DashboardDimensionOperatorSQL `json:"operator"`
+	Column   *string                       `json:"column,omitzero"`
+	Values   []string                      `json:"values,omitzero"`
 }
 
-func (f FilterSQL) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(f, "", false)
-}
-
-func (f *FilterSQL) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &f, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (f *FilterSQL) GetOperator() DimensionOperatorSQL {
-	if f == nil {
-		return DimensionOperatorSQL("")
-	}
-	return f.Operator
-}
-
-func (f *FilterSQL) GetColumn() *string {
-	if f == nil {
-		return nil
-	}
-	return f.Column
-}
-
-func (f *FilterSQL) GetValues() []string {
-	if f == nil {
-		return nil
-	}
-	return f.Values
-}
-
-type SliceSQL struct {
-	Name    string      `json:"name"`
-	Filters []FilterSQL `json:"filters"`
-}
-
-func (s SliceSQL) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
-}
-
-func (s *SliceSQL) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (s *SliceSQL) GetName() string {
-	if s == nil {
-		return ""
-	}
-	return s.Name
-}
-
-func (s *SliceSQL) GetFilters() []FilterSQL {
-	if s == nil {
-		return []FilterSQL{}
-	}
-	return s.Filters
-}
-
-type DimensionSQLSlice struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string     `const:"slice" json:"dimensionType"`
-	Slices        []SliceSQL `json:"slices"`
-}
-
-func (d DimensionSQLSlice) MarshalJSON() ([]byte, error) {
+func (d DashboardFilterSQL) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionSQLSlice) UnmarshalJSON(data []byte) error {
+func (d *DashboardFilterSQL) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionSQLSlice) GetDimensionType() string {
+func (d *DashboardFilterSQL) GetOperator() DashboardDimensionOperatorSQL {
+	if d == nil {
+		return DashboardDimensionOperatorSQL("")
+	}
+	return d.Operator
+}
+
+func (d *DashboardFilterSQL) GetColumn() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Column
+}
+
+func (d *DashboardFilterSQL) GetValues() []string {
+	if d == nil {
+		return nil
+	}
+	return d.Values
+}
+
+type DashboardSliceSQL struct {
+	Name    string               `json:"name"`
+	Filters []DashboardFilterSQL `json:"filters"`
+}
+
+func (d DashboardSliceSQL) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardSliceSQL) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardSliceSQL) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+func (d *DashboardSliceSQL) GetFilters() []DashboardFilterSQL {
+	if d == nil {
+		return []DashboardFilterSQL{}
+	}
+	return d.Filters
+}
+
+type DashboardDimensionSQLSlice struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string              `const:"slice" json:"dimensionType"`
+	Slices        []DashboardSliceSQL `json:"slices"`
+}
+
+func (d DashboardDimensionSQLSlice) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionSQLSlice) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionSQLSlice) GetDimensionType() string {
 	return "slice"
 }
 
-func (d *DimensionSQLSlice) GetSlices() []SliceSQL {
+func (d *DashboardDimensionSQLSlice) GetSlices() []DashboardSliceSQL {
 	if d == nil {
-		return []SliceSQL{}
+		return []DashboardSliceSQL{}
 	}
 	return d.Slices
 }
 
-type DimensionSQLStatic struct {
+type DashboardDimensionSQLStatic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string   `const:"static" json:"dimensionType"`
 	Column        string   `json:"column"`
 	Values        []string `json:"values"`
 }
 
-func (d DimensionSQLStatic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionSQLStatic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionSQLStatic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionSQLStatic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionSQLStatic) GetDimensionType() string {
+func (d *DashboardDimensionSQLStatic) GetDimensionType() string {
 	return "static"
 }
 
-func (d *DimensionSQLStatic) GetColumn() string {
+func (d *DashboardDimensionSQLStatic) GetColumn() string {
 	if d == nil {
 		return ""
 	}
 	return d.Column
 }
 
-func (d *DimensionSQLStatic) GetValues() []string {
+func (d *DashboardDimensionSQLStatic) GetValues() []string {
 	if d == nil {
 		return []string{}
 	}
 	return d.Values
 }
 
-type DimensionSQLDynamic struct {
+type DashboardDimensionSQLDynamic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string  `const:"dynamic" json:"dimensionType"`
 	Column        *string `json:"column"`
 	MaxValues     float64 `json:"maxValues"`
 }
 
-func (d DimensionSQLDynamic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionSQLDynamic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionSQLDynamic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionSQLDynamic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionSQLDynamic) GetDimensionType() string {
+func (d *DashboardDimensionSQLDynamic) GetDimensionType() string {
 	return "dynamic"
 }
 
-func (d *DimensionSQLDynamic) GetColumn() *string {
+func (d *DashboardDimensionSQLDynamic) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionSQLDynamic) GetMaxValues() float64 {
+func (d *DashboardDimensionSQLDynamic) GetMaxValues() float64 {
 	if d == nil {
 		return 0.0
 	}
 	return d.MaxValues
 }
 
-type DateGranularitySQL string
+type BlockDateGranularitySQL string
 
 const (
-	DateGranularitySQLAuto  DateGranularitySQL = "auto"
-	DateGranularitySQLHour  DateGranularitySQL = "hour"
-	DateGranularitySQLDay   DateGranularitySQL = "day"
-	DateGranularitySQLWeek  DateGranularitySQL = "week"
-	DateGranularitySQLMonth DateGranularitySQL = "month"
-	DateGranularitySQLYear  DateGranularitySQL = "year"
+	BlockDateGranularitySQLAuto  BlockDateGranularitySQL = "auto"
+	BlockDateGranularitySQLHour  BlockDateGranularitySQL = "hour"
+	BlockDateGranularitySQLDay   BlockDateGranularitySQL = "day"
+	BlockDateGranularitySQLWeek  BlockDateGranularitySQL = "week"
+	BlockDateGranularitySQLMonth BlockDateGranularitySQL = "month"
+	BlockDateGranularitySQLYear  BlockDateGranularitySQL = "year"
 )
 
-func (e DateGranularitySQL) ToPointer() *DateGranularitySQL {
+func (e BlockDateGranularitySQL) ToPointer() *BlockDateGranularitySQL {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DateGranularitySQL) IsExact() bool {
+func (e *BlockDateGranularitySQL) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "auto", "hour", "day", "week", "month", "year":
@@ -2424,114 +2435,114 @@ func (e *DateGranularitySQL) IsExact() bool {
 	return false
 }
 
-type DimensionSQLDate struct {
+type DashboardDimensionSQLDate struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType   string             `const:"date" json:"dimensionType"`
-	Column          *string            `json:"column"`
-	DateGranularity DateGranularitySQL `json:"dateGranularity"`
+	dimensionType   string                  `const:"date" json:"dimensionType"`
+	Column          *string                 `json:"column"`
+	DateGranularity BlockDateGranularitySQL `json:"dateGranularity"`
 }
 
-func (d DimensionSQLDate) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionSQLDate) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionSQLDate) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionSQLDate) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionSQLDate) GetDimensionType() string {
+func (d *DashboardDimensionSQLDate) GetDimensionType() string {
 	return "date"
 }
 
-func (d *DimensionSQLDate) GetColumn() *string {
+func (d *DashboardDimensionSQLDate) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionSQLDate) GetDateGranularity() DateGranularitySQL {
+func (d *DashboardDimensionSQLDate) GetDateGranularity() BlockDateGranularitySQL {
 	if d == nil {
-		return DateGranularitySQL("")
+		return BlockDateGranularitySQL("")
 	}
 	return d.DateGranularity
 }
 
-type DimensionSQLUnionType string
+type DashboardDimensionSQLUnionType string
 
 const (
-	DimensionSQLUnionTypeDate    DimensionSQLUnionType = "date"
-	DimensionSQLUnionTypeDynamic DimensionSQLUnionType = "dynamic"
-	DimensionSQLUnionTypeStatic  DimensionSQLUnionType = "static"
-	DimensionSQLUnionTypeSlice   DimensionSQLUnionType = "slice"
-	DimensionSQLUnionTypeUnknown DimensionSQLUnionType = "UNKNOWN"
+	DashboardDimensionSQLUnionTypeDate    DashboardDimensionSQLUnionType = "date"
+	DashboardDimensionSQLUnionTypeDynamic DashboardDimensionSQLUnionType = "dynamic"
+	DashboardDimensionSQLUnionTypeStatic  DashboardDimensionSQLUnionType = "static"
+	DashboardDimensionSQLUnionTypeSlice   DashboardDimensionSQLUnionType = "slice"
+	DashboardDimensionSQLUnionTypeUnknown DashboardDimensionSQLUnionType = "UNKNOWN"
 )
 
-type DimensionSQLUnion struct {
-	DimensionSQLDate    *DimensionSQLDate    `queryParam:"inline" union:"member"`
-	DimensionSQLDynamic *DimensionSQLDynamic `queryParam:"inline" union:"member"`
-	DimensionSQLStatic  *DimensionSQLStatic  `queryParam:"inline" union:"member"`
-	DimensionSQLSlice   *DimensionSQLSlice   `queryParam:"inline" union:"member"`
-	UnknownRaw          json.RawMessage      `json:"-" union:"unknown"`
+type DashboardDimensionSQLUnion struct {
+	DashboardDimensionSQLDate    *DashboardDimensionSQLDate    `queryParam:"inline" union:"member"`
+	DashboardDimensionSQLDynamic *DashboardDimensionSQLDynamic `queryParam:"inline" union:"member"`
+	DashboardDimensionSQLStatic  *DashboardDimensionSQLStatic  `queryParam:"inline" union:"member"`
+	DashboardDimensionSQLSlice   *DashboardDimensionSQLSlice   `queryParam:"inline" union:"member"`
+	UnknownRaw                   json.RawMessage               `json:"-" union:"unknown"`
 
-	Type DimensionSQLUnionType
+	Type DashboardDimensionSQLUnionType
 }
 
-func CreateDimensionSQLUnionDate(date DimensionSQLDate) DimensionSQLUnion {
-	typ := DimensionSQLUnionTypeDate
+func CreateDashboardDimensionSQLUnionDate(date DashboardDimensionSQLDate) DashboardDimensionSQLUnion {
+	typ := DashboardDimensionSQLUnionTypeDate
 
-	return DimensionSQLUnion{
-		DimensionSQLDate: &date,
-		Type:             typ,
+	return DashboardDimensionSQLUnion{
+		DashboardDimensionSQLDate: &date,
+		Type:                      typ,
 	}
 }
 
-func CreateDimensionSQLUnionDynamic(dynamic DimensionSQLDynamic) DimensionSQLUnion {
-	typ := DimensionSQLUnionTypeDynamic
+func CreateDashboardDimensionSQLUnionDynamic(dynamic DashboardDimensionSQLDynamic) DashboardDimensionSQLUnion {
+	typ := DashboardDimensionSQLUnionTypeDynamic
 
-	return DimensionSQLUnion{
-		DimensionSQLDynamic: &dynamic,
-		Type:                typ,
+	return DashboardDimensionSQLUnion{
+		DashboardDimensionSQLDynamic: &dynamic,
+		Type:                         typ,
 	}
 }
 
-func CreateDimensionSQLUnionStatic(static DimensionSQLStatic) DimensionSQLUnion {
-	typ := DimensionSQLUnionTypeStatic
+func CreateDashboardDimensionSQLUnionStatic(static DashboardDimensionSQLStatic) DashboardDimensionSQLUnion {
+	typ := DashboardDimensionSQLUnionTypeStatic
 
-	return DimensionSQLUnion{
-		DimensionSQLStatic: &static,
-		Type:               typ,
+	return DashboardDimensionSQLUnion{
+		DashboardDimensionSQLStatic: &static,
+		Type:                        typ,
 	}
 }
 
-func CreateDimensionSQLUnionSlice(slice DimensionSQLSlice) DimensionSQLUnion {
-	typ := DimensionSQLUnionTypeSlice
+func CreateDashboardDimensionSQLUnionSlice(slice DashboardDimensionSQLSlice) DashboardDimensionSQLUnion {
+	typ := DashboardDimensionSQLUnionTypeSlice
 
-	return DimensionSQLUnion{
-		DimensionSQLSlice: &slice,
-		Type:              typ,
+	return DashboardDimensionSQLUnion{
+		DashboardDimensionSQLSlice: &slice,
+		Type:                       typ,
 	}
 }
 
-func CreateDimensionSQLUnionUnknown(raw json.RawMessage) DimensionSQLUnion {
-	return DimensionSQLUnion{
+func CreateDashboardDimensionSQLUnionUnknown(raw json.RawMessage) DashboardDimensionSQLUnion {
+	return DashboardDimensionSQLUnion{
 		UnknownRaw: raw,
-		Type:       DimensionSQLUnionTypeUnknown,
+		Type:       DashboardDimensionSQLUnionTypeUnknown,
 	}
 }
 
-func (u DimensionSQLUnion) GetUnknownRaw() json.RawMessage {
+func (u DashboardDimensionSQLUnion) GetUnknownRaw() json.RawMessage {
 	return u.UnknownRaw
 }
 
-func (u DimensionSQLUnion) IsUnknown() bool {
-	return u.Type == DimensionSQLUnionTypeUnknown
+func (u DashboardDimensionSQLUnion) IsUnknown() bool {
+	return u.Type == DashboardDimensionSQLUnionTypeUnknown
 }
 
-func (u *DimensionSQLUnion) UnmarshalJSON(data []byte) error {
+func (u *DashboardDimensionSQLUnion) UnmarshalJSON(data []byte) error {
 
 	type discriminator struct {
 		DimensionType string `json:"dimensionType"`
@@ -2540,104 +2551,104 @@ func (u *DimensionSQLUnion) UnmarshalJSON(data []byte) error {
 	dis := new(discriminator)
 	if err := json.Unmarshal(data, &dis); err != nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionSQLUnionTypeUnknown
+		u.Type = DashboardDimensionSQLUnionTypeUnknown
 		return nil
 	}
 	if dis == nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionSQLUnionTypeUnknown
+		u.Type = DashboardDimensionSQLUnionTypeUnknown
 		return nil
 	}
 
 	switch dis.DimensionType {
 	case "date":
-		dimensionSQLDate := new(DimensionSQLDate)
-		if err := utils.UnmarshalJSON(data, &dimensionSQLDate, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DimensionSQLDate within DimensionSQLUnion: %w", string(data), err)
+		dashboardDimensionSQLDate := new(DashboardDimensionSQLDate)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionSQLDate, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DashboardDimensionSQLDate within DashboardDimensionSQLUnion: %w", string(data), err)
 		}
 
-		u.DimensionSQLDate = dimensionSQLDate
-		u.Type = DimensionSQLUnionTypeDate
+		u.DashboardDimensionSQLDate = dashboardDimensionSQLDate
+		u.Type = DashboardDimensionSQLUnionTypeDate
 		return nil
 	case "dynamic":
-		dimensionSQLDynamic := new(DimensionSQLDynamic)
-		if err := utils.UnmarshalJSON(data, &dimensionSQLDynamic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DimensionSQLDynamic within DimensionSQLUnion: %w", string(data), err)
+		dashboardDimensionSQLDynamic := new(DashboardDimensionSQLDynamic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionSQLDynamic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DashboardDimensionSQLDynamic within DashboardDimensionSQLUnion: %w", string(data), err)
 		}
 
-		u.DimensionSQLDynamic = dimensionSQLDynamic
-		u.Type = DimensionSQLUnionTypeDynamic
+		u.DashboardDimensionSQLDynamic = dashboardDimensionSQLDynamic
+		u.Type = DashboardDimensionSQLUnionTypeDynamic
 		return nil
 	case "static":
-		dimensionSQLStatic := new(DimensionSQLStatic)
-		if err := utils.UnmarshalJSON(data, &dimensionSQLStatic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DimensionSQLStatic within DimensionSQLUnion: %w", string(data), err)
+		dashboardDimensionSQLStatic := new(DashboardDimensionSQLStatic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionSQLStatic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DashboardDimensionSQLStatic within DashboardDimensionSQLUnion: %w", string(data), err)
 		}
 
-		u.DimensionSQLStatic = dimensionSQLStatic
-		u.Type = DimensionSQLUnionTypeStatic
+		u.DashboardDimensionSQLStatic = dashboardDimensionSQLStatic
+		u.Type = DashboardDimensionSQLUnionTypeStatic
 		return nil
 	case "slice":
-		dimensionSQLSlice := new(DimensionSQLSlice)
-		if err := utils.UnmarshalJSON(data, &dimensionSQLSlice, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DimensionSQLSlice within DimensionSQLUnion: %w", string(data), err)
+		dashboardDimensionSQLSlice := new(DashboardDimensionSQLSlice)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionSQLSlice, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DashboardDimensionSQLSlice within DashboardDimensionSQLUnion: %w", string(data), err)
 		}
 
-		u.DimensionSQLSlice = dimensionSQLSlice
-		u.Type = DimensionSQLUnionTypeSlice
+		u.DashboardDimensionSQLSlice = dashboardDimensionSQLSlice
+		u.Type = DashboardDimensionSQLUnionTypeSlice
 		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionSQLUnionTypeUnknown
+		u.Type = DashboardDimensionSQLUnionTypeUnknown
 		return nil
 	}
 
 }
 
-func (u DimensionSQLUnion) MarshalJSON() ([]byte, error) {
-	if u.DimensionSQLDate != nil {
-		return utils.MarshalJSON(u.DimensionSQLDate, "", true)
+func (u DashboardDimensionSQLUnion) MarshalJSON() ([]byte, error) {
+	if u.DashboardDimensionSQLDate != nil {
+		return utils.MarshalJSON(u.DashboardDimensionSQLDate, "", true)
 	}
 
-	if u.DimensionSQLDynamic != nil {
-		return utils.MarshalJSON(u.DimensionSQLDynamic, "", true)
+	if u.DashboardDimensionSQLDynamic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionSQLDynamic, "", true)
 	}
 
-	if u.DimensionSQLStatic != nil {
-		return utils.MarshalJSON(u.DimensionSQLStatic, "", true)
+	if u.DashboardDimensionSQLStatic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionSQLStatic, "", true)
 	}
 
-	if u.DimensionSQLSlice != nil {
-		return utils.MarshalJSON(u.DimensionSQLSlice, "", true)
+	if u.DashboardDimensionSQLSlice != nil {
+		return utils.MarshalJSON(u.DashboardDimensionSQLSlice, "", true)
 	}
 
 	if u.UnknownRaw != nil {
 		return json.RawMessage(u.UnknownRaw), nil
 	}
-	return nil, errors.New("could not marshal union type DimensionSQLUnion: all fields are null")
+	return nil, errors.New("could not marshal union type DashboardDimensionSQLUnion: all fields are null")
 }
 
-type ChartTypeSQL string
+type DashboardChartTypeSQL string
 
 const (
-	ChartTypeSQLLine                 ChartTypeSQL = "line"
-	ChartTypeSQLArea                 ChartTypeSQL = "area"
-	ChartTypeSQLTimeseriesTable      ChartTypeSQL = "timeseries-table"
-	ChartTypeSQLTable                ChartTypeSQL = "table"
-	ChartTypeSQLBar                  ChartTypeSQL = "bar"
-	ChartTypeSQLStackedBar           ChartTypeSQL = "stackedBar"
-	ChartTypeSQLHorizontalBar        ChartTypeSQL = "horizontalBar"
-	ChartTypeSQLStackedHorizontalBar ChartTypeSQL = "stackedHorizontalBar"
-	ChartTypeSQLBigNumber            ChartTypeSQL = "bigNumber"
-	ChartTypeSQLRawTable             ChartTypeSQL = "rawTable"
+	DashboardChartTypeSQLLine                 DashboardChartTypeSQL = "line"
+	DashboardChartTypeSQLArea                 DashboardChartTypeSQL = "area"
+	DashboardChartTypeSQLTimeseriesTable      DashboardChartTypeSQL = "timeseries-table"
+	DashboardChartTypeSQLTable                DashboardChartTypeSQL = "table"
+	DashboardChartTypeSQLBar                  DashboardChartTypeSQL = "bar"
+	DashboardChartTypeSQLStackedBar           DashboardChartTypeSQL = "stackedBar"
+	DashboardChartTypeSQLHorizontalBar        DashboardChartTypeSQL = "horizontalBar"
+	DashboardChartTypeSQLStackedHorizontalBar DashboardChartTypeSQL = "stackedHorizontalBar"
+	DashboardChartTypeSQLBigNumber            DashboardChartTypeSQL = "bigNumber"
+	DashboardChartTypeSQLRawTable             DashboardChartTypeSQL = "rawTable"
 )
 
-func (e ChartTypeSQL) ToPointer() *ChartTypeSQL {
+func (e DashboardChartTypeSQL) ToPointer() *DashboardChartTypeSQL {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ChartTypeSQL) IsExact() bool {
+func (e *DashboardChartTypeSQL) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "line", "area", "timeseries-table", "table", "bar", "stackedBar", "horizontalBar", "stackedHorizontalBar", "bigNumber", "rawTable":
@@ -2647,26 +2658,26 @@ func (e *ChartTypeSQL) IsExact() bool {
 	return false
 }
 
-type PredefinedSQL string
+type BlockPredefinedSQL string
 
 const (
-	PredefinedSQLToday            PredefinedSQL = "today"
-	PredefinedSQLYesterday        PredefinedSQL = "yesterday"
-	PredefinedSQLLast7Days        PredefinedSQL = "last7Days"
-	PredefinedSQLLast30Days       PredefinedSQL = "last30Days"
-	PredefinedSQLLast90Days       PredefinedSQL = "last90Days"
-	PredefinedSQLLast12Months     PredefinedSQL = "last12Months"
-	PredefinedSQLLastCalendarYear PredefinedSQL = "lastCalendarYear"
-	PredefinedSQLCustomLookback   PredefinedSQL = "customLookback"
-	PredefinedSQLCustomDateRange  PredefinedSQL = "customDateRange"
+	BlockPredefinedSQLToday            BlockPredefinedSQL = "today"
+	BlockPredefinedSQLYesterday        BlockPredefinedSQL = "yesterday"
+	BlockPredefinedSQLLast7Days        BlockPredefinedSQL = "last7Days"
+	BlockPredefinedSQLLast30Days       BlockPredefinedSQL = "last30Days"
+	BlockPredefinedSQLLast90Days       BlockPredefinedSQL = "last90Days"
+	BlockPredefinedSQLLast12Months     BlockPredefinedSQL = "last12Months"
+	BlockPredefinedSQLLastCalendarYear BlockPredefinedSQL = "lastCalendarYear"
+	BlockPredefinedSQLCustomLookback   BlockPredefinedSQL = "customLookback"
+	BlockPredefinedSQLCustomDateRange  BlockPredefinedSQL = "customDateRange"
 )
 
-func (e PredefinedSQL) ToPointer() *PredefinedSQL {
+func (e BlockPredefinedSQL) ToPointer() *BlockPredefinedSQL {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PredefinedSQL) IsExact() bool {
+func (e *BlockPredefinedSQL) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -2676,21 +2687,21 @@ func (e *PredefinedSQL) IsExact() bool {
 	return false
 }
 
-type LookbackUnitSQL string
+type BlockLookbackUnitSQL string
 
 const (
-	LookbackUnitSQLHour  LookbackUnitSQL = "hour"
-	LookbackUnitSQLDay   LookbackUnitSQL = "day"
-	LookbackUnitSQLWeek  LookbackUnitSQL = "week"
-	LookbackUnitSQLMonth LookbackUnitSQL = "month"
+	BlockLookbackUnitSQLHour  BlockLookbackUnitSQL = "hour"
+	BlockLookbackUnitSQLDay   BlockLookbackUnitSQL = "day"
+	BlockLookbackUnitSQLWeek  BlockLookbackUnitSQL = "week"
+	BlockLookbackUnitSQLMonth BlockLookbackUnitSQL = "month"
 )
 
-func (e LookbackUnitSQL) ToPointer() *LookbackUnitSQL {
+func (e BlockLookbackUnitSQL) ToPointer() *BlockLookbackUnitSQL {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *LookbackUnitSQL) IsExact() bool {
+func (e *BlockLookbackUnitSQL) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -2700,122 +2711,133 @@ func (e *LookbackUnitSQL) IsExact() bool {
 	return false
 }
 
-type DateRangeSQL struct {
-	Predefined    PredefinedSQL                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]         `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[LookbackUnitSQL] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]          `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]          `json:"endDate,omitzero"`
+type BlockDateRangeSQL struct {
+	Predefined    BlockPredefinedSQL                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]              `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[BlockLookbackUnitSQL] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]               `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]               `json:"endDate,omitzero"`
 }
 
-func (d DateRangeSQL) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
+func (b BlockDateRangeSQL) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
 }
 
-func (d *DateRangeSQL) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+func (b *BlockDateRangeSQL) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DateRangeSQL) GetPredefined() PredefinedSQL {
-	if d == nil {
-		return PredefinedSQL("")
+func (b *BlockDateRangeSQL) GetPredefined() BlockPredefinedSQL {
+	if b == nil {
+		return BlockPredefinedSQL("")
 	}
-	return d.Predefined
+	return b.Predefined
 }
 
-func (d *DateRangeSQL) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if d == nil {
+func (b *BlockDateRangeSQL) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackValue
+	return b.LookbackValue
 }
 
-func (d *DateRangeSQL) GetLookbackUnit() optionalnullable.OptionalNullable[LookbackUnitSQL] {
-	if d == nil {
+func (b *BlockDateRangeSQL) GetLookbackUnit() optionalnullable.OptionalNullable[BlockLookbackUnitSQL] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackUnit
+	return b.LookbackUnit
 }
 
-func (d *DateRangeSQL) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeSQL) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.StartDate
+	return b.StartDate
 }
 
-func (d *DateRangeSQL) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeSQL) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.EndDate
+	return b.EndDate
 }
 
-// ShowAsSQL - Deprecated: use `showAs` on each metric value.
+// DashboardShowAsSQL - Deprecated: use `showAs` on each metric value.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-type ShowAsSQL string
+type DashboardShowAsSQL string
 
 const (
-	ShowAsSQLTotal   ShowAsSQL = "total"
-	ShowAsSQLPerUnit ShowAsSQL = "per_unit"
+	DashboardShowAsSQLTotal               DashboardShowAsSQL = "total"
+	DashboardShowAsSQLPerUnit             DashboardShowAsSQL = "per_unit"
+	DashboardShowAsSQLPercentOfPopulation DashboardShowAsSQL = "percent_of_population"
+	DashboardShowAsSQLPerPopulationMember DashboardShowAsSQL = "per_population_member"
 )
 
-func (e ShowAsSQL) ToPointer() *ShowAsSQL {
+func (e DashboardShowAsSQL) ToPointer() *DashboardShowAsSQL {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ShowAsSQL) IsExact() bool {
+func (e *DashboardShowAsSQL) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
 	return false
 }
 
-type ChartSettingsSQL struct {
+type DashboardChartSettingsSQL struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
-func (c ChartSettingsSQL) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+func (d DashboardChartSettingsSQL) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (c *ChartSettingsSQL) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+func (d *DashboardChartSettingsSQL) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *ChartSettingsSQL) GetCategoryAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsSQL) GetCategoryAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.CategoryAxisLabel
+	return d.CategoryAxisLabel
 }
 
-func (c *ChartSettingsSQL) GetValueAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsSQL) GetValueAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.ValueAxisLabel
+	return d.ValueAxisLabel
 }
 
-func (c *ChartSettingsSQL) GetAnchorYAxisToZero() *bool {
-	if c == nil {
+func (d *DashboardChartSettingsSQL) GetAnchorYAxisToZero() *bool {
+	if d == nil {
 		return nil
 	}
-	return c.AnchorYAxisToZero
+	return d.AnchorYAxisToZero
+}
+
+func (d *DashboardChartSettingsSQL) GetSeparateValueCharts() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.SeparateValueCharts
 }
 
 type DashboardColumnTypesSQL string
@@ -3068,15 +3090,15 @@ func (d *DashboardDatasetSQL) GetHiddenColumns() []string {
 
 type DashboardConfigSQL struct {
 	// ID of the datasource to query
-	Datasource string              `json:"datasource"`
-	Dimensions []DimensionSQLUnion `json:"dimensions"`
-	ChartType  ChartTypeSQL        `json:"chartType"`
-	DateRange  DateRangeSQL        `json:"dateRange"`
+	Datasource string                       `json:"datasource"`
+	Dimensions []DashboardDimensionSQLUnion `json:"dimensions"`
+	ChartType  DashboardChartTypeSQL        `json:"chartType"`
+	DateRange  BlockDateRangeSQL            `json:"dateRange"`
 	// Deprecated: use `showAs` on each metric value.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	ShowAs        *ShowAsSQL        `json:"showAs,omitzero"`
-	ChartSettings *ChartSettingsSQL `json:"chartSettings,omitzero"`
+	ShowAs        *DashboardShowAsSQL        `json:"showAs,omitzero"`
+	ChartSettings *DashboardChartSettingsSQL `json:"chartSettings,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_   string              `const:"sql" json:"type"`
 	Dataset DashboardDatasetSQL `json:"dataset"`
@@ -3100,35 +3122,35 @@ func (d *DashboardConfigSQL) GetDatasource() string {
 	return d.Datasource
 }
 
-func (d *DashboardConfigSQL) GetDimensions() []DimensionSQLUnion {
+func (d *DashboardConfigSQL) GetDimensions() []DashboardDimensionSQLUnion {
 	if d == nil {
-		return []DimensionSQLUnion{}
+		return []DashboardDimensionSQLUnion{}
 	}
 	return d.Dimensions
 }
 
-func (d *DashboardConfigSQL) GetChartType() ChartTypeSQL {
+func (d *DashboardConfigSQL) GetChartType() DashboardChartTypeSQL {
 	if d == nil {
-		return ChartTypeSQL("")
+		return DashboardChartTypeSQL("")
 	}
 	return d.ChartType
 }
 
-func (d *DashboardConfigSQL) GetDateRange() DateRangeSQL {
+func (d *DashboardConfigSQL) GetDateRange() BlockDateRangeSQL {
 	if d == nil {
-		return DateRangeSQL{}
+		return BlockDateRangeSQL{}
 	}
 	return d.DateRange
 }
 
-func (d *DashboardConfigSQL) GetShowAs() *ShowAsSQL {
+func (d *DashboardConfigSQL) GetShowAs() *DashboardShowAsSQL {
 	if d == nil {
 		return nil
 	}
 	return d.ShowAs
 }
 
-func (d *DashboardConfigSQL) GetChartSettings() *ChartSettingsSQL {
+func (d *DashboardConfigSQL) GetChartSettings() *DashboardChartSettingsSQL {
 	if d == nil {
 		return nil
 	}
@@ -3151,16 +3173,16 @@ type BlockSQLExploration struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                        string                  `const:"sql-exploration" json:"type"`
-	Title                        string                  `json:"title"`
-	Description                  string                  `json:"description"`
-	SnapshotID                   *string                 `json:"snapshotId,omitzero"`
-	Layout                       *Layout16               `json:"layout,omitzero"`
-	ExplorerAnalysisID           string                  `json:"explorerAnalysisId"`
-	Comparison                   *BlockComparison8       `json:"comparison,omitzero"`
-	ComparisonExplorerAnalysisID *string                 `json:"comparisonExplorerAnalysisId,omitzero"`
-	GlobalControlSettings        *GlobalControlSettings8 `json:"globalControlSettings,omitzero"`
-	Config                       DashboardConfigSQL      `json:"config"`
+	type_                        string                           `const:"sql-exploration" json:"type"`
+	Title                        string                           `json:"title"`
+	Description                  string                           `json:"description"`
+	SnapshotID                   *string                          `json:"snapshotId,omitzero"`
+	Layout                       *DashboardLayout16               `json:"layout,omitzero"`
+	ExplorerAnalysisID           string                           `json:"explorerAnalysisId"`
+	Comparison                   *BlockComparison8                `json:"comparison,omitzero"`
+	ComparisonExplorerAnalysisID *string                          `json:"comparisonExplorerAnalysisId,omitzero"`
+	GlobalControlSettings        *DashboardGlobalControlSettings8 `json:"globalControlSettings,omitzero"`
+	Config                       DashboardConfigSQL               `json:"config"`
 }
 
 func (b BlockSQLExploration) MarshalJSON() ([]byte, error) {
@@ -3220,7 +3242,7 @@ func (b *BlockSQLExploration) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockSQLExploration) GetLayout() *Layout16 {
+func (b *BlockSQLExploration) GetLayout() *DashboardLayout16 {
 	if b == nil {
 		return nil
 	}
@@ -3248,7 +3270,7 @@ func (b *BlockSQLExploration) GetComparisonExplorerAnalysisID() *string {
 	return b.ComparisonExplorerAnalysisID
 }
 
-func (b *BlockSQLExploration) GetGlobalControlSettings() *GlobalControlSettings8 {
+func (b *BlockSQLExploration) GetGlobalControlSettings() *DashboardGlobalControlSettings8 {
 	if b == nil {
 		return nil
 	}
@@ -3262,7 +3284,7 @@ func (b *BlockSQLExploration) GetConfig() DashboardConfigSQL {
 	return b.Config
 }
 
-type Layout15 struct {
+type DashboardLayout15 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -3270,54 +3292,54 @@ type Layout15 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout15) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout15) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout15) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout15) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout15) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout15) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout15) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout15) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout15) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout15) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout15) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout15) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout15) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout15) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout15
-// #endregion class-body-layout15
+// #region class-body-dashboardlayout15
+// #endregion class-body-dashboardlayout15
 
 type BlockMode7 string
 
@@ -3495,64 +3517,64 @@ func (b *BlockComparison7) GetPreviousTimeFrame() *BlockPreviousTimeFrame7 {
 // #region class-body-blockcomparison7
 // #endregion class-body-blockcomparison7
 
-type GlobalControlSettings7 struct {
+type DashboardGlobalControlSettings7 struct {
 	DateRange *bool `json:"dateRange,omitzero"`
 }
 
-func (g GlobalControlSettings7) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings7) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings7) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings7) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings7) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings7) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-// #region class-body-globalcontrolsettings7
-// #endregion class-body-globalcontrolsettings7
+// #region class-body-dashboardglobalcontrolsettings7
+// #endregion class-body-dashboardglobalcontrolsettings7
 
-type DimensionOperatorDataSource string
+type DashboardDimensionOperatorDataSource string
 
 const (
-	DimensionOperatorDataSourceEqual             DimensionOperatorDataSource = "="
-	DimensionOperatorDataSourceNotEqual          DimensionOperatorDataSource = "!="
-	DimensionOperatorDataSourceLessThan          DimensionOperatorDataSource = "<"
-	DimensionOperatorDataSourceLessThanEqual     DimensionOperatorDataSource = "<="
-	DimensionOperatorDataSourceGreaterThan       DimensionOperatorDataSource = ">"
-	DimensionOperatorDataSourceGreaterThanEqual  DimensionOperatorDataSource = ">="
-	DimensionOperatorDataSourceBetween           DimensionOperatorDataSource = "between"
-	DimensionOperatorDataSourceNotBetween        DimensionOperatorDataSource = "not_between"
-	DimensionOperatorDataSourceIn                DimensionOperatorDataSource = "in"
-	DimensionOperatorDataSourceNotIn             DimensionOperatorDataSource = "not_in"
-	DimensionOperatorDataSourceContains          DimensionOperatorDataSource = "contains"
-	DimensionOperatorDataSourceNotContains       DimensionOperatorDataSource = "not_contains"
-	DimensionOperatorDataSourceMatchesPattern    DimensionOperatorDataSource = "matches_pattern"
-	DimensionOperatorDataSourceNotMatchesPattern DimensionOperatorDataSource = "not_matches_pattern"
-	DimensionOperatorDataSourceStartsWith        DimensionOperatorDataSource = "starts_with"
-	DimensionOperatorDataSourceEndsWith          DimensionOperatorDataSource = "ends_with"
-	DimensionOperatorDataSourceIsNull            DimensionOperatorDataSource = "is_null"
-	DimensionOperatorDataSourceNotNull           DimensionOperatorDataSource = "not_null"
-	DimensionOperatorDataSourceIsTrue            DimensionOperatorDataSource = "is_true"
-	DimensionOperatorDataSourceIsFalse           DimensionOperatorDataSource = "is_false"
-	DimensionOperatorDataSourceSQLExpr           DimensionOperatorDataSource = "sql_expr"
-	DimensionOperatorDataSourceSavedFilter       DimensionOperatorDataSource = "saved_filter"
+	DashboardDimensionOperatorDataSourceEqual             DashboardDimensionOperatorDataSource = "="
+	DashboardDimensionOperatorDataSourceNotEqual          DashboardDimensionOperatorDataSource = "!="
+	DashboardDimensionOperatorDataSourceLessThan          DashboardDimensionOperatorDataSource = "<"
+	DashboardDimensionOperatorDataSourceLessThanEqual     DashboardDimensionOperatorDataSource = "<="
+	DashboardDimensionOperatorDataSourceGreaterThan       DashboardDimensionOperatorDataSource = ">"
+	DashboardDimensionOperatorDataSourceGreaterThanEqual  DashboardDimensionOperatorDataSource = ">="
+	DashboardDimensionOperatorDataSourceBetween           DashboardDimensionOperatorDataSource = "between"
+	DashboardDimensionOperatorDataSourceNotBetween        DashboardDimensionOperatorDataSource = "not_between"
+	DashboardDimensionOperatorDataSourceIn                DashboardDimensionOperatorDataSource = "in"
+	DashboardDimensionOperatorDataSourceNotIn             DashboardDimensionOperatorDataSource = "not_in"
+	DashboardDimensionOperatorDataSourceContains          DashboardDimensionOperatorDataSource = "contains"
+	DashboardDimensionOperatorDataSourceNotContains       DashboardDimensionOperatorDataSource = "not_contains"
+	DashboardDimensionOperatorDataSourceMatchesPattern    DashboardDimensionOperatorDataSource = "matches_pattern"
+	DashboardDimensionOperatorDataSourceNotMatchesPattern DashboardDimensionOperatorDataSource = "not_matches_pattern"
+	DashboardDimensionOperatorDataSourceStartsWith        DashboardDimensionOperatorDataSource = "starts_with"
+	DashboardDimensionOperatorDataSourceEndsWith          DashboardDimensionOperatorDataSource = "ends_with"
+	DashboardDimensionOperatorDataSourceIsNull            DashboardDimensionOperatorDataSource = "is_null"
+	DashboardDimensionOperatorDataSourceNotNull           DashboardDimensionOperatorDataSource = "not_null"
+	DashboardDimensionOperatorDataSourceIsTrue            DashboardDimensionOperatorDataSource = "is_true"
+	DashboardDimensionOperatorDataSourceIsFalse           DashboardDimensionOperatorDataSource = "is_false"
+	DashboardDimensionOperatorDataSourceSQLExpr           DashboardDimensionOperatorDataSource = "sql_expr"
+	DashboardDimensionOperatorDataSourceSavedFilter       DashboardDimensionOperatorDataSource = "saved_filter"
 )
 
-func (e DimensionOperatorDataSource) ToPointer() *DimensionOperatorDataSource {
+func (e DashboardDimensionOperatorDataSource) ToPointer() *DashboardDimensionOperatorDataSource {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DimensionOperatorDataSource) IsExact() bool {
+func (e *DashboardDimensionOperatorDataSource) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "=", "!=", "<", "<=", ">", ">=", "between", "not_between", "in", "not_in", "contains", "not_contains", "matches_pattern", "not_matches_pattern", "starts_with", "ends_with", "is_null", "not_null", "is_true", "is_false", "sql_expr", "saved_filter":
@@ -3562,191 +3584,191 @@ func (e *DimensionOperatorDataSource) IsExact() bool {
 	return false
 }
 
-type FilterDataSource struct {
-	Operator DimensionOperatorDataSource `json:"operator"`
-	Column   *string                     `json:"column,omitzero"`
-	Values   []string                    `json:"values,omitzero"`
+type DashboardFilterDataSource struct {
+	Operator DashboardDimensionOperatorDataSource `json:"operator"`
+	Column   *string                              `json:"column,omitzero"`
+	Values   []string                             `json:"values,omitzero"`
 }
 
-func (f FilterDataSource) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(f, "", false)
-}
-
-func (f *FilterDataSource) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &f, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (f *FilterDataSource) GetOperator() DimensionOperatorDataSource {
-	if f == nil {
-		return DimensionOperatorDataSource("")
-	}
-	return f.Operator
-}
-
-func (f *FilterDataSource) GetColumn() *string {
-	if f == nil {
-		return nil
-	}
-	return f.Column
-}
-
-func (f *FilterDataSource) GetValues() []string {
-	if f == nil {
-		return nil
-	}
-	return f.Values
-}
-
-type SliceDataSource struct {
-	Name    string             `json:"name"`
-	Filters []FilterDataSource `json:"filters"`
-}
-
-func (s SliceDataSource) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
-}
-
-func (s *SliceDataSource) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (s *SliceDataSource) GetName() string {
-	if s == nil {
-		return ""
-	}
-	return s.Name
-}
-
-func (s *SliceDataSource) GetFilters() []FilterDataSource {
-	if s == nil {
-		return []FilterDataSource{}
-	}
-	return s.Filters
-}
-
-type DimensionDataSourceSlice struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string            `const:"slice" json:"dimensionType"`
-	Slices        []SliceDataSource `json:"slices"`
-}
-
-func (d DimensionDataSourceSlice) MarshalJSON() ([]byte, error) {
+func (d DashboardFilterDataSource) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionDataSourceSlice) UnmarshalJSON(data []byte) error {
+func (d *DashboardFilterDataSource) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionDataSourceSlice) GetDimensionType() string {
+func (d *DashboardFilterDataSource) GetOperator() DashboardDimensionOperatorDataSource {
+	if d == nil {
+		return DashboardDimensionOperatorDataSource("")
+	}
+	return d.Operator
+}
+
+func (d *DashboardFilterDataSource) GetColumn() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Column
+}
+
+func (d *DashboardFilterDataSource) GetValues() []string {
+	if d == nil {
+		return nil
+	}
+	return d.Values
+}
+
+type DashboardSliceDataSource struct {
+	Name    string                      `json:"name"`
+	Filters []DashboardFilterDataSource `json:"filters"`
+}
+
+func (d DashboardSliceDataSource) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardSliceDataSource) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardSliceDataSource) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+func (d *DashboardSliceDataSource) GetFilters() []DashboardFilterDataSource {
+	if d == nil {
+		return []DashboardFilterDataSource{}
+	}
+	return d.Filters
+}
+
+type DashboardDimensionDataSourceSlice struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string                     `const:"slice" json:"dimensionType"`
+	Slices        []DashboardSliceDataSource `json:"slices"`
+}
+
+func (d DashboardDimensionDataSourceSlice) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionDataSourceSlice) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionDataSourceSlice) GetDimensionType() string {
 	return "slice"
 }
 
-func (d *DimensionDataSourceSlice) GetSlices() []SliceDataSource {
+func (d *DashboardDimensionDataSourceSlice) GetSlices() []DashboardSliceDataSource {
 	if d == nil {
-		return []SliceDataSource{}
+		return []DashboardSliceDataSource{}
 	}
 	return d.Slices
 }
 
-type DimensionDataSourceStatic struct {
+type DashboardDimensionDataSourceStatic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string   `const:"static" json:"dimensionType"`
 	Column        string   `json:"column"`
 	Values        []string `json:"values"`
 }
 
-func (d DimensionDataSourceStatic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionDataSourceStatic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionDataSourceStatic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionDataSourceStatic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionDataSourceStatic) GetDimensionType() string {
+func (d *DashboardDimensionDataSourceStatic) GetDimensionType() string {
 	return "static"
 }
 
-func (d *DimensionDataSourceStatic) GetColumn() string {
+func (d *DashboardDimensionDataSourceStatic) GetColumn() string {
 	if d == nil {
 		return ""
 	}
 	return d.Column
 }
 
-func (d *DimensionDataSourceStatic) GetValues() []string {
+func (d *DashboardDimensionDataSourceStatic) GetValues() []string {
 	if d == nil {
 		return []string{}
 	}
 	return d.Values
 }
 
-type DimensionDataSourceDynamic struct {
+type DashboardDimensionDataSourceDynamic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string  `const:"dynamic" json:"dimensionType"`
 	Column        *string `json:"column"`
 	MaxValues     float64 `json:"maxValues"`
 }
 
-func (d DimensionDataSourceDynamic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionDataSourceDynamic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionDataSourceDynamic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionDataSourceDynamic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionDataSourceDynamic) GetDimensionType() string {
+func (d *DashboardDimensionDataSourceDynamic) GetDimensionType() string {
 	return "dynamic"
 }
 
-func (d *DimensionDataSourceDynamic) GetColumn() *string {
+func (d *DashboardDimensionDataSourceDynamic) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionDataSourceDynamic) GetMaxValues() float64 {
+func (d *DashboardDimensionDataSourceDynamic) GetMaxValues() float64 {
 	if d == nil {
 		return 0.0
 	}
 	return d.MaxValues
 }
 
-type DateGranularityDataSource string
+type BlockDateGranularityDataSource string
 
 const (
-	DateGranularityDataSourceAuto  DateGranularityDataSource = "auto"
-	DateGranularityDataSourceHour  DateGranularityDataSource = "hour"
-	DateGranularityDataSourceDay   DateGranularityDataSource = "day"
-	DateGranularityDataSourceWeek  DateGranularityDataSource = "week"
-	DateGranularityDataSourceMonth DateGranularityDataSource = "month"
-	DateGranularityDataSourceYear  DateGranularityDataSource = "year"
+	BlockDateGranularityDataSourceAuto  BlockDateGranularityDataSource = "auto"
+	BlockDateGranularityDataSourceHour  BlockDateGranularityDataSource = "hour"
+	BlockDateGranularityDataSourceDay   BlockDateGranularityDataSource = "day"
+	BlockDateGranularityDataSourceWeek  BlockDateGranularityDataSource = "week"
+	BlockDateGranularityDataSourceMonth BlockDateGranularityDataSource = "month"
+	BlockDateGranularityDataSourceYear  BlockDateGranularityDataSource = "year"
 )
 
-func (e DateGranularityDataSource) ToPointer() *DateGranularityDataSource {
+func (e BlockDateGranularityDataSource) ToPointer() *BlockDateGranularityDataSource {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DateGranularityDataSource) IsExact() bool {
+func (e *BlockDateGranularityDataSource) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "auto", "hour", "day", "week", "month", "year":
@@ -3756,114 +3778,114 @@ func (e *DateGranularityDataSource) IsExact() bool {
 	return false
 }
 
-type DimensionDataSourceDate struct {
+type DashboardDimensionDataSourceDate struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType   string                    `const:"date" json:"dimensionType"`
-	Column          *string                   `json:"column"`
-	DateGranularity DateGranularityDataSource `json:"dateGranularity"`
+	dimensionType   string                         `const:"date" json:"dimensionType"`
+	Column          *string                        `json:"column"`
+	DateGranularity BlockDateGranularityDataSource `json:"dateGranularity"`
 }
 
-func (d DimensionDataSourceDate) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionDataSourceDate) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionDataSourceDate) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionDataSourceDate) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionDataSourceDate) GetDimensionType() string {
+func (d *DashboardDimensionDataSourceDate) GetDimensionType() string {
 	return "date"
 }
 
-func (d *DimensionDataSourceDate) GetColumn() *string {
+func (d *DashboardDimensionDataSourceDate) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionDataSourceDate) GetDateGranularity() DateGranularityDataSource {
+func (d *DashboardDimensionDataSourceDate) GetDateGranularity() BlockDateGranularityDataSource {
 	if d == nil {
-		return DateGranularityDataSource("")
+		return BlockDateGranularityDataSource("")
 	}
 	return d.DateGranularity
 }
 
-type DimensionDataSourceUnionType string
+type DashboardDimensionDataSourceUnionType string
 
 const (
-	DimensionDataSourceUnionTypeDate    DimensionDataSourceUnionType = "date"
-	DimensionDataSourceUnionTypeDynamic DimensionDataSourceUnionType = "dynamic"
-	DimensionDataSourceUnionTypeStatic  DimensionDataSourceUnionType = "static"
-	DimensionDataSourceUnionTypeSlice   DimensionDataSourceUnionType = "slice"
-	DimensionDataSourceUnionTypeUnknown DimensionDataSourceUnionType = "UNKNOWN"
+	DashboardDimensionDataSourceUnionTypeDate    DashboardDimensionDataSourceUnionType = "date"
+	DashboardDimensionDataSourceUnionTypeDynamic DashboardDimensionDataSourceUnionType = "dynamic"
+	DashboardDimensionDataSourceUnionTypeStatic  DashboardDimensionDataSourceUnionType = "static"
+	DashboardDimensionDataSourceUnionTypeSlice   DashboardDimensionDataSourceUnionType = "slice"
+	DashboardDimensionDataSourceUnionTypeUnknown DashboardDimensionDataSourceUnionType = "UNKNOWN"
 )
 
-type DimensionDataSourceUnion struct {
-	DimensionDataSourceDate    *DimensionDataSourceDate    `queryParam:"inline" union:"member"`
-	DimensionDataSourceDynamic *DimensionDataSourceDynamic `queryParam:"inline" union:"member"`
-	DimensionDataSourceStatic  *DimensionDataSourceStatic  `queryParam:"inline" union:"member"`
-	DimensionDataSourceSlice   *DimensionDataSourceSlice   `queryParam:"inline" union:"member"`
-	UnknownRaw                 json.RawMessage             `json:"-" union:"unknown"`
+type DashboardDimensionDataSourceUnion struct {
+	DashboardDimensionDataSourceDate    *DashboardDimensionDataSourceDate    `queryParam:"inline" union:"member"`
+	DashboardDimensionDataSourceDynamic *DashboardDimensionDataSourceDynamic `queryParam:"inline" union:"member"`
+	DashboardDimensionDataSourceStatic  *DashboardDimensionDataSourceStatic  `queryParam:"inline" union:"member"`
+	DashboardDimensionDataSourceSlice   *DashboardDimensionDataSourceSlice   `queryParam:"inline" union:"member"`
+	UnknownRaw                          json.RawMessage                      `json:"-" union:"unknown"`
 
-	Type DimensionDataSourceUnionType
+	Type DashboardDimensionDataSourceUnionType
 }
 
-func CreateDimensionDataSourceUnionDate(date DimensionDataSourceDate) DimensionDataSourceUnion {
-	typ := DimensionDataSourceUnionTypeDate
+func CreateDashboardDimensionDataSourceUnionDate(date DashboardDimensionDataSourceDate) DashboardDimensionDataSourceUnion {
+	typ := DashboardDimensionDataSourceUnionTypeDate
 
-	return DimensionDataSourceUnion{
-		DimensionDataSourceDate: &date,
-		Type:                    typ,
+	return DashboardDimensionDataSourceUnion{
+		DashboardDimensionDataSourceDate: &date,
+		Type:                             typ,
 	}
 }
 
-func CreateDimensionDataSourceUnionDynamic(dynamic DimensionDataSourceDynamic) DimensionDataSourceUnion {
-	typ := DimensionDataSourceUnionTypeDynamic
+func CreateDashboardDimensionDataSourceUnionDynamic(dynamic DashboardDimensionDataSourceDynamic) DashboardDimensionDataSourceUnion {
+	typ := DashboardDimensionDataSourceUnionTypeDynamic
 
-	return DimensionDataSourceUnion{
-		DimensionDataSourceDynamic: &dynamic,
-		Type:                       typ,
+	return DashboardDimensionDataSourceUnion{
+		DashboardDimensionDataSourceDynamic: &dynamic,
+		Type:                                typ,
 	}
 }
 
-func CreateDimensionDataSourceUnionStatic(static DimensionDataSourceStatic) DimensionDataSourceUnion {
-	typ := DimensionDataSourceUnionTypeStatic
+func CreateDashboardDimensionDataSourceUnionStatic(static DashboardDimensionDataSourceStatic) DashboardDimensionDataSourceUnion {
+	typ := DashboardDimensionDataSourceUnionTypeStatic
 
-	return DimensionDataSourceUnion{
-		DimensionDataSourceStatic: &static,
-		Type:                      typ,
+	return DashboardDimensionDataSourceUnion{
+		DashboardDimensionDataSourceStatic: &static,
+		Type:                               typ,
 	}
 }
 
-func CreateDimensionDataSourceUnionSlice(slice DimensionDataSourceSlice) DimensionDataSourceUnion {
-	typ := DimensionDataSourceUnionTypeSlice
+func CreateDashboardDimensionDataSourceUnionSlice(slice DashboardDimensionDataSourceSlice) DashboardDimensionDataSourceUnion {
+	typ := DashboardDimensionDataSourceUnionTypeSlice
 
-	return DimensionDataSourceUnion{
-		DimensionDataSourceSlice: &slice,
-		Type:                     typ,
+	return DashboardDimensionDataSourceUnion{
+		DashboardDimensionDataSourceSlice: &slice,
+		Type:                              typ,
 	}
 }
 
-func CreateDimensionDataSourceUnionUnknown(raw json.RawMessage) DimensionDataSourceUnion {
-	return DimensionDataSourceUnion{
+func CreateDashboardDimensionDataSourceUnionUnknown(raw json.RawMessage) DashboardDimensionDataSourceUnion {
+	return DashboardDimensionDataSourceUnion{
 		UnknownRaw: raw,
-		Type:       DimensionDataSourceUnionTypeUnknown,
+		Type:       DashboardDimensionDataSourceUnionTypeUnknown,
 	}
 }
 
-func (u DimensionDataSourceUnion) GetUnknownRaw() json.RawMessage {
+func (u DashboardDimensionDataSourceUnion) GetUnknownRaw() json.RawMessage {
 	return u.UnknownRaw
 }
 
-func (u DimensionDataSourceUnion) IsUnknown() bool {
-	return u.Type == DimensionDataSourceUnionTypeUnknown
+func (u DashboardDimensionDataSourceUnion) IsUnknown() bool {
+	return u.Type == DashboardDimensionDataSourceUnionTypeUnknown
 }
 
-func (u *DimensionDataSourceUnion) UnmarshalJSON(data []byte) error {
+func (u *DashboardDimensionDataSourceUnion) UnmarshalJSON(data []byte) error {
 
 	type discriminator struct {
 		DimensionType string `json:"dimensionType"`
@@ -3872,104 +3894,104 @@ func (u *DimensionDataSourceUnion) UnmarshalJSON(data []byte) error {
 	dis := new(discriminator)
 	if err := json.Unmarshal(data, &dis); err != nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionDataSourceUnionTypeUnknown
+		u.Type = DashboardDimensionDataSourceUnionTypeUnknown
 		return nil
 	}
 	if dis == nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionDataSourceUnionTypeUnknown
+		u.Type = DashboardDimensionDataSourceUnionTypeUnknown
 		return nil
 	}
 
 	switch dis.DimensionType {
 	case "date":
-		dimensionDataSourceDate := new(DimensionDataSourceDate)
-		if err := utils.UnmarshalJSON(data, &dimensionDataSourceDate, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DimensionDataSourceDate within DimensionDataSourceUnion: %w", string(data), err)
+		dashboardDimensionDataSourceDate := new(DashboardDimensionDataSourceDate)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionDataSourceDate, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DashboardDimensionDataSourceDate within DashboardDimensionDataSourceUnion: %w", string(data), err)
 		}
 
-		u.DimensionDataSourceDate = dimensionDataSourceDate
-		u.Type = DimensionDataSourceUnionTypeDate
+		u.DashboardDimensionDataSourceDate = dashboardDimensionDataSourceDate
+		u.Type = DashboardDimensionDataSourceUnionTypeDate
 		return nil
 	case "dynamic":
-		dimensionDataSourceDynamic := new(DimensionDataSourceDynamic)
-		if err := utils.UnmarshalJSON(data, &dimensionDataSourceDynamic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DimensionDataSourceDynamic within DimensionDataSourceUnion: %w", string(data), err)
+		dashboardDimensionDataSourceDynamic := new(DashboardDimensionDataSourceDynamic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionDataSourceDynamic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DashboardDimensionDataSourceDynamic within DashboardDimensionDataSourceUnion: %w", string(data), err)
 		}
 
-		u.DimensionDataSourceDynamic = dimensionDataSourceDynamic
-		u.Type = DimensionDataSourceUnionTypeDynamic
+		u.DashboardDimensionDataSourceDynamic = dashboardDimensionDataSourceDynamic
+		u.Type = DashboardDimensionDataSourceUnionTypeDynamic
 		return nil
 	case "static":
-		dimensionDataSourceStatic := new(DimensionDataSourceStatic)
-		if err := utils.UnmarshalJSON(data, &dimensionDataSourceStatic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DimensionDataSourceStatic within DimensionDataSourceUnion: %w", string(data), err)
+		dashboardDimensionDataSourceStatic := new(DashboardDimensionDataSourceStatic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionDataSourceStatic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DashboardDimensionDataSourceStatic within DashboardDimensionDataSourceUnion: %w", string(data), err)
 		}
 
-		u.DimensionDataSourceStatic = dimensionDataSourceStatic
-		u.Type = DimensionDataSourceUnionTypeStatic
+		u.DashboardDimensionDataSourceStatic = dashboardDimensionDataSourceStatic
+		u.Type = DashboardDimensionDataSourceUnionTypeStatic
 		return nil
 	case "slice":
-		dimensionDataSourceSlice := new(DimensionDataSourceSlice)
-		if err := utils.UnmarshalJSON(data, &dimensionDataSourceSlice, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DimensionDataSourceSlice within DimensionDataSourceUnion: %w", string(data), err)
+		dashboardDimensionDataSourceSlice := new(DashboardDimensionDataSourceSlice)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionDataSourceSlice, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DashboardDimensionDataSourceSlice within DashboardDimensionDataSourceUnion: %w", string(data), err)
 		}
 
-		u.DimensionDataSourceSlice = dimensionDataSourceSlice
-		u.Type = DimensionDataSourceUnionTypeSlice
+		u.DashboardDimensionDataSourceSlice = dashboardDimensionDataSourceSlice
+		u.Type = DashboardDimensionDataSourceUnionTypeSlice
 		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionDataSourceUnionTypeUnknown
+		u.Type = DashboardDimensionDataSourceUnionTypeUnknown
 		return nil
 	}
 
 }
 
-func (u DimensionDataSourceUnion) MarshalJSON() ([]byte, error) {
-	if u.DimensionDataSourceDate != nil {
-		return utils.MarshalJSON(u.DimensionDataSourceDate, "", true)
+func (u DashboardDimensionDataSourceUnion) MarshalJSON() ([]byte, error) {
+	if u.DashboardDimensionDataSourceDate != nil {
+		return utils.MarshalJSON(u.DashboardDimensionDataSourceDate, "", true)
 	}
 
-	if u.DimensionDataSourceDynamic != nil {
-		return utils.MarshalJSON(u.DimensionDataSourceDynamic, "", true)
+	if u.DashboardDimensionDataSourceDynamic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionDataSourceDynamic, "", true)
 	}
 
-	if u.DimensionDataSourceStatic != nil {
-		return utils.MarshalJSON(u.DimensionDataSourceStatic, "", true)
+	if u.DashboardDimensionDataSourceStatic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionDataSourceStatic, "", true)
 	}
 
-	if u.DimensionDataSourceSlice != nil {
-		return utils.MarshalJSON(u.DimensionDataSourceSlice, "", true)
+	if u.DashboardDimensionDataSourceSlice != nil {
+		return utils.MarshalJSON(u.DashboardDimensionDataSourceSlice, "", true)
 	}
 
 	if u.UnknownRaw != nil {
 		return json.RawMessage(u.UnknownRaw), nil
 	}
-	return nil, errors.New("could not marshal union type DimensionDataSourceUnion: all fields are null")
+	return nil, errors.New("could not marshal union type DashboardDimensionDataSourceUnion: all fields are null")
 }
 
-type ChartTypeDataSource string
+type DashboardChartTypeDataSource string
 
 const (
-	ChartTypeDataSourceLine                 ChartTypeDataSource = "line"
-	ChartTypeDataSourceArea                 ChartTypeDataSource = "area"
-	ChartTypeDataSourceTimeseriesTable      ChartTypeDataSource = "timeseries-table"
-	ChartTypeDataSourceTable                ChartTypeDataSource = "table"
-	ChartTypeDataSourceBar                  ChartTypeDataSource = "bar"
-	ChartTypeDataSourceStackedBar           ChartTypeDataSource = "stackedBar"
-	ChartTypeDataSourceHorizontalBar        ChartTypeDataSource = "horizontalBar"
-	ChartTypeDataSourceStackedHorizontalBar ChartTypeDataSource = "stackedHorizontalBar"
-	ChartTypeDataSourceBigNumber            ChartTypeDataSource = "bigNumber"
-	ChartTypeDataSourceRawTable             ChartTypeDataSource = "rawTable"
+	DashboardChartTypeDataSourceLine                 DashboardChartTypeDataSource = "line"
+	DashboardChartTypeDataSourceArea                 DashboardChartTypeDataSource = "area"
+	DashboardChartTypeDataSourceTimeseriesTable      DashboardChartTypeDataSource = "timeseries-table"
+	DashboardChartTypeDataSourceTable                DashboardChartTypeDataSource = "table"
+	DashboardChartTypeDataSourceBar                  DashboardChartTypeDataSource = "bar"
+	DashboardChartTypeDataSourceStackedBar           DashboardChartTypeDataSource = "stackedBar"
+	DashboardChartTypeDataSourceHorizontalBar        DashboardChartTypeDataSource = "horizontalBar"
+	DashboardChartTypeDataSourceStackedHorizontalBar DashboardChartTypeDataSource = "stackedHorizontalBar"
+	DashboardChartTypeDataSourceBigNumber            DashboardChartTypeDataSource = "bigNumber"
+	DashboardChartTypeDataSourceRawTable             DashboardChartTypeDataSource = "rawTable"
 )
 
-func (e ChartTypeDataSource) ToPointer() *ChartTypeDataSource {
+func (e DashboardChartTypeDataSource) ToPointer() *DashboardChartTypeDataSource {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ChartTypeDataSource) IsExact() bool {
+func (e *DashboardChartTypeDataSource) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "line", "area", "timeseries-table", "table", "bar", "stackedBar", "horizontalBar", "stackedHorizontalBar", "bigNumber", "rawTable":
@@ -3979,26 +4001,26 @@ func (e *ChartTypeDataSource) IsExact() bool {
 	return false
 }
 
-type PredefinedDataSource string
+type BlockPredefinedDataSource string
 
 const (
-	PredefinedDataSourceToday            PredefinedDataSource = "today"
-	PredefinedDataSourceYesterday        PredefinedDataSource = "yesterday"
-	PredefinedDataSourceLast7Days        PredefinedDataSource = "last7Days"
-	PredefinedDataSourceLast30Days       PredefinedDataSource = "last30Days"
-	PredefinedDataSourceLast90Days       PredefinedDataSource = "last90Days"
-	PredefinedDataSourceLast12Months     PredefinedDataSource = "last12Months"
-	PredefinedDataSourceLastCalendarYear PredefinedDataSource = "lastCalendarYear"
-	PredefinedDataSourceCustomLookback   PredefinedDataSource = "customLookback"
-	PredefinedDataSourceCustomDateRange  PredefinedDataSource = "customDateRange"
+	BlockPredefinedDataSourceToday            BlockPredefinedDataSource = "today"
+	BlockPredefinedDataSourceYesterday        BlockPredefinedDataSource = "yesterday"
+	BlockPredefinedDataSourceLast7Days        BlockPredefinedDataSource = "last7Days"
+	BlockPredefinedDataSourceLast30Days       BlockPredefinedDataSource = "last30Days"
+	BlockPredefinedDataSourceLast90Days       BlockPredefinedDataSource = "last90Days"
+	BlockPredefinedDataSourceLast12Months     BlockPredefinedDataSource = "last12Months"
+	BlockPredefinedDataSourceLastCalendarYear BlockPredefinedDataSource = "lastCalendarYear"
+	BlockPredefinedDataSourceCustomLookback   BlockPredefinedDataSource = "customLookback"
+	BlockPredefinedDataSourceCustomDateRange  BlockPredefinedDataSource = "customDateRange"
 )
 
-func (e PredefinedDataSource) ToPointer() *PredefinedDataSource {
+func (e BlockPredefinedDataSource) ToPointer() *BlockPredefinedDataSource {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PredefinedDataSource) IsExact() bool {
+func (e *BlockPredefinedDataSource) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -4008,21 +4030,21 @@ func (e *PredefinedDataSource) IsExact() bool {
 	return false
 }
 
-type LookbackUnitDataSource string
+type BlockLookbackUnitDataSource string
 
 const (
-	LookbackUnitDataSourceHour  LookbackUnitDataSource = "hour"
-	LookbackUnitDataSourceDay   LookbackUnitDataSource = "day"
-	LookbackUnitDataSourceWeek  LookbackUnitDataSource = "week"
-	LookbackUnitDataSourceMonth LookbackUnitDataSource = "month"
+	BlockLookbackUnitDataSourceHour  BlockLookbackUnitDataSource = "hour"
+	BlockLookbackUnitDataSourceDay   BlockLookbackUnitDataSource = "day"
+	BlockLookbackUnitDataSourceWeek  BlockLookbackUnitDataSource = "week"
+	BlockLookbackUnitDataSourceMonth BlockLookbackUnitDataSource = "month"
 )
 
-func (e LookbackUnitDataSource) ToPointer() *LookbackUnitDataSource {
+func (e BlockLookbackUnitDataSource) ToPointer() *BlockLookbackUnitDataSource {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *LookbackUnitDataSource) IsExact() bool {
+func (e *BlockLookbackUnitDataSource) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -4032,122 +4054,133 @@ func (e *LookbackUnitDataSource) IsExact() bool {
 	return false
 }
 
-type DateRangeDataSource struct {
-	Predefined    PredefinedDataSource                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[LookbackUnitDataSource] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                 `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                 `json:"endDate,omitzero"`
+type BlockDateRangeDataSource struct {
+	Predefined    BlockPredefinedDataSource                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                     `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[BlockLookbackUnitDataSource] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                      `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                      `json:"endDate,omitzero"`
 }
 
-func (d DateRangeDataSource) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
+func (b BlockDateRangeDataSource) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
 }
 
-func (d *DateRangeDataSource) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+func (b *BlockDateRangeDataSource) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DateRangeDataSource) GetPredefined() PredefinedDataSource {
-	if d == nil {
-		return PredefinedDataSource("")
+func (b *BlockDateRangeDataSource) GetPredefined() BlockPredefinedDataSource {
+	if b == nil {
+		return BlockPredefinedDataSource("")
 	}
-	return d.Predefined
+	return b.Predefined
 }
 
-func (d *DateRangeDataSource) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if d == nil {
+func (b *BlockDateRangeDataSource) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackValue
+	return b.LookbackValue
 }
 
-func (d *DateRangeDataSource) GetLookbackUnit() optionalnullable.OptionalNullable[LookbackUnitDataSource] {
-	if d == nil {
+func (b *BlockDateRangeDataSource) GetLookbackUnit() optionalnullable.OptionalNullable[BlockLookbackUnitDataSource] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackUnit
+	return b.LookbackUnit
 }
 
-func (d *DateRangeDataSource) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeDataSource) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.StartDate
+	return b.StartDate
 }
 
-func (d *DateRangeDataSource) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeDataSource) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.EndDate
+	return b.EndDate
 }
 
-// ShowAsDataSource - Deprecated: use `showAs` on each metric value.
+// DashboardShowAsDataSource - Deprecated: use `showAs` on each metric value.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-type ShowAsDataSource string
+type DashboardShowAsDataSource string
 
 const (
-	ShowAsDataSourceTotal   ShowAsDataSource = "total"
-	ShowAsDataSourcePerUnit ShowAsDataSource = "per_unit"
+	DashboardShowAsDataSourceTotal               DashboardShowAsDataSource = "total"
+	DashboardShowAsDataSourcePerUnit             DashboardShowAsDataSource = "per_unit"
+	DashboardShowAsDataSourcePercentOfPopulation DashboardShowAsDataSource = "percent_of_population"
+	DashboardShowAsDataSourcePerPopulationMember DashboardShowAsDataSource = "per_population_member"
 )
 
-func (e ShowAsDataSource) ToPointer() *ShowAsDataSource {
+func (e DashboardShowAsDataSource) ToPointer() *DashboardShowAsDataSource {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ShowAsDataSource) IsExact() bool {
+func (e *DashboardShowAsDataSource) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
 	return false
 }
 
-type ChartSettingsDataSource struct {
+type DashboardChartSettingsDataSource struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
-func (c ChartSettingsDataSource) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+func (d DashboardChartSettingsDataSource) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (c *ChartSettingsDataSource) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+func (d *DashboardChartSettingsDataSource) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *ChartSettingsDataSource) GetCategoryAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsDataSource) GetCategoryAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.CategoryAxisLabel
+	return d.CategoryAxisLabel
 }
 
-func (c *ChartSettingsDataSource) GetValueAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsDataSource) GetValueAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.ValueAxisLabel
+	return d.ValueAxisLabel
 }
 
-func (c *ChartSettingsDataSource) GetAnchorYAxisToZero() *bool {
-	if c == nil {
+func (d *DashboardChartSettingsDataSource) GetAnchorYAxisToZero() *bool {
+	if d == nil {
 		return nil
 	}
-	return c.AnchorYAxisToZero
+	return d.AnchorYAxisToZero
+}
+
+func (d *DashboardChartSettingsDataSource) GetSeparateValueCharts() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.SeparateValueCharts
 }
 
 type DashboardColumnTypesDataSource string
@@ -4400,15 +4433,15 @@ func (d *DashboardDatasetDataSource) GetValues() []DashboardValueDataSource {
 
 type DashboardConfigDataSource struct {
 	// ID of the datasource to query
-	Datasource string                     `json:"datasource"`
-	Dimensions []DimensionDataSourceUnion `json:"dimensions"`
-	ChartType  ChartTypeDataSource        `json:"chartType"`
-	DateRange  DateRangeDataSource        `json:"dateRange"`
+	Datasource string                              `json:"datasource"`
+	Dimensions []DashboardDimensionDataSourceUnion `json:"dimensions"`
+	ChartType  DashboardChartTypeDataSource        `json:"chartType"`
+	DateRange  BlockDateRangeDataSource            `json:"dateRange"`
 	// Deprecated: use `showAs` on each metric value.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	ShowAs        *ShowAsDataSource        `json:"showAs,omitzero"`
-	ChartSettings *ChartSettingsDataSource `json:"chartSettings,omitzero"`
+	ShowAs        *DashboardShowAsDataSource        `json:"showAs,omitzero"`
+	ChartSettings *DashboardChartSettingsDataSource `json:"chartSettings,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_   string                     `const:"data_source" json:"type"`
 	Dataset DashboardDatasetDataSource `json:"dataset"`
@@ -4432,35 +4465,35 @@ func (d *DashboardConfigDataSource) GetDatasource() string {
 	return d.Datasource
 }
 
-func (d *DashboardConfigDataSource) GetDimensions() []DimensionDataSourceUnion {
+func (d *DashboardConfigDataSource) GetDimensions() []DashboardDimensionDataSourceUnion {
 	if d == nil {
-		return []DimensionDataSourceUnion{}
+		return []DashboardDimensionDataSourceUnion{}
 	}
 	return d.Dimensions
 }
 
-func (d *DashboardConfigDataSource) GetChartType() ChartTypeDataSource {
+func (d *DashboardConfigDataSource) GetChartType() DashboardChartTypeDataSource {
 	if d == nil {
-		return ChartTypeDataSource("")
+		return DashboardChartTypeDataSource("")
 	}
 	return d.ChartType
 }
 
-func (d *DashboardConfigDataSource) GetDateRange() DateRangeDataSource {
+func (d *DashboardConfigDataSource) GetDateRange() BlockDateRangeDataSource {
 	if d == nil {
-		return DateRangeDataSource{}
+		return BlockDateRangeDataSource{}
 	}
 	return d.DateRange
 }
 
-func (d *DashboardConfigDataSource) GetShowAs() *ShowAsDataSource {
+func (d *DashboardConfigDataSource) GetShowAs() *DashboardShowAsDataSource {
 	if d == nil {
 		return nil
 	}
 	return d.ShowAs
 }
 
-func (d *DashboardConfigDataSource) GetChartSettings() *ChartSettingsDataSource {
+func (d *DashboardConfigDataSource) GetChartSettings() *DashboardChartSettingsDataSource {
 	if d == nil {
 		return nil
 	}
@@ -4483,16 +4516,16 @@ type BlockDataSourceExploration struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                        string                    `const:"data-source-exploration" json:"type"`
-	Title                        string                    `json:"title"`
-	Description                  string                    `json:"description"`
-	SnapshotID                   *string                   `json:"snapshotId,omitzero"`
-	Layout                       *Layout15                 `json:"layout,omitzero"`
-	ExplorerAnalysisID           string                    `json:"explorerAnalysisId"`
-	Comparison                   *BlockComparison7         `json:"comparison,omitzero"`
-	ComparisonExplorerAnalysisID *string                   `json:"comparisonExplorerAnalysisId,omitzero"`
-	GlobalControlSettings        *GlobalControlSettings7   `json:"globalControlSettings,omitzero"`
-	Config                       DashboardConfigDataSource `json:"config"`
+	type_                        string                           `const:"data-source-exploration" json:"type"`
+	Title                        string                           `json:"title"`
+	Description                  string                           `json:"description"`
+	SnapshotID                   *string                          `json:"snapshotId,omitzero"`
+	Layout                       *DashboardLayout15               `json:"layout,omitzero"`
+	ExplorerAnalysisID           string                           `json:"explorerAnalysisId"`
+	Comparison                   *BlockComparison7                `json:"comparison,omitzero"`
+	ComparisonExplorerAnalysisID *string                          `json:"comparisonExplorerAnalysisId,omitzero"`
+	GlobalControlSettings        *DashboardGlobalControlSettings7 `json:"globalControlSettings,omitzero"`
+	Config                       DashboardConfigDataSource        `json:"config"`
 }
 
 func (b BlockDataSourceExploration) MarshalJSON() ([]byte, error) {
@@ -4552,7 +4585,7 @@ func (b *BlockDataSourceExploration) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockDataSourceExploration) GetLayout() *Layout15 {
+func (b *BlockDataSourceExploration) GetLayout() *DashboardLayout15 {
 	if b == nil {
 		return nil
 	}
@@ -4580,7 +4613,7 @@ func (b *BlockDataSourceExploration) GetComparisonExplorerAnalysisID() *string {
 	return b.ComparisonExplorerAnalysisID
 }
 
-func (b *BlockDataSourceExploration) GetGlobalControlSettings() *GlobalControlSettings7 {
+func (b *BlockDataSourceExploration) GetGlobalControlSettings() *DashboardGlobalControlSettings7 {
 	if b == nil {
 		return nil
 	}
@@ -4594,7 +4627,7 @@ func (b *BlockDataSourceExploration) GetConfig() DashboardConfigDataSource {
 	return b.Config
 }
 
-type Layout14 struct {
+type DashboardLayout14 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -4602,54 +4635,54 @@ type Layout14 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout14) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout14) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout14) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout14) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout14) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout14) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout14) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout14) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout14) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout14) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout14) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout14) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout14) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout14) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout14
-// #endregion class-body-layout14
+// #region class-body-dashboardlayout14
+// #endregion class-body-dashboardlayout14
 
 type BlockMode6 string
 
@@ -4827,64 +4860,64 @@ func (b *BlockComparison6) GetPreviousTimeFrame() *BlockPreviousTimeFrame6 {
 // #region class-body-blockcomparison6
 // #endregion class-body-blockcomparison6
 
-type GlobalControlSettings6 struct {
+type DashboardGlobalControlSettings6 struct {
 	DateRange *bool `json:"dateRange,omitzero"`
 }
 
-func (g GlobalControlSettings6) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings6) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings6) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings6) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings6) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings6) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-// #region class-body-globalcontrolsettings6
-// #endregion class-body-globalcontrolsettings6
+// #region class-body-dashboardglobalcontrolsettings6
+// #endregion class-body-dashboardglobalcontrolsettings6
 
-type DimensionOperatorFactTable string
+type DashboardDimensionOperatorFactTable string
 
 const (
-	DimensionOperatorFactTableEqual             DimensionOperatorFactTable = "="
-	DimensionOperatorFactTableNotEqual          DimensionOperatorFactTable = "!="
-	DimensionOperatorFactTableLessThan          DimensionOperatorFactTable = "<"
-	DimensionOperatorFactTableLessThanEqual     DimensionOperatorFactTable = "<="
-	DimensionOperatorFactTableGreaterThan       DimensionOperatorFactTable = ">"
-	DimensionOperatorFactTableGreaterThanEqual  DimensionOperatorFactTable = ">="
-	DimensionOperatorFactTableBetween           DimensionOperatorFactTable = "between"
-	DimensionOperatorFactTableNotBetween        DimensionOperatorFactTable = "not_between"
-	DimensionOperatorFactTableIn                DimensionOperatorFactTable = "in"
-	DimensionOperatorFactTableNotIn             DimensionOperatorFactTable = "not_in"
-	DimensionOperatorFactTableContains          DimensionOperatorFactTable = "contains"
-	DimensionOperatorFactTableNotContains       DimensionOperatorFactTable = "not_contains"
-	DimensionOperatorFactTableMatchesPattern    DimensionOperatorFactTable = "matches_pattern"
-	DimensionOperatorFactTableNotMatchesPattern DimensionOperatorFactTable = "not_matches_pattern"
-	DimensionOperatorFactTableStartsWith        DimensionOperatorFactTable = "starts_with"
-	DimensionOperatorFactTableEndsWith          DimensionOperatorFactTable = "ends_with"
-	DimensionOperatorFactTableIsNull            DimensionOperatorFactTable = "is_null"
-	DimensionOperatorFactTableNotNull           DimensionOperatorFactTable = "not_null"
-	DimensionOperatorFactTableIsTrue            DimensionOperatorFactTable = "is_true"
-	DimensionOperatorFactTableIsFalse           DimensionOperatorFactTable = "is_false"
-	DimensionOperatorFactTableSQLExpr           DimensionOperatorFactTable = "sql_expr"
-	DimensionOperatorFactTableSavedFilter       DimensionOperatorFactTable = "saved_filter"
+	DashboardDimensionOperatorFactTableEqual             DashboardDimensionOperatorFactTable = "="
+	DashboardDimensionOperatorFactTableNotEqual          DashboardDimensionOperatorFactTable = "!="
+	DashboardDimensionOperatorFactTableLessThan          DashboardDimensionOperatorFactTable = "<"
+	DashboardDimensionOperatorFactTableLessThanEqual     DashboardDimensionOperatorFactTable = "<="
+	DashboardDimensionOperatorFactTableGreaterThan       DashboardDimensionOperatorFactTable = ">"
+	DashboardDimensionOperatorFactTableGreaterThanEqual  DashboardDimensionOperatorFactTable = ">="
+	DashboardDimensionOperatorFactTableBetween           DashboardDimensionOperatorFactTable = "between"
+	DashboardDimensionOperatorFactTableNotBetween        DashboardDimensionOperatorFactTable = "not_between"
+	DashboardDimensionOperatorFactTableIn                DashboardDimensionOperatorFactTable = "in"
+	DashboardDimensionOperatorFactTableNotIn             DashboardDimensionOperatorFactTable = "not_in"
+	DashboardDimensionOperatorFactTableContains          DashboardDimensionOperatorFactTable = "contains"
+	DashboardDimensionOperatorFactTableNotContains       DashboardDimensionOperatorFactTable = "not_contains"
+	DashboardDimensionOperatorFactTableMatchesPattern    DashboardDimensionOperatorFactTable = "matches_pattern"
+	DashboardDimensionOperatorFactTableNotMatchesPattern DashboardDimensionOperatorFactTable = "not_matches_pattern"
+	DashboardDimensionOperatorFactTableStartsWith        DashboardDimensionOperatorFactTable = "starts_with"
+	DashboardDimensionOperatorFactTableEndsWith          DashboardDimensionOperatorFactTable = "ends_with"
+	DashboardDimensionOperatorFactTableIsNull            DashboardDimensionOperatorFactTable = "is_null"
+	DashboardDimensionOperatorFactTableNotNull           DashboardDimensionOperatorFactTable = "not_null"
+	DashboardDimensionOperatorFactTableIsTrue            DashboardDimensionOperatorFactTable = "is_true"
+	DashboardDimensionOperatorFactTableIsFalse           DashboardDimensionOperatorFactTable = "is_false"
+	DashboardDimensionOperatorFactTableSQLExpr           DashboardDimensionOperatorFactTable = "sql_expr"
+	DashboardDimensionOperatorFactTableSavedFilter       DashboardDimensionOperatorFactTable = "saved_filter"
 )
 
-func (e DimensionOperatorFactTable) ToPointer() *DimensionOperatorFactTable {
+func (e DashboardDimensionOperatorFactTable) ToPointer() *DashboardDimensionOperatorFactTable {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DimensionOperatorFactTable) IsExact() bool {
+func (e *DashboardDimensionOperatorFactTable) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "=", "!=", "<", "<=", ">", ">=", "between", "not_between", "in", "not_in", "contains", "not_contains", "matches_pattern", "not_matches_pattern", "starts_with", "ends_with", "is_null", "not_null", "is_true", "is_false", "sql_expr", "saved_filter":
@@ -4894,191 +4927,191 @@ func (e *DimensionOperatorFactTable) IsExact() bool {
 	return false
 }
 
-type FilterFactTable struct {
-	Operator DimensionOperatorFactTable `json:"operator"`
-	Column   *string                    `json:"column,omitzero"`
-	Values   []string                   `json:"values,omitzero"`
+type DashboardFilterFactTable struct {
+	Operator DashboardDimensionOperatorFactTable `json:"operator"`
+	Column   *string                             `json:"column,omitzero"`
+	Values   []string                            `json:"values,omitzero"`
 }
 
-func (f FilterFactTable) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(f, "", false)
-}
-
-func (f *FilterFactTable) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &f, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (f *FilterFactTable) GetOperator() DimensionOperatorFactTable {
-	if f == nil {
-		return DimensionOperatorFactTable("")
-	}
-	return f.Operator
-}
-
-func (f *FilterFactTable) GetColumn() *string {
-	if f == nil {
-		return nil
-	}
-	return f.Column
-}
-
-func (f *FilterFactTable) GetValues() []string {
-	if f == nil {
-		return nil
-	}
-	return f.Values
-}
-
-type SliceFactTable struct {
-	Name    string            `json:"name"`
-	Filters []FilterFactTable `json:"filters"`
-}
-
-func (s SliceFactTable) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
-}
-
-func (s *SliceFactTable) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (s *SliceFactTable) GetName() string {
-	if s == nil {
-		return ""
-	}
-	return s.Name
-}
-
-func (s *SliceFactTable) GetFilters() []FilterFactTable {
-	if s == nil {
-		return []FilterFactTable{}
-	}
-	return s.Filters
-}
-
-type DimensionFactTableSlice struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string           `const:"slice" json:"dimensionType"`
-	Slices        []SliceFactTable `json:"slices"`
-}
-
-func (d DimensionFactTableSlice) MarshalJSON() ([]byte, error) {
+func (d DashboardFilterFactTable) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFactTableSlice) UnmarshalJSON(data []byte) error {
+func (d *DashboardFilterFactTable) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFactTableSlice) GetDimensionType() string {
+func (d *DashboardFilterFactTable) GetOperator() DashboardDimensionOperatorFactTable {
+	if d == nil {
+		return DashboardDimensionOperatorFactTable("")
+	}
+	return d.Operator
+}
+
+func (d *DashboardFilterFactTable) GetColumn() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Column
+}
+
+func (d *DashboardFilterFactTable) GetValues() []string {
+	if d == nil {
+		return nil
+	}
+	return d.Values
+}
+
+type DashboardSliceFactTable struct {
+	Name    string                     `json:"name"`
+	Filters []DashboardFilterFactTable `json:"filters"`
+}
+
+func (d DashboardSliceFactTable) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardSliceFactTable) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardSliceFactTable) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+func (d *DashboardSliceFactTable) GetFilters() []DashboardFilterFactTable {
+	if d == nil {
+		return []DashboardFilterFactTable{}
+	}
+	return d.Filters
+}
+
+type DashboardDimensionFactTableSlice struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string                    `const:"slice" json:"dimensionType"`
+	Slices        []DashboardSliceFactTable `json:"slices"`
+}
+
+func (d DashboardDimensionFactTableSlice) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionFactTableSlice) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionFactTableSlice) GetDimensionType() string {
 	return "slice"
 }
 
-func (d *DimensionFactTableSlice) GetSlices() []SliceFactTable {
+func (d *DashboardDimensionFactTableSlice) GetSlices() []DashboardSliceFactTable {
 	if d == nil {
-		return []SliceFactTable{}
+		return []DashboardSliceFactTable{}
 	}
 	return d.Slices
 }
 
-type DimensionFactTableStatic struct {
+type DashboardDimensionFactTableStatic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string   `const:"static" json:"dimensionType"`
 	Column        string   `json:"column"`
 	Values        []string `json:"values"`
 }
 
-func (d DimensionFactTableStatic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionFactTableStatic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFactTableStatic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionFactTableStatic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFactTableStatic) GetDimensionType() string {
+func (d *DashboardDimensionFactTableStatic) GetDimensionType() string {
 	return "static"
 }
 
-func (d *DimensionFactTableStatic) GetColumn() string {
+func (d *DashboardDimensionFactTableStatic) GetColumn() string {
 	if d == nil {
 		return ""
 	}
 	return d.Column
 }
 
-func (d *DimensionFactTableStatic) GetValues() []string {
+func (d *DashboardDimensionFactTableStatic) GetValues() []string {
 	if d == nil {
 		return []string{}
 	}
 	return d.Values
 }
 
-type DimensionFactTableDynamic struct {
+type DashboardDimensionFactTableDynamic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string  `const:"dynamic" json:"dimensionType"`
 	Column        *string `json:"column"`
 	MaxValues     float64 `json:"maxValues"`
 }
 
-func (d DimensionFactTableDynamic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionFactTableDynamic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFactTableDynamic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionFactTableDynamic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFactTableDynamic) GetDimensionType() string {
+func (d *DashboardDimensionFactTableDynamic) GetDimensionType() string {
 	return "dynamic"
 }
 
-func (d *DimensionFactTableDynamic) GetColumn() *string {
+func (d *DashboardDimensionFactTableDynamic) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionFactTableDynamic) GetMaxValues() float64 {
+func (d *DashboardDimensionFactTableDynamic) GetMaxValues() float64 {
 	if d == nil {
 		return 0.0
 	}
 	return d.MaxValues
 }
 
-type DateGranularityFactTable string
+type BlockDateGranularityFactTable string
 
 const (
-	DateGranularityFactTableAuto  DateGranularityFactTable = "auto"
-	DateGranularityFactTableHour  DateGranularityFactTable = "hour"
-	DateGranularityFactTableDay   DateGranularityFactTable = "day"
-	DateGranularityFactTableWeek  DateGranularityFactTable = "week"
-	DateGranularityFactTableMonth DateGranularityFactTable = "month"
-	DateGranularityFactTableYear  DateGranularityFactTable = "year"
+	BlockDateGranularityFactTableAuto  BlockDateGranularityFactTable = "auto"
+	BlockDateGranularityFactTableHour  BlockDateGranularityFactTable = "hour"
+	BlockDateGranularityFactTableDay   BlockDateGranularityFactTable = "day"
+	BlockDateGranularityFactTableWeek  BlockDateGranularityFactTable = "week"
+	BlockDateGranularityFactTableMonth BlockDateGranularityFactTable = "month"
+	BlockDateGranularityFactTableYear  BlockDateGranularityFactTable = "year"
 )
 
-func (e DateGranularityFactTable) ToPointer() *DateGranularityFactTable {
+func (e BlockDateGranularityFactTable) ToPointer() *BlockDateGranularityFactTable {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DateGranularityFactTable) IsExact() bool {
+func (e *BlockDateGranularityFactTable) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "auto", "hour", "day", "week", "month", "year":
@@ -5088,114 +5121,114 @@ func (e *DateGranularityFactTable) IsExact() bool {
 	return false
 }
 
-type DimensionFactTableDate struct {
+type DashboardDimensionFactTableDate struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType   string                   `const:"date" json:"dimensionType"`
-	Column          *string                  `json:"column"`
-	DateGranularity DateGranularityFactTable `json:"dateGranularity"`
+	dimensionType   string                        `const:"date" json:"dimensionType"`
+	Column          *string                       `json:"column"`
+	DateGranularity BlockDateGranularityFactTable `json:"dateGranularity"`
 }
 
-func (d DimensionFactTableDate) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionFactTableDate) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionFactTableDate) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionFactTableDate) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionFactTableDate) GetDimensionType() string {
+func (d *DashboardDimensionFactTableDate) GetDimensionType() string {
 	return "date"
 }
 
-func (d *DimensionFactTableDate) GetColumn() *string {
+func (d *DashboardDimensionFactTableDate) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionFactTableDate) GetDateGranularity() DateGranularityFactTable {
+func (d *DashboardDimensionFactTableDate) GetDateGranularity() BlockDateGranularityFactTable {
 	if d == nil {
-		return DateGranularityFactTable("")
+		return BlockDateGranularityFactTable("")
 	}
 	return d.DateGranularity
 }
 
-type DimensionFactTableUnionType string
+type DashboardDimensionFactTableUnionType string
 
 const (
-	DimensionFactTableUnionTypeDate    DimensionFactTableUnionType = "date"
-	DimensionFactTableUnionTypeDynamic DimensionFactTableUnionType = "dynamic"
-	DimensionFactTableUnionTypeStatic  DimensionFactTableUnionType = "static"
-	DimensionFactTableUnionTypeSlice   DimensionFactTableUnionType = "slice"
-	DimensionFactTableUnionTypeUnknown DimensionFactTableUnionType = "UNKNOWN"
+	DashboardDimensionFactTableUnionTypeDate    DashboardDimensionFactTableUnionType = "date"
+	DashboardDimensionFactTableUnionTypeDynamic DashboardDimensionFactTableUnionType = "dynamic"
+	DashboardDimensionFactTableUnionTypeStatic  DashboardDimensionFactTableUnionType = "static"
+	DashboardDimensionFactTableUnionTypeSlice   DashboardDimensionFactTableUnionType = "slice"
+	DashboardDimensionFactTableUnionTypeUnknown DashboardDimensionFactTableUnionType = "UNKNOWN"
 )
 
-type DimensionFactTableUnion struct {
-	DimensionFactTableDate    *DimensionFactTableDate    `queryParam:"inline" union:"member"`
-	DimensionFactTableDynamic *DimensionFactTableDynamic `queryParam:"inline" union:"member"`
-	DimensionFactTableStatic  *DimensionFactTableStatic  `queryParam:"inline" union:"member"`
-	DimensionFactTableSlice   *DimensionFactTableSlice   `queryParam:"inline" union:"member"`
-	UnknownRaw                json.RawMessage            `json:"-" union:"unknown"`
+type DashboardDimensionFactTableUnion struct {
+	DashboardDimensionFactTableDate    *DashboardDimensionFactTableDate    `queryParam:"inline" union:"member"`
+	DashboardDimensionFactTableDynamic *DashboardDimensionFactTableDynamic `queryParam:"inline" union:"member"`
+	DashboardDimensionFactTableStatic  *DashboardDimensionFactTableStatic  `queryParam:"inline" union:"member"`
+	DashboardDimensionFactTableSlice   *DashboardDimensionFactTableSlice   `queryParam:"inline" union:"member"`
+	UnknownRaw                         json.RawMessage                     `json:"-" union:"unknown"`
 
-	Type DimensionFactTableUnionType
+	Type DashboardDimensionFactTableUnionType
 }
 
-func CreateDimensionFactTableUnionDate(date DimensionFactTableDate) DimensionFactTableUnion {
-	typ := DimensionFactTableUnionTypeDate
+func CreateDashboardDimensionFactTableUnionDate(date DashboardDimensionFactTableDate) DashboardDimensionFactTableUnion {
+	typ := DashboardDimensionFactTableUnionTypeDate
 
-	return DimensionFactTableUnion{
-		DimensionFactTableDate: &date,
-		Type:                   typ,
+	return DashboardDimensionFactTableUnion{
+		DashboardDimensionFactTableDate: &date,
+		Type:                            typ,
 	}
 }
 
-func CreateDimensionFactTableUnionDynamic(dynamic DimensionFactTableDynamic) DimensionFactTableUnion {
-	typ := DimensionFactTableUnionTypeDynamic
+func CreateDashboardDimensionFactTableUnionDynamic(dynamic DashboardDimensionFactTableDynamic) DashboardDimensionFactTableUnion {
+	typ := DashboardDimensionFactTableUnionTypeDynamic
 
-	return DimensionFactTableUnion{
-		DimensionFactTableDynamic: &dynamic,
-		Type:                      typ,
+	return DashboardDimensionFactTableUnion{
+		DashboardDimensionFactTableDynamic: &dynamic,
+		Type:                               typ,
 	}
 }
 
-func CreateDimensionFactTableUnionStatic(static DimensionFactTableStatic) DimensionFactTableUnion {
-	typ := DimensionFactTableUnionTypeStatic
+func CreateDashboardDimensionFactTableUnionStatic(static DashboardDimensionFactTableStatic) DashboardDimensionFactTableUnion {
+	typ := DashboardDimensionFactTableUnionTypeStatic
 
-	return DimensionFactTableUnion{
-		DimensionFactTableStatic: &static,
-		Type:                     typ,
+	return DashboardDimensionFactTableUnion{
+		DashboardDimensionFactTableStatic: &static,
+		Type:                              typ,
 	}
 }
 
-func CreateDimensionFactTableUnionSlice(slice DimensionFactTableSlice) DimensionFactTableUnion {
-	typ := DimensionFactTableUnionTypeSlice
+func CreateDashboardDimensionFactTableUnionSlice(slice DashboardDimensionFactTableSlice) DashboardDimensionFactTableUnion {
+	typ := DashboardDimensionFactTableUnionTypeSlice
 
-	return DimensionFactTableUnion{
-		DimensionFactTableSlice: &slice,
-		Type:                    typ,
+	return DashboardDimensionFactTableUnion{
+		DashboardDimensionFactTableSlice: &slice,
+		Type:                             typ,
 	}
 }
 
-func CreateDimensionFactTableUnionUnknown(raw json.RawMessage) DimensionFactTableUnion {
-	return DimensionFactTableUnion{
+func CreateDashboardDimensionFactTableUnionUnknown(raw json.RawMessage) DashboardDimensionFactTableUnion {
+	return DashboardDimensionFactTableUnion{
 		UnknownRaw: raw,
-		Type:       DimensionFactTableUnionTypeUnknown,
+		Type:       DashboardDimensionFactTableUnionTypeUnknown,
 	}
 }
 
-func (u DimensionFactTableUnion) GetUnknownRaw() json.RawMessage {
+func (u DashboardDimensionFactTableUnion) GetUnknownRaw() json.RawMessage {
 	return u.UnknownRaw
 }
 
-func (u DimensionFactTableUnion) IsUnknown() bool {
-	return u.Type == DimensionFactTableUnionTypeUnknown
+func (u DashboardDimensionFactTableUnion) IsUnknown() bool {
+	return u.Type == DashboardDimensionFactTableUnionTypeUnknown
 }
 
-func (u *DimensionFactTableUnion) UnmarshalJSON(data []byte) error {
+func (u *DashboardDimensionFactTableUnion) UnmarshalJSON(data []byte) error {
 
 	type discriminator struct {
 		DimensionType string `json:"dimensionType"`
@@ -5204,104 +5237,104 @@ func (u *DimensionFactTableUnion) UnmarshalJSON(data []byte) error {
 	dis := new(discriminator)
 	if err := json.Unmarshal(data, &dis); err != nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionFactTableUnionTypeUnknown
+		u.Type = DashboardDimensionFactTableUnionTypeUnknown
 		return nil
 	}
 	if dis == nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionFactTableUnionTypeUnknown
+		u.Type = DashboardDimensionFactTableUnionTypeUnknown
 		return nil
 	}
 
 	switch dis.DimensionType {
 	case "date":
-		dimensionFactTableDate := new(DimensionFactTableDate)
-		if err := utils.UnmarshalJSON(data, &dimensionFactTableDate, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DimensionFactTableDate within DimensionFactTableUnion: %w", string(data), err)
+		dashboardDimensionFactTableDate := new(DashboardDimensionFactTableDate)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFactTableDate, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DashboardDimensionFactTableDate within DashboardDimensionFactTableUnion: %w", string(data), err)
 		}
 
-		u.DimensionFactTableDate = dimensionFactTableDate
-		u.Type = DimensionFactTableUnionTypeDate
+		u.DashboardDimensionFactTableDate = dashboardDimensionFactTableDate
+		u.Type = DashboardDimensionFactTableUnionTypeDate
 		return nil
 	case "dynamic":
-		dimensionFactTableDynamic := new(DimensionFactTableDynamic)
-		if err := utils.UnmarshalJSON(data, &dimensionFactTableDynamic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DimensionFactTableDynamic within DimensionFactTableUnion: %w", string(data), err)
+		dashboardDimensionFactTableDynamic := new(DashboardDimensionFactTableDynamic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFactTableDynamic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DashboardDimensionFactTableDynamic within DashboardDimensionFactTableUnion: %w", string(data), err)
 		}
 
-		u.DimensionFactTableDynamic = dimensionFactTableDynamic
-		u.Type = DimensionFactTableUnionTypeDynamic
+		u.DashboardDimensionFactTableDynamic = dashboardDimensionFactTableDynamic
+		u.Type = DashboardDimensionFactTableUnionTypeDynamic
 		return nil
 	case "static":
-		dimensionFactTableStatic := new(DimensionFactTableStatic)
-		if err := utils.UnmarshalJSON(data, &dimensionFactTableStatic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DimensionFactTableStatic within DimensionFactTableUnion: %w", string(data), err)
+		dashboardDimensionFactTableStatic := new(DashboardDimensionFactTableStatic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFactTableStatic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DashboardDimensionFactTableStatic within DashboardDimensionFactTableUnion: %w", string(data), err)
 		}
 
-		u.DimensionFactTableStatic = dimensionFactTableStatic
-		u.Type = DimensionFactTableUnionTypeStatic
+		u.DashboardDimensionFactTableStatic = dashboardDimensionFactTableStatic
+		u.Type = DashboardDimensionFactTableUnionTypeStatic
 		return nil
 	case "slice":
-		dimensionFactTableSlice := new(DimensionFactTableSlice)
-		if err := utils.UnmarshalJSON(data, &dimensionFactTableSlice, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DimensionFactTableSlice within DimensionFactTableUnion: %w", string(data), err)
+		dashboardDimensionFactTableSlice := new(DashboardDimensionFactTableSlice)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionFactTableSlice, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DashboardDimensionFactTableSlice within DashboardDimensionFactTableUnion: %w", string(data), err)
 		}
 
-		u.DimensionFactTableSlice = dimensionFactTableSlice
-		u.Type = DimensionFactTableUnionTypeSlice
+		u.DashboardDimensionFactTableSlice = dashboardDimensionFactTableSlice
+		u.Type = DashboardDimensionFactTableUnionTypeSlice
 		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionFactTableUnionTypeUnknown
+		u.Type = DashboardDimensionFactTableUnionTypeUnknown
 		return nil
 	}
 
 }
 
-func (u DimensionFactTableUnion) MarshalJSON() ([]byte, error) {
-	if u.DimensionFactTableDate != nil {
-		return utils.MarshalJSON(u.DimensionFactTableDate, "", true)
+func (u DashboardDimensionFactTableUnion) MarshalJSON() ([]byte, error) {
+	if u.DashboardDimensionFactTableDate != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFactTableDate, "", true)
 	}
 
-	if u.DimensionFactTableDynamic != nil {
-		return utils.MarshalJSON(u.DimensionFactTableDynamic, "", true)
+	if u.DashboardDimensionFactTableDynamic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFactTableDynamic, "", true)
 	}
 
-	if u.DimensionFactTableStatic != nil {
-		return utils.MarshalJSON(u.DimensionFactTableStatic, "", true)
+	if u.DashboardDimensionFactTableStatic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFactTableStatic, "", true)
 	}
 
-	if u.DimensionFactTableSlice != nil {
-		return utils.MarshalJSON(u.DimensionFactTableSlice, "", true)
+	if u.DashboardDimensionFactTableSlice != nil {
+		return utils.MarshalJSON(u.DashboardDimensionFactTableSlice, "", true)
 	}
 
 	if u.UnknownRaw != nil {
 		return json.RawMessage(u.UnknownRaw), nil
 	}
-	return nil, errors.New("could not marshal union type DimensionFactTableUnion: all fields are null")
+	return nil, errors.New("could not marshal union type DashboardDimensionFactTableUnion: all fields are null")
 }
 
-type ChartTypeFactTable string
+type DashboardChartTypeFactTable string
 
 const (
-	ChartTypeFactTableLine                 ChartTypeFactTable = "line"
-	ChartTypeFactTableArea                 ChartTypeFactTable = "area"
-	ChartTypeFactTableTimeseriesTable      ChartTypeFactTable = "timeseries-table"
-	ChartTypeFactTableTable                ChartTypeFactTable = "table"
-	ChartTypeFactTableBar                  ChartTypeFactTable = "bar"
-	ChartTypeFactTableStackedBar           ChartTypeFactTable = "stackedBar"
-	ChartTypeFactTableHorizontalBar        ChartTypeFactTable = "horizontalBar"
-	ChartTypeFactTableStackedHorizontalBar ChartTypeFactTable = "stackedHorizontalBar"
-	ChartTypeFactTableBigNumber            ChartTypeFactTable = "bigNumber"
-	ChartTypeFactTableRawTable             ChartTypeFactTable = "rawTable"
+	DashboardChartTypeFactTableLine                 DashboardChartTypeFactTable = "line"
+	DashboardChartTypeFactTableArea                 DashboardChartTypeFactTable = "area"
+	DashboardChartTypeFactTableTimeseriesTable      DashboardChartTypeFactTable = "timeseries-table"
+	DashboardChartTypeFactTableTable                DashboardChartTypeFactTable = "table"
+	DashboardChartTypeFactTableBar                  DashboardChartTypeFactTable = "bar"
+	DashboardChartTypeFactTableStackedBar           DashboardChartTypeFactTable = "stackedBar"
+	DashboardChartTypeFactTableHorizontalBar        DashboardChartTypeFactTable = "horizontalBar"
+	DashboardChartTypeFactTableStackedHorizontalBar DashboardChartTypeFactTable = "stackedHorizontalBar"
+	DashboardChartTypeFactTableBigNumber            DashboardChartTypeFactTable = "bigNumber"
+	DashboardChartTypeFactTableRawTable             DashboardChartTypeFactTable = "rawTable"
 )
 
-func (e ChartTypeFactTable) ToPointer() *ChartTypeFactTable {
+func (e DashboardChartTypeFactTable) ToPointer() *DashboardChartTypeFactTable {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ChartTypeFactTable) IsExact() bool {
+func (e *DashboardChartTypeFactTable) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "line", "area", "timeseries-table", "table", "bar", "stackedBar", "horizontalBar", "stackedHorizontalBar", "bigNumber", "rawTable":
@@ -5311,26 +5344,26 @@ func (e *ChartTypeFactTable) IsExact() bool {
 	return false
 }
 
-type PredefinedFactTable string
+type BlockPredefinedFactTable string
 
 const (
-	PredefinedFactTableToday            PredefinedFactTable = "today"
-	PredefinedFactTableYesterday        PredefinedFactTable = "yesterday"
-	PredefinedFactTableLast7Days        PredefinedFactTable = "last7Days"
-	PredefinedFactTableLast30Days       PredefinedFactTable = "last30Days"
-	PredefinedFactTableLast90Days       PredefinedFactTable = "last90Days"
-	PredefinedFactTableLast12Months     PredefinedFactTable = "last12Months"
-	PredefinedFactTableLastCalendarYear PredefinedFactTable = "lastCalendarYear"
-	PredefinedFactTableCustomLookback   PredefinedFactTable = "customLookback"
-	PredefinedFactTableCustomDateRange  PredefinedFactTable = "customDateRange"
+	BlockPredefinedFactTableToday            BlockPredefinedFactTable = "today"
+	BlockPredefinedFactTableYesterday        BlockPredefinedFactTable = "yesterday"
+	BlockPredefinedFactTableLast7Days        BlockPredefinedFactTable = "last7Days"
+	BlockPredefinedFactTableLast30Days       BlockPredefinedFactTable = "last30Days"
+	BlockPredefinedFactTableLast90Days       BlockPredefinedFactTable = "last90Days"
+	BlockPredefinedFactTableLast12Months     BlockPredefinedFactTable = "last12Months"
+	BlockPredefinedFactTableLastCalendarYear BlockPredefinedFactTable = "lastCalendarYear"
+	BlockPredefinedFactTableCustomLookback   BlockPredefinedFactTable = "customLookback"
+	BlockPredefinedFactTableCustomDateRange  BlockPredefinedFactTable = "customDateRange"
 )
 
-func (e PredefinedFactTable) ToPointer() *PredefinedFactTable {
+func (e BlockPredefinedFactTable) ToPointer() *BlockPredefinedFactTable {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PredefinedFactTable) IsExact() bool {
+func (e *BlockPredefinedFactTable) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -5340,21 +5373,21 @@ func (e *PredefinedFactTable) IsExact() bool {
 	return false
 }
 
-type LookbackUnitFactTable string
+type BlockLookbackUnitFactTable string
 
 const (
-	LookbackUnitFactTableHour  LookbackUnitFactTable = "hour"
-	LookbackUnitFactTableDay   LookbackUnitFactTable = "day"
-	LookbackUnitFactTableWeek  LookbackUnitFactTable = "week"
-	LookbackUnitFactTableMonth LookbackUnitFactTable = "month"
+	BlockLookbackUnitFactTableHour  BlockLookbackUnitFactTable = "hour"
+	BlockLookbackUnitFactTableDay   BlockLookbackUnitFactTable = "day"
+	BlockLookbackUnitFactTableWeek  BlockLookbackUnitFactTable = "week"
+	BlockLookbackUnitFactTableMonth BlockLookbackUnitFactTable = "month"
 )
 
-func (e LookbackUnitFactTable) ToPointer() *LookbackUnitFactTable {
+func (e BlockLookbackUnitFactTable) ToPointer() *BlockLookbackUnitFactTable {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *LookbackUnitFactTable) IsExact() bool {
+func (e *BlockLookbackUnitFactTable) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -5364,122 +5397,133 @@ func (e *LookbackUnitFactTable) IsExact() bool {
 	return false
 }
 
-type DateRangeFactTable struct {
-	Predefined    PredefinedFactTable                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]               `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[LookbackUnitFactTable] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                `json:"endDate,omitzero"`
+type BlockDateRangeFactTable struct {
+	Predefined    BlockPredefinedFactTable                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                    `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[BlockLookbackUnitFactTable] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                     `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                     `json:"endDate,omitzero"`
 }
 
-func (d DateRangeFactTable) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
+func (b BlockDateRangeFactTable) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
 }
 
-func (d *DateRangeFactTable) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+func (b *BlockDateRangeFactTable) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DateRangeFactTable) GetPredefined() PredefinedFactTable {
-	if d == nil {
-		return PredefinedFactTable("")
+func (b *BlockDateRangeFactTable) GetPredefined() BlockPredefinedFactTable {
+	if b == nil {
+		return BlockPredefinedFactTable("")
 	}
-	return d.Predefined
+	return b.Predefined
 }
 
-func (d *DateRangeFactTable) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if d == nil {
+func (b *BlockDateRangeFactTable) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackValue
+	return b.LookbackValue
 }
 
-func (d *DateRangeFactTable) GetLookbackUnit() optionalnullable.OptionalNullable[LookbackUnitFactTable] {
-	if d == nil {
+func (b *BlockDateRangeFactTable) GetLookbackUnit() optionalnullable.OptionalNullable[BlockLookbackUnitFactTable] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackUnit
+	return b.LookbackUnit
 }
 
-func (d *DateRangeFactTable) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeFactTable) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.StartDate
+	return b.StartDate
 }
 
-func (d *DateRangeFactTable) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeFactTable) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.EndDate
+	return b.EndDate
 }
 
-// ShowAsFactTable - Deprecated: use `showAs` on each metric value.
+// DashboardShowAsFactTable - Deprecated: use `showAs` on each metric value.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-type ShowAsFactTable string
+type DashboardShowAsFactTable string
 
 const (
-	ShowAsFactTableTotal   ShowAsFactTable = "total"
-	ShowAsFactTablePerUnit ShowAsFactTable = "per_unit"
+	DashboardShowAsFactTableTotal               DashboardShowAsFactTable = "total"
+	DashboardShowAsFactTablePerUnit             DashboardShowAsFactTable = "per_unit"
+	DashboardShowAsFactTablePercentOfPopulation DashboardShowAsFactTable = "percent_of_population"
+	DashboardShowAsFactTablePerPopulationMember DashboardShowAsFactTable = "per_population_member"
 )
 
-func (e ShowAsFactTable) ToPointer() *ShowAsFactTable {
+func (e DashboardShowAsFactTable) ToPointer() *DashboardShowAsFactTable {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ShowAsFactTable) IsExact() bool {
+func (e *DashboardShowAsFactTable) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
 	return false
 }
 
-type ChartSettingsFactTable struct {
+type DashboardChartSettingsFactTable struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
-func (c ChartSettingsFactTable) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+func (d DashboardChartSettingsFactTable) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (c *ChartSettingsFactTable) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+func (d *DashboardChartSettingsFactTable) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *ChartSettingsFactTable) GetCategoryAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsFactTable) GetCategoryAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.CategoryAxisLabel
+	return d.CategoryAxisLabel
 }
 
-func (c *ChartSettingsFactTable) GetValueAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsFactTable) GetValueAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.ValueAxisLabel
+	return d.ValueAxisLabel
 }
 
-func (c *ChartSettingsFactTable) GetAnchorYAxisToZero() *bool {
-	if c == nil {
+func (d *DashboardChartSettingsFactTable) GetAnchorYAxisToZero() *bool {
+	if d == nil {
 		return nil
 	}
-	return c.AnchorYAxisToZero
+	return d.AnchorYAxisToZero
+}
+
+func (d *DashboardChartSettingsFactTable) GetSeparateValueCharts() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.SeparateValueCharts
 }
 
 type DashboardRowFilterOperatorFactTable string
@@ -5683,15 +5727,15 @@ func (d *DashboardDatasetFactTable) GetValues() []DashboardValueFactTable {
 
 type DashboardConfigFactTable struct {
 	// ID of the datasource to query
-	Datasource string                    `json:"datasource"`
-	Dimensions []DimensionFactTableUnion `json:"dimensions"`
-	ChartType  ChartTypeFactTable        `json:"chartType"`
-	DateRange  DateRangeFactTable        `json:"dateRange"`
+	Datasource string                             `json:"datasource"`
+	Dimensions []DashboardDimensionFactTableUnion `json:"dimensions"`
+	ChartType  DashboardChartTypeFactTable        `json:"chartType"`
+	DateRange  BlockDateRangeFactTable            `json:"dateRange"`
 	// Deprecated: use `showAs` on each metric value.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	ShowAs        *ShowAsFactTable        `json:"showAs,omitzero"`
-	ChartSettings *ChartSettingsFactTable `json:"chartSettings,omitzero"`
+	ShowAs        *DashboardShowAsFactTable        `json:"showAs,omitzero"`
+	ChartSettings *DashboardChartSettingsFactTable `json:"chartSettings,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_   string                    `const:"fact_table" json:"type"`
 	Dataset DashboardDatasetFactTable `json:"dataset"`
@@ -5715,35 +5759,35 @@ func (d *DashboardConfigFactTable) GetDatasource() string {
 	return d.Datasource
 }
 
-func (d *DashboardConfigFactTable) GetDimensions() []DimensionFactTableUnion {
+func (d *DashboardConfigFactTable) GetDimensions() []DashboardDimensionFactTableUnion {
 	if d == nil {
-		return []DimensionFactTableUnion{}
+		return []DashboardDimensionFactTableUnion{}
 	}
 	return d.Dimensions
 }
 
-func (d *DashboardConfigFactTable) GetChartType() ChartTypeFactTable {
+func (d *DashboardConfigFactTable) GetChartType() DashboardChartTypeFactTable {
 	if d == nil {
-		return ChartTypeFactTable("")
+		return DashboardChartTypeFactTable("")
 	}
 	return d.ChartType
 }
 
-func (d *DashboardConfigFactTable) GetDateRange() DateRangeFactTable {
+func (d *DashboardConfigFactTable) GetDateRange() BlockDateRangeFactTable {
 	if d == nil {
-		return DateRangeFactTable{}
+		return BlockDateRangeFactTable{}
 	}
 	return d.DateRange
 }
 
-func (d *DashboardConfigFactTable) GetShowAs() *ShowAsFactTable {
+func (d *DashboardConfigFactTable) GetShowAs() *DashboardShowAsFactTable {
 	if d == nil {
 		return nil
 	}
 	return d.ShowAs
 }
 
-func (d *DashboardConfigFactTable) GetChartSettings() *ChartSettingsFactTable {
+func (d *DashboardConfigFactTable) GetChartSettings() *DashboardChartSettingsFactTable {
 	if d == nil {
 		return nil
 	}
@@ -5766,16 +5810,16 @@ type BlockFactTableExploration struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                        string                   `const:"fact-table-exploration" json:"type"`
-	Title                        string                   `json:"title"`
-	Description                  string                   `json:"description"`
-	SnapshotID                   *string                  `json:"snapshotId,omitzero"`
-	Layout                       *Layout14                `json:"layout,omitzero"`
-	ExplorerAnalysisID           string                   `json:"explorerAnalysisId"`
-	Comparison                   *BlockComparison6        `json:"comparison,omitzero"`
-	ComparisonExplorerAnalysisID *string                  `json:"comparisonExplorerAnalysisId,omitzero"`
-	GlobalControlSettings        *GlobalControlSettings6  `json:"globalControlSettings,omitzero"`
-	Config                       DashboardConfigFactTable `json:"config"`
+	type_                        string                           `const:"fact-table-exploration" json:"type"`
+	Title                        string                           `json:"title"`
+	Description                  string                           `json:"description"`
+	SnapshotID                   *string                          `json:"snapshotId,omitzero"`
+	Layout                       *DashboardLayout14               `json:"layout,omitzero"`
+	ExplorerAnalysisID           string                           `json:"explorerAnalysisId"`
+	Comparison                   *BlockComparison6                `json:"comparison,omitzero"`
+	ComparisonExplorerAnalysisID *string                          `json:"comparisonExplorerAnalysisId,omitzero"`
+	GlobalControlSettings        *DashboardGlobalControlSettings6 `json:"globalControlSettings,omitzero"`
+	Config                       DashboardConfigFactTable         `json:"config"`
 }
 
 func (b BlockFactTableExploration) MarshalJSON() ([]byte, error) {
@@ -5835,7 +5879,7 @@ func (b *BlockFactTableExploration) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockFactTableExploration) GetLayout() *Layout14 {
+func (b *BlockFactTableExploration) GetLayout() *DashboardLayout14 {
 	if b == nil {
 		return nil
 	}
@@ -5863,7 +5907,7 @@ func (b *BlockFactTableExploration) GetComparisonExplorerAnalysisID() *string {
 	return b.ComparisonExplorerAnalysisID
 }
 
-func (b *BlockFactTableExploration) GetGlobalControlSettings() *GlobalControlSettings6 {
+func (b *BlockFactTableExploration) GetGlobalControlSettings() *DashboardGlobalControlSettings6 {
 	if b == nil {
 		return nil
 	}
@@ -5877,7 +5921,7 @@ func (b *BlockFactTableExploration) GetConfig() DashboardConfigFactTable {
 	return b.Config
 }
 
-type Layout13 struct {
+type DashboardLayout13 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -5885,54 +5929,54 @@ type Layout13 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout13) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout13) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout13) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout13) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout13) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout13) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout13) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout13) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout13) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout13) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout13) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout13) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout13) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout13) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout13
-// #endregion class-body-layout13
+// #region class-body-dashboardlayout13
+// #endregion class-body-dashboardlayout13
 
 type BlockMode5 string
 
@@ -6110,64 +6154,64 @@ func (b *BlockComparison5) GetPreviousTimeFrame() *BlockPreviousTimeFrame5 {
 // #region class-body-blockcomparison5
 // #endregion class-body-blockcomparison5
 
-type GlobalControlSettings5 struct {
+type DashboardGlobalControlSettings5 struct {
 	DateRange *bool `json:"dateRange,omitzero"`
 }
 
-func (g GlobalControlSettings5) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings5) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings5) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings5) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings5) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings5) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-// #region class-body-globalcontrolsettings5
-// #endregion class-body-globalcontrolsettings5
+// #region class-body-dashboardglobalcontrolsettings5
+// #endregion class-body-dashboardglobalcontrolsettings5
 
-type DimensionOperatorMetric string
+type DashboardDimensionOperatorMetric string
 
 const (
-	DimensionOperatorMetricEqual             DimensionOperatorMetric = "="
-	DimensionOperatorMetricNotEqual          DimensionOperatorMetric = "!="
-	DimensionOperatorMetricLessThan          DimensionOperatorMetric = "<"
-	DimensionOperatorMetricLessThanEqual     DimensionOperatorMetric = "<="
-	DimensionOperatorMetricGreaterThan       DimensionOperatorMetric = ">"
-	DimensionOperatorMetricGreaterThanEqual  DimensionOperatorMetric = ">="
-	DimensionOperatorMetricBetween           DimensionOperatorMetric = "between"
-	DimensionOperatorMetricNotBetween        DimensionOperatorMetric = "not_between"
-	DimensionOperatorMetricIn                DimensionOperatorMetric = "in"
-	DimensionOperatorMetricNotIn             DimensionOperatorMetric = "not_in"
-	DimensionOperatorMetricContains          DimensionOperatorMetric = "contains"
-	DimensionOperatorMetricNotContains       DimensionOperatorMetric = "not_contains"
-	DimensionOperatorMetricMatchesPattern    DimensionOperatorMetric = "matches_pattern"
-	DimensionOperatorMetricNotMatchesPattern DimensionOperatorMetric = "not_matches_pattern"
-	DimensionOperatorMetricStartsWith        DimensionOperatorMetric = "starts_with"
-	DimensionOperatorMetricEndsWith          DimensionOperatorMetric = "ends_with"
-	DimensionOperatorMetricIsNull            DimensionOperatorMetric = "is_null"
-	DimensionOperatorMetricNotNull           DimensionOperatorMetric = "not_null"
-	DimensionOperatorMetricIsTrue            DimensionOperatorMetric = "is_true"
-	DimensionOperatorMetricIsFalse           DimensionOperatorMetric = "is_false"
-	DimensionOperatorMetricSQLExpr           DimensionOperatorMetric = "sql_expr"
-	DimensionOperatorMetricSavedFilter       DimensionOperatorMetric = "saved_filter"
+	DashboardDimensionOperatorMetricEqual             DashboardDimensionOperatorMetric = "="
+	DashboardDimensionOperatorMetricNotEqual          DashboardDimensionOperatorMetric = "!="
+	DashboardDimensionOperatorMetricLessThan          DashboardDimensionOperatorMetric = "<"
+	DashboardDimensionOperatorMetricLessThanEqual     DashboardDimensionOperatorMetric = "<="
+	DashboardDimensionOperatorMetricGreaterThan       DashboardDimensionOperatorMetric = ">"
+	DashboardDimensionOperatorMetricGreaterThanEqual  DashboardDimensionOperatorMetric = ">="
+	DashboardDimensionOperatorMetricBetween           DashboardDimensionOperatorMetric = "between"
+	DashboardDimensionOperatorMetricNotBetween        DashboardDimensionOperatorMetric = "not_between"
+	DashboardDimensionOperatorMetricIn                DashboardDimensionOperatorMetric = "in"
+	DashboardDimensionOperatorMetricNotIn             DashboardDimensionOperatorMetric = "not_in"
+	DashboardDimensionOperatorMetricContains          DashboardDimensionOperatorMetric = "contains"
+	DashboardDimensionOperatorMetricNotContains       DashboardDimensionOperatorMetric = "not_contains"
+	DashboardDimensionOperatorMetricMatchesPattern    DashboardDimensionOperatorMetric = "matches_pattern"
+	DashboardDimensionOperatorMetricNotMatchesPattern DashboardDimensionOperatorMetric = "not_matches_pattern"
+	DashboardDimensionOperatorMetricStartsWith        DashboardDimensionOperatorMetric = "starts_with"
+	DashboardDimensionOperatorMetricEndsWith          DashboardDimensionOperatorMetric = "ends_with"
+	DashboardDimensionOperatorMetricIsNull            DashboardDimensionOperatorMetric = "is_null"
+	DashboardDimensionOperatorMetricNotNull           DashboardDimensionOperatorMetric = "not_null"
+	DashboardDimensionOperatorMetricIsTrue            DashboardDimensionOperatorMetric = "is_true"
+	DashboardDimensionOperatorMetricIsFalse           DashboardDimensionOperatorMetric = "is_false"
+	DashboardDimensionOperatorMetricSQLExpr           DashboardDimensionOperatorMetric = "sql_expr"
+	DashboardDimensionOperatorMetricSavedFilter       DashboardDimensionOperatorMetric = "saved_filter"
 )
 
-func (e DimensionOperatorMetric) ToPointer() *DimensionOperatorMetric {
+func (e DashboardDimensionOperatorMetric) ToPointer() *DashboardDimensionOperatorMetric {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DimensionOperatorMetric) IsExact() bool {
+func (e *DashboardDimensionOperatorMetric) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "=", "!=", "<", "<=", ">", ">=", "between", "not_between", "in", "not_in", "contains", "not_contains", "matches_pattern", "not_matches_pattern", "starts_with", "ends_with", "is_null", "not_null", "is_true", "is_false", "sql_expr", "saved_filter":
@@ -6177,191 +6221,191 @@ func (e *DimensionOperatorMetric) IsExact() bool {
 	return false
 }
 
-type FilterMetric struct {
-	Operator DimensionOperatorMetric `json:"operator"`
-	Column   *string                 `json:"column,omitzero"`
-	Values   []string                `json:"values,omitzero"`
+type DashboardFilterMetric struct {
+	Operator DashboardDimensionOperatorMetric `json:"operator"`
+	Column   *string                          `json:"column,omitzero"`
+	Values   []string                         `json:"values,omitzero"`
 }
 
-func (f FilterMetric) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(f, "", false)
-}
-
-func (f *FilterMetric) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &f, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (f *FilterMetric) GetOperator() DimensionOperatorMetric {
-	if f == nil {
-		return DimensionOperatorMetric("")
-	}
-	return f.Operator
-}
-
-func (f *FilterMetric) GetColumn() *string {
-	if f == nil {
-		return nil
-	}
-	return f.Column
-}
-
-func (f *FilterMetric) GetValues() []string {
-	if f == nil {
-		return nil
-	}
-	return f.Values
-}
-
-type SliceMetric struct {
-	Name    string         `json:"name"`
-	Filters []FilterMetric `json:"filters"`
-}
-
-func (s SliceMetric) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
-}
-
-func (s *SliceMetric) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (s *SliceMetric) GetName() string {
-	if s == nil {
-		return ""
-	}
-	return s.Name
-}
-
-func (s *SliceMetric) GetFilters() []FilterMetric {
-	if s == nil {
-		return []FilterMetric{}
-	}
-	return s.Filters
-}
-
-type DimensionMetricSlice struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string        `const:"slice" json:"dimensionType"`
-	Slices        []SliceMetric `json:"slices"`
-}
-
-func (d DimensionMetricSlice) MarshalJSON() ([]byte, error) {
+func (d DashboardFilterMetric) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionMetricSlice) UnmarshalJSON(data []byte) error {
+func (d *DashboardFilterMetric) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionMetricSlice) GetDimensionType() string {
+func (d *DashboardFilterMetric) GetOperator() DashboardDimensionOperatorMetric {
+	if d == nil {
+		return DashboardDimensionOperatorMetric("")
+	}
+	return d.Operator
+}
+
+func (d *DashboardFilterMetric) GetColumn() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Column
+}
+
+func (d *DashboardFilterMetric) GetValues() []string {
+	if d == nil {
+		return nil
+	}
+	return d.Values
+}
+
+type DashboardSliceMetric struct {
+	Name    string                  `json:"name"`
+	Filters []DashboardFilterMetric `json:"filters"`
+}
+
+func (d DashboardSliceMetric) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardSliceMetric) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardSliceMetric) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+func (d *DashboardSliceMetric) GetFilters() []DashboardFilterMetric {
+	if d == nil {
+		return []DashboardFilterMetric{}
+	}
+	return d.Filters
+}
+
+type DashboardDimensionMetricSlice struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string                 `const:"slice" json:"dimensionType"`
+	Slices        []DashboardSliceMetric `json:"slices"`
+}
+
+func (d DashboardDimensionMetricSlice) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionMetricSlice) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionMetricSlice) GetDimensionType() string {
 	return "slice"
 }
 
-func (d *DimensionMetricSlice) GetSlices() []SliceMetric {
+func (d *DashboardDimensionMetricSlice) GetSlices() []DashboardSliceMetric {
 	if d == nil {
-		return []SliceMetric{}
+		return []DashboardSliceMetric{}
 	}
 	return d.Slices
 }
 
-type DimensionMetricStatic struct {
+type DashboardDimensionMetricStatic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string   `const:"static" json:"dimensionType"`
 	Column        string   `json:"column"`
 	Values        []string `json:"values"`
 }
 
-func (d DimensionMetricStatic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionMetricStatic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionMetricStatic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionMetricStatic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionMetricStatic) GetDimensionType() string {
+func (d *DashboardDimensionMetricStatic) GetDimensionType() string {
 	return "static"
 }
 
-func (d *DimensionMetricStatic) GetColumn() string {
+func (d *DashboardDimensionMetricStatic) GetColumn() string {
 	if d == nil {
 		return ""
 	}
 	return d.Column
 }
 
-func (d *DimensionMetricStatic) GetValues() []string {
+func (d *DashboardDimensionMetricStatic) GetValues() []string {
 	if d == nil {
 		return []string{}
 	}
 	return d.Values
 }
 
-type DimensionMetricDynamic struct {
+type DashboardDimensionMetricDynamic struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType string  `const:"dynamic" json:"dimensionType"`
 	Column        *string `json:"column"`
 	MaxValues     float64 `json:"maxValues"`
 }
 
-func (d DimensionMetricDynamic) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionMetricDynamic) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionMetricDynamic) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionMetricDynamic) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionMetricDynamic) GetDimensionType() string {
+func (d *DashboardDimensionMetricDynamic) GetDimensionType() string {
 	return "dynamic"
 }
 
-func (d *DimensionMetricDynamic) GetColumn() *string {
+func (d *DashboardDimensionMetricDynamic) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionMetricDynamic) GetMaxValues() float64 {
+func (d *DashboardDimensionMetricDynamic) GetMaxValues() float64 {
 	if d == nil {
 		return 0.0
 	}
 	return d.MaxValues
 }
 
-type DateGranularityMetric string
+type BlockDateGranularityMetric string
 
 const (
-	DateGranularityMetricAuto  DateGranularityMetric = "auto"
-	DateGranularityMetricHour  DateGranularityMetric = "hour"
-	DateGranularityMetricDay   DateGranularityMetric = "day"
-	DateGranularityMetricWeek  DateGranularityMetric = "week"
-	DateGranularityMetricMonth DateGranularityMetric = "month"
-	DateGranularityMetricYear  DateGranularityMetric = "year"
+	BlockDateGranularityMetricAuto  BlockDateGranularityMetric = "auto"
+	BlockDateGranularityMetricHour  BlockDateGranularityMetric = "hour"
+	BlockDateGranularityMetricDay   BlockDateGranularityMetric = "day"
+	BlockDateGranularityMetricWeek  BlockDateGranularityMetric = "week"
+	BlockDateGranularityMetricMonth BlockDateGranularityMetric = "month"
+	BlockDateGranularityMetricYear  BlockDateGranularityMetric = "year"
 )
 
-func (e DateGranularityMetric) ToPointer() *DateGranularityMetric {
+func (e BlockDateGranularityMetric) ToPointer() *BlockDateGranularityMetric {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *DateGranularityMetric) IsExact() bool {
+func (e *BlockDateGranularityMetric) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "auto", "hour", "day", "week", "month", "year":
