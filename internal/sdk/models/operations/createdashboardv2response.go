@@ -330,8 +330,10 @@ func (c *CreateDashboardV2DateRangeMetric) GetEndDate() optionalnullable.Optiona
 type CreateDashboardV2ShowAsMetric1 string
 
 const (
-	CreateDashboardV2ShowAsMetric1Total   CreateDashboardV2ShowAsMetric1 = "total"
-	CreateDashboardV2ShowAsMetric1PerUnit CreateDashboardV2ShowAsMetric1 = "per_unit"
+	CreateDashboardV2ShowAsMetric1Total               CreateDashboardV2ShowAsMetric1 = "total"
+	CreateDashboardV2ShowAsMetric1PerUnit             CreateDashboardV2ShowAsMetric1 = "per_unit"
+	CreateDashboardV2ShowAsMetric1PercentOfPopulation CreateDashboardV2ShowAsMetric1 = "percent_of_population"
+	CreateDashboardV2ShowAsMetric1PerPopulationMember CreateDashboardV2ShowAsMetric1 = "per_population_member"
 )
 
 func (e CreateDashboardV2ShowAsMetric1) ToPointer() *CreateDashboardV2ShowAsMetric1 {
@@ -346,6 +348,10 @@ func (e *CreateDashboardV2ShowAsMetric1) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardV2ShowAsMetric1(v)
 		return nil
 	default:
@@ -358,6 +364,8 @@ type CreateDashboardV2ChartSettingsMetric struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (c CreateDashboardV2ChartSettingsMetric) MarshalJSON() ([]byte, error) {
@@ -390,6 +398,13 @@ func (c *CreateDashboardV2ChartSettingsMetric) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return c.AnchorYAxisToZero
+}
+
+func (c *CreateDashboardV2ChartSettingsMetric) GetSeparateValueCharts() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SeparateValueCharts
 }
 
 // #region class-body-createdashboardv2chartsettingsmetric
@@ -522,12 +537,14 @@ func (c *CreateDashboardV2RowFilterMetric) GetValues() []string {
 // #region class-body-createdashboardv2rowfiltermetric
 // #endregion class-body-createdashboardv2rowfiltermetric
 
-// CreateDashboardV2ShowAsMetric2 - How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+// CreateDashboardV2ShowAsMetric2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type CreateDashboardV2ShowAsMetric2 string
 
 const (
-	CreateDashboardV2ShowAsMetric2Total   CreateDashboardV2ShowAsMetric2 = "total"
-	CreateDashboardV2ShowAsMetric2PerUnit CreateDashboardV2ShowAsMetric2 = "per_unit"
+	CreateDashboardV2ShowAsMetric2Total               CreateDashboardV2ShowAsMetric2 = "total"
+	CreateDashboardV2ShowAsMetric2PerUnit             CreateDashboardV2ShowAsMetric2 = "per_unit"
+	CreateDashboardV2ShowAsMetric2PercentOfPopulation CreateDashboardV2ShowAsMetric2 = "percent_of_population"
+	CreateDashboardV2ShowAsMetric2PerPopulationMember CreateDashboardV2ShowAsMetric2 = "per_population_member"
 )
 
 func (e CreateDashboardV2ShowAsMetric2) ToPointer() *CreateDashboardV2ShowAsMetric2 {
@@ -542,6 +559,10 @@ func (e *CreateDashboardV2ShowAsMetric2) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardV2ShowAsMetric2(v)
 		return nil
 	default:
@@ -557,7 +578,7 @@ type CreateDashboardV2ValueMetric struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *CreateDashboardV2ShowAsMetric2 `json:"showAs,omitzero"`
 }
 
@@ -5549,6 +5570,8 @@ type CreateDashboardV2Request struct {
 	// Dashboard-wide compare-to-previous-period. Takes precedence over any per-block comparison.
 	Comparison *CreateDashboardV2Comparison  `json:"comparison,omitzero"`
 	Blocks     []CreateDashboardV2BlockUnion `json:"blocks"`
+	// Create the dashboard unpublished: only its owner can see it until its draft is published with POST /v2/dashboards/{id}/draft/publish. Send `blocks: []` and add blocks to the draft one at a time.
+	IsDraft *bool `json:"isDraft,omitzero"`
 	// The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. Optional when authenticating with a Personal Access Token (PAT): when omitted, the owner defaults to the PAT's user. Required when authenticating with an organization secret API key (which has no associated user): omitting it fails with a 400. A private dashboard created with an organization secret API key can only be retrieved or updated using its owner's Personal Access Token (PAT).
 	Owner *string `json:"owner,omitzero"`
 }
@@ -5646,6 +5669,13 @@ func (c *CreateDashboardV2Request) GetBlocks() []CreateDashboardV2BlockUnion {
 		return []CreateDashboardV2BlockUnion{}
 	}
 	return c.Blocks
+}
+
+func (c *CreateDashboardV2Request) GetIsDraft() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.IsDraft
 }
 
 func (c *CreateDashboardV2Request) GetOwner() *string {

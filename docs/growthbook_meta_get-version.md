@@ -48,4 +48,4 @@ growthbook meta get-version [flags]
 
 ### SEE ALSO
 
-* [growthbook meta](growthbook_meta.md)	 - Server metadata, including the running build's version and commit for version-skew checks
+* [growthbook meta](growthbook_meta.md)	 - Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference

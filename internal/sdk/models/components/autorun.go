@@ -174,26 +174,26 @@ func (u Metadata) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type Metadata: all fields are null")
 }
 
-type Kind string
+type AutoRunKind string
 
 const (
-	KindSDKConnection Kind = "sdk-connection"
-	KindFeature       Kind = "feature"
-	KindExperiment    Kind = "experiment"
-	KindAttribute     Kind = "attribute"
-	KindMetric        Kind = "metric"
-	KindFactTable     Kind = "fact-table"
-	KindSavedGroup    Kind = "saved-group"
-	KindEnvironment   Kind = "environment"
-	KindTag           Kind = "tag"
+	AutoRunKindSDKConnection AutoRunKind = "sdk-connection"
+	AutoRunKindFeature       AutoRunKind = "feature"
+	AutoRunKindExperiment    AutoRunKind = "experiment"
+	AutoRunKindAttribute     AutoRunKind = "attribute"
+	AutoRunKindMetric        AutoRunKind = "metric"
+	AutoRunKindFactTable     AutoRunKind = "fact-table"
+	AutoRunKindSavedGroup    AutoRunKind = "saved-group"
+	AutoRunKindEnvironment   AutoRunKind = "environment"
+	AutoRunKindTag           AutoRunKind = "tag"
 )
 
-func (e Kind) ToPointer() *Kind {
+func (e AutoRunKind) ToPointer() *AutoRunKind {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Kind) IsExact() bool {
+func (e *AutoRunKind) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "sdk-connection", "feature", "experiment", "attribute", "metric", "fact-table", "saved-group", "environment", "tag":
@@ -252,11 +252,11 @@ func (e *AutoRunAction) IsExact() bool {
 }
 
 type Artifact struct {
-	Kind   Kind    `json:"kind"`
-	ID     string  `json:"id"`
-	Label  string  `json:"label"`
-	By     By      `json:"by"`
-	Detail *string `json:"detail"`
+	Kind   AutoRunKind `json:"kind"`
+	ID     string      `json:"id"`
+	Label  string      `json:"label"`
+	By     By          `json:"by"`
+	Detail *string     `json:"detail"`
 	// Id in the system this was imported from, when it was imported
 	ExternalID optionalnullable.OptionalNullable[string] `json:"externalId,omitzero"`
 	// What the run did to this object
@@ -275,9 +275,9 @@ func (a *Artifact) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *Artifact) GetKind() Kind {
+func (a *Artifact) GetKind() AutoRunKind {
 	if a == nil {
-		return Kind("")
+		return AutoRunKind("")
 	}
 	return a.Kind
 }

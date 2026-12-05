@@ -645,8 +645,10 @@ func (p *PostJourneyExplorationDateRangeRequest) GetEndDate() optionalnullable.O
 type PostJourneyExplorationShowAsRequest string
 
 const (
-	PostJourneyExplorationShowAsRequestTotal   PostJourneyExplorationShowAsRequest = "total"
-	PostJourneyExplorationShowAsRequestPerUnit PostJourneyExplorationShowAsRequest = "per_unit"
+	PostJourneyExplorationShowAsRequestTotal               PostJourneyExplorationShowAsRequest = "total"
+	PostJourneyExplorationShowAsRequestPerUnit             PostJourneyExplorationShowAsRequest = "per_unit"
+	PostJourneyExplorationShowAsRequestPercentOfPopulation PostJourneyExplorationShowAsRequest = "percent_of_population"
+	PostJourneyExplorationShowAsRequestPerPopulationMember PostJourneyExplorationShowAsRequest = "per_population_member"
 )
 
 func (e PostJourneyExplorationShowAsRequest) ToPointer() *PostJourneyExplorationShowAsRequest {
@@ -661,6 +663,10 @@ func (e *PostJourneyExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = PostJourneyExplorationShowAsRequest(v)
 		return nil
 	default:
@@ -673,6 +679,8 @@ type PostJourneyExplorationChartSettingsRequest struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostJourneyExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -694,6 +702,13 @@ func (p *PostJourneyExplorationChartSettingsRequest) GetAnchorYAxisToZero() *boo
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostJourneyExplorationChartSettingsRequest) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type StepGroupRequest struct {
@@ -2104,8 +2119,10 @@ func (p *PostJourneyExplorationDateRangeResponse) GetEndDate() optionalnullable.
 type PostJourneyExplorationShowAsResponse string
 
 const (
-	PostJourneyExplorationShowAsResponseTotal   PostJourneyExplorationShowAsResponse = "total"
-	PostJourneyExplorationShowAsResponsePerUnit PostJourneyExplorationShowAsResponse = "per_unit"
+	PostJourneyExplorationShowAsResponseTotal               PostJourneyExplorationShowAsResponse = "total"
+	PostJourneyExplorationShowAsResponsePerUnit             PostJourneyExplorationShowAsResponse = "per_unit"
+	PostJourneyExplorationShowAsResponsePercentOfPopulation PostJourneyExplorationShowAsResponse = "percent_of_population"
+	PostJourneyExplorationShowAsResponsePerPopulationMember PostJourneyExplorationShowAsResponse = "per_population_member"
 )
 
 func (e PostJourneyExplorationShowAsResponse) ToPointer() *PostJourneyExplorationShowAsResponse {
@@ -2116,7 +2133,7 @@ func (e PostJourneyExplorationShowAsResponse) ToPointer() *PostJourneyExploratio
 func (e *PostJourneyExplorationShowAsResponse) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -2128,6 +2145,8 @@ type PostJourneyExplorationChartSettingsResponse struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostJourneyExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2149,6 +2168,13 @@ func (p *PostJourneyExplorationChartSettingsResponse) GetAnchorYAxisToZero() *bo
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostJourneyExplorationChartSettingsResponse) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type StepGroupResponse struct {

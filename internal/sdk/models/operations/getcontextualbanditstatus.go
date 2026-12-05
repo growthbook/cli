@@ -22,6 +22,7 @@ func (g *GetContextualBanditStatusRequest) GetID() string {
 type GetContextualBanditStatusStatus string
 
 const (
+	GetContextualBanditStatusStatusQueued  GetContextualBanditStatusStatus = "queued"
 	GetContextualBanditStatusStatusRunning GetContextualBanditStatusStatus = "running"
 	GetContextualBanditStatusStatusSuccess GetContextualBanditStatusStatus = "success"
 	GetContextualBanditStatusStatusError   GetContextualBanditStatusStatus = "error"
@@ -35,7 +36,7 @@ func (e GetContextualBanditStatusStatus) ToPointer() *GetContextualBanditStatusS
 func (e *GetContextualBanditStatusStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "running", "success", "error":
+		case "queued", "running", "success", "error":
 			return true
 		}
 	}

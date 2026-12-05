@@ -645,8 +645,10 @@ func (p *PostSQLExplorationDateRangeRequest) GetEndDate() optionalnullable.Optio
 type PostSQLExplorationShowAsRequest string
 
 const (
-	PostSQLExplorationShowAsRequestTotal   PostSQLExplorationShowAsRequest = "total"
-	PostSQLExplorationShowAsRequestPerUnit PostSQLExplorationShowAsRequest = "per_unit"
+	PostSQLExplorationShowAsRequestTotal               PostSQLExplorationShowAsRequest = "total"
+	PostSQLExplorationShowAsRequestPerUnit             PostSQLExplorationShowAsRequest = "per_unit"
+	PostSQLExplorationShowAsRequestPercentOfPopulation PostSQLExplorationShowAsRequest = "percent_of_population"
+	PostSQLExplorationShowAsRequestPerPopulationMember PostSQLExplorationShowAsRequest = "per_population_member"
 )
 
 func (e PostSQLExplorationShowAsRequest) ToPointer() *PostSQLExplorationShowAsRequest {
@@ -661,6 +663,10 @@ func (e *PostSQLExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = PostSQLExplorationShowAsRequest(v)
 		return nil
 	default:
@@ -673,6 +679,8 @@ type PostSQLExplorationChartSettingsRequest struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostSQLExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -694,6 +702,13 @@ func (p *PostSQLExplorationChartSettingsRequest) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostSQLExplorationChartSettingsRequest) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type PostSQLExplorationColumnTypesRequest string
@@ -2098,8 +2113,10 @@ func (p *PostSQLExplorationDateRangeResponse) GetEndDate() optionalnullable.Opti
 type PostSQLExplorationShowAsResponse string
 
 const (
-	PostSQLExplorationShowAsResponseTotal   PostSQLExplorationShowAsResponse = "total"
-	PostSQLExplorationShowAsResponsePerUnit PostSQLExplorationShowAsResponse = "per_unit"
+	PostSQLExplorationShowAsResponseTotal               PostSQLExplorationShowAsResponse = "total"
+	PostSQLExplorationShowAsResponsePerUnit             PostSQLExplorationShowAsResponse = "per_unit"
+	PostSQLExplorationShowAsResponsePercentOfPopulation PostSQLExplorationShowAsResponse = "percent_of_population"
+	PostSQLExplorationShowAsResponsePerPopulationMember PostSQLExplorationShowAsResponse = "per_population_member"
 )
 
 func (e PostSQLExplorationShowAsResponse) ToPointer() *PostSQLExplorationShowAsResponse {
@@ -2110,7 +2127,7 @@ func (e PostSQLExplorationShowAsResponse) ToPointer() *PostSQLExplorationShowAsR
 func (e *PostSQLExplorationShowAsResponse) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -2122,6 +2139,8 @@ type PostSQLExplorationChartSettingsResponse struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostSQLExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2143,6 +2162,13 @@ func (p *PostSQLExplorationChartSettingsResponse) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostSQLExplorationChartSettingsResponse) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type PostSQLExplorationColumnTypesResponse string

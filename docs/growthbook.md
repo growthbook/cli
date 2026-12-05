@@ -41,6 +41,7 @@ growthbook [flags]
 
 ### SEE ALSO
 
+* [growthbook SDK-connection-revisions](growthbook_SDK-connection-revisions.md)	 - Draft revisions for SDK Connections: staged changes to a connection's settings and webhooks, their review, and their lifecycle (publish, discard, rebase)
 * [growthbook SDK-connections](growthbook_SDK-connections.md)	 - Client keys and settings for connecting SDKs to a GrowthBook instance
 * [growthbook SDK-webhooks](growthbook_SDK-webhooks.md)	 - Webhooks that fire when an SDK Connection's payload changes
 * [growthbook analytics-explorations](growthbook_analytics-explorations.md)	 - Operations for analytics-explorations
@@ -82,7 +83,7 @@ growthbook [flags]
 * [growthbook interleavings](growthbook_interleavings.md)	 - Operations for interleavings
 * [growthbook learnings](growthbook_learnings.md)	 - Saved learnings captured across experiments, including AI-discovered patterns
 * [growthbook members](growthbook_members.md)	 - Members are users who have been invited to an organization
-* [growthbook meta](growthbook_meta.md)	 - Server metadata, including the running build's version and commit for version-skew checks
+* [growthbook meta](growthbook_meta.md)	 - Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference
 * [growthbook metric-groups](growthbook_metric-groups.md)	 - Operations for metric-groups
 * [growthbook metrics](growthbook_metrics.md)	 - Metrics used as goals and guardrails for experiments
 * [growthbook namespaces](growthbook_namespaces.md)	 - Namespaces partition your user population into buckets so that experiments using the same hash attribute do not overlap unintentionally

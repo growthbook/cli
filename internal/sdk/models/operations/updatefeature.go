@@ -276,8 +276,11 @@ type UpdateFeatureRuleExperiment struct {
 	Namespace              *UpdateFeatureNamespace      `json:"namespace,omitzero"`
 	Coverage               *float64                     `json:"coverage,omitzero"`
 	Prerequisites          []UpdateFeaturePrerequisite4 `json:"prerequisites,omitzero"`
-	ScheduleRules          []components.ScheduleRule    `json:"scheduleRules,omitzero"`
-	Values                 []UpdateFeatureValue         `json:"values,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule `json:"scheduleRules,omitzero"`
+	Values        []UpdateFeatureValue      `json:"values,omitzero"`
 	// Support passing values under the value key as that was the original spec for FeatureExperimentRules
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -889,9 +892,12 @@ type UpdateFeatureRuleExperimentRef struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	SavedGroupTargeting []UpdateFeatureSavedGroupTargeting3 `json:"savedGroupTargeting,omitzero"`
 	Prerequisites       []UpdateFeaturePrerequisite3        `json:"prerequisites,omitzero"`
-	ScheduleRules       []components.ScheduleRule           `json:"scheduleRules,omitzero"`
-	Variations          []UpdateFeatureVariation            `json:"variations"`
-	ExperimentID        string                              `json:"experimentId"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule `json:"scheduleRules,omitzero"`
+	Variations    []UpdateFeatureVariation  `json:"variations"`
+	ExperimentID  string                    `json:"experimentId"`
 	// JSON features only. When true, the rule value is a partial object merged onto the feature's default value instead of replacing it.
 	Sparse *bool `json:"sparse,omitzero"`
 }
@@ -1193,8 +1199,11 @@ type UpdateFeatureRuleRollout struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	SavedGroupTargeting []UpdateFeatureSavedGroupTargeting2 `json:"savedGroupTargeting,omitzero"`
 	Prerequisites       []UpdateFeaturePrerequisite2        `json:"prerequisites,omitzero"`
-	ScheduleRules       []components.ScheduleRule           `json:"scheduleRules,omitzero"`
-	ID                  *string                             `json:"id,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule `json:"scheduleRules,omitzero"`
+	ID            *string                   `json:"id,omitzero"`
 	// Enabled by default
 	Enabled *bool `json:"enabled,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
@@ -1537,8 +1546,11 @@ type UpdateFeatureRuleForce struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	SavedGroupTargeting []UpdateFeatureSavedGroupTargeting1 `json:"savedGroupTargeting,omitzero"`
 	Prerequisites       []UpdateFeaturePrerequisite1        `json:"prerequisites,omitzero"`
-	ScheduleRules       []components.ScheduleRule           `json:"scheduleRules,omitzero"`
-	ID                  *string                             `json:"id,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule `json:"scheduleRules,omitzero"`
+	ID            *string                   `json:"id,omitzero"`
 	// Enabled by default
 	Enabled *bool `json:"enabled,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
@@ -2053,8 +2065,11 @@ type UpdateFeatureRuleDraftExperiment struct {
 	Namespace              *UpdateFeatureDraftNamespace      `json:"namespace,omitzero"`
 	Coverage               *float64                          `json:"coverage,omitzero"`
 	Prerequisites          []UpdateFeatureDraftPrerequisite4 `json:"prerequisites,omitzero"`
-	ScheduleRules          []components.ScheduleRule         `json:"scheduleRules,omitzero"`
-	Values                 []UpdateFeatureDraftValue         `json:"values,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule `json:"scheduleRules,omitzero"`
+	Values        []UpdateFeatureDraftValue `json:"values,omitzero"`
 	// Support passing values under the value key as that was the original spec for FeatureExperimentRules
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -2666,9 +2681,12 @@ type UpdateFeatureRuleDraftExperimentRef struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	SavedGroupTargeting []UpdateFeatureDraftSavedGroupTargeting3 `json:"savedGroupTargeting,omitzero"`
 	Prerequisites       []UpdateFeatureDraftPrerequisite3        `json:"prerequisites,omitzero"`
-	ScheduleRules       []components.ScheduleRule                `json:"scheduleRules,omitzero"`
-	Variations          []UpdateFeatureDraftVariation            `json:"variations"`
-	ExperimentID        string                                   `json:"experimentId"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule     `json:"scheduleRules,omitzero"`
+	Variations    []UpdateFeatureDraftVariation `json:"variations"`
+	ExperimentID  string                        `json:"experimentId"`
 	// JSON features only. When true, the rule value is a partial object merged onto the feature's default value instead of replacing it.
 	Sparse *bool `json:"sparse,omitzero"`
 }
@@ -2970,8 +2988,11 @@ type UpdateFeatureRuleDraftRollout struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	SavedGroupTargeting []UpdateFeatureDraftSavedGroupTargeting2 `json:"savedGroupTargeting,omitzero"`
 	Prerequisites       []UpdateFeatureDraftPrerequisite2        `json:"prerequisites,omitzero"`
-	ScheduleRules       []components.ScheduleRule                `json:"scheduleRules,omitzero"`
-	ID                  *string                                  `json:"id,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule `json:"scheduleRules,omitzero"`
+	ID            *string                   `json:"id,omitzero"`
 	// Enabled by default
 	Enabled *bool `json:"enabled,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
@@ -3314,8 +3335,11 @@ type UpdateFeatureRuleDraftForce struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	SavedGroupTargeting []UpdateFeatureDraftSavedGroupTargeting1 `json:"savedGroupTargeting,omitzero"`
 	Prerequisites       []UpdateFeatureDraftPrerequisite1        `json:"prerequisites,omitzero"`
-	ScheduleRules       []components.ScheduleRule                `json:"scheduleRules,omitzero"`
-	ID                  *string                                  `json:"id,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ScheduleRules []components.ScheduleRule `json:"scheduleRules,omitzero"`
+	ID            *string                   `json:"id,omitzero"`
 	// Enabled by default
 	Enabled *bool `json:"enabled,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling

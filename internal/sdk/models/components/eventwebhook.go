@@ -14,6 +14,7 @@ const (
 	PayloadTypeJSON    PayloadType = "json"
 	PayloadTypeSlack   PayloadType = "slack"
 	PayloadTypeDiscord PayloadType = "discord"
+	PayloadTypeDatadog PayloadType = "datadog"
 )
 
 func (e PayloadType) ToPointer() *PayloadType {
@@ -24,7 +25,7 @@ func (e PayloadType) ToPointer() *PayloadType {
 func (e *PayloadType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "raw", "json", "slack", "discord":
+		case "raw", "json", "slack", "discord", "datadog":
 			return true
 		}
 	}
@@ -52,6 +53,19 @@ func (e *EventWebhookMethod) IsExact() bool {
 		}
 	}
 	return false
+}
+
+// Datadog - Settings for the `datadog` payload type.
+type Datadog struct {
+	// The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.
+	Service *string `json:"service,omitzero"`
+}
+
+func (d *Datadog) GetService() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Service
 }
 
 type LastState string
@@ -82,7 +96,7 @@ type EventWebhook struct {
 	Name    string `json:"name"`
 	URL     string `json:"url"`
 	Enabled bool   `json:"enabled"`
-	// Event names or wildcards such as "feature.*"
+	// Event names or wildcards such as "feature.*", or "*" for every event. A `datadog` webhook sends only the events it supports.
 	Events       []string           `json:"events"`
 	Projects     []string           `json:"projects"`
 	Tags         []string           `json:"tags"`
@@ -93,6 +107,8 @@ type EventWebhook struct {
 	Headers map[string]string `json:"headers,omitzero"`
 	// Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.
 	TimeoutSeconds *int64 `json:"timeoutSeconds"`
+	// Settings for the `datadog` payload type.
+	Datadog *Datadog `json:"datadog,omitzero"`
 	// Used to verify the signature header on each request. Only returned by GET.
 	SigningKey       *string    `json:"signingKey,omitzero"`
 	LastRunAt        *time.Time `json:"lastRunAt"`
@@ -195,6 +211,13 @@ func (e *EventWebhook) GetTimeoutSeconds() *int64 {
 		return nil
 	}
 	return e.TimeoutSeconds
+}
+
+func (e *EventWebhook) GetDatadog() *Datadog {
+	if e == nil {
+		return nil
+	}
+	return e.Datadog
 }
 
 func (e *EventWebhook) GetSigningKey() *string {
