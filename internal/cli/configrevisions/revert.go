@@ -30,7 +30,7 @@ func initRevertCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "revert",
 		Short:   "Revert the config to a prior revision",
-		Long:    "Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.",
+		Long:    "Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
 		Example: "  growthbook config-revisions revert --key <key> --version-param <value>",
 		RunE:    runRevertCmd,
 	}

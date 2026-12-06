@@ -794,6 +794,7 @@ func (g *GetContextualBanditResultsResults) GetHealth() *Health {
 type GetContextualBanditResultsStatus string
 
 const (
+	GetContextualBanditResultsStatusQueued  GetContextualBanditResultsStatus = "queued"
 	GetContextualBanditResultsStatusRunning GetContextualBanditResultsStatus = "running"
 	GetContextualBanditResultsStatusSuccess GetContextualBanditResultsStatus = "success"
 	GetContextualBanditResultsStatusError   GetContextualBanditResultsStatus = "error"
@@ -807,7 +808,7 @@ func (e GetContextualBanditResultsStatus) ToPointer() *GetContextualBanditResult
 func (e *GetContextualBanditResultsStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "running", "success", "error":
+		case "queued", "running", "success", "error":
 			return true
 		}
 	}

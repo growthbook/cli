@@ -10,6 +10,8 @@ Inheritance is a deep (targeted) patch: this value is merged onto the resolved p
 
 Set `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 ```
 growthbook config-revisions set-value [flags]
 ```
@@ -27,6 +29,7 @@ growthbook config-revisions set-value [flags]
   -h, --help                                     help for set-value
       --ignore-warnings                          Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, and references affected by an archive. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
       --infer-schema-if-missing value            When the config has no schema yet, infer one from the supplied value and stage it on the same draft.
+      --infer-undeclared-fields value            Add an optional schema field, inferred from its value, for each top-level key in value that the Config's effective schema doesn't declare, staged on the same draft. Existing fields are never changed, and keys holding a `@const:`/`@config:` reference are skipped. Each added field is listed in `warnings` with code `inferred-field`. When `inferSchemaIfMissing` infers a whole schema, that takes precedence.
   -k, --key string                               [required]
       --revision-comment version                 Markdown. What changed and why, for reviewers. Only used when version is "new"; ignored for existing drafts.
       --revision-title Enable for beta testers   Short draft title (e.g. Enable for beta testers). Only used when `version` is "new"; ignored for existing drafts.

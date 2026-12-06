@@ -180,11 +180,14 @@ func (p *PutFeatureRevisionRuleVariation) GetValue() string {
 
 type PutFeatureRevisionRuleRule struct {
 	// Short note on why the rule exists (e.g. `Beta testers only`).
-	Description       *string                                                               `json:"description,omitzero"`
-	Enabled           *bool                                                                 `json:"enabled,omitzero"`
-	Condition         *string                                                               `json:"condition,omitzero"`
-	SavedGroups       []PutFeatureRevisionRuleSavedGroup                                    `json:"savedGroups,omitzero"`
-	Prerequisites     []PutFeatureRevisionRulePrerequisite                                  `json:"prerequisites,omitzero"`
+	Description   *string                              `json:"description,omitzero"`
+	Enabled       *bool                                `json:"enabled,omitzero"`
+	Condition     *string                              `json:"condition,omitzero"`
+	SavedGroups   []PutFeatureRevisionRuleSavedGroup   `json:"savedGroups,omitzero"`
+	Prerequisites []PutFeatureRevisionRulePrerequisite `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules     optionalnullable.OptionalNullable[[]ScheduleRules]                    `json:"scheduleRules,omitzero"`
 	ScheduleType      optionalnullable.OptionalNullable[PutFeatureRevisionRuleScheduleType] `json:"scheduleType,omitzero"`
 	Type              *PutFeatureRevisionRuleType                                           `json:"type,omitzero"`

@@ -16,17 +16,18 @@ import (
 
 var updateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", Shorthand: "i", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
-	{FlagName: "events", FieldPath: "Body.Events", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "list of values"},
+	{FlagName: "events", FieldPath: "Body.Events", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "Event names or wildcards such as \"feature.*\", or \"*\" for every event. Required, except a `datadog` webhook defaults to \"*\" and sends only the events it supports."},
 	{FlagName: "projects", FieldPath: "Body.Projects", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "list of values"},
 	{FlagName: "tags", FieldPath: "Body.Tags", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "list of values"},
 	{FlagName: "environments", FieldPath: "Body.Environments", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "list of values"},
-	{FlagName: "url", Shorthand: "u", FieldPath: "Body.URL", Kind: flagutil.FlagKindString, Optional: true, Description: "string value"},
+	{FlagName: "url", Shorthand: "u", FieldPath: "Body.URL", Kind: flagutil.FlagKindString, Optional: true, Description: "Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`."},
 	{FlagName: "name", Shorthand: "n", FieldPath: "Body.Name", Kind: flagutil.FlagKindString, Optional: true, Description: "string value"},
 	{FlagName: "enabled", FieldPath: "Body.Enabled", Kind: flagutil.FlagKindBool, Optional: true, Description: "boolean flag"},
-	{FlagName: "payload-type", FieldPath: "Body.PayloadType", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"raw", "json", "slack", "discord"}, Description: "options: raw, json, slack, discord"},
+	{FlagName: "payload-type", FieldPath: "Body.PayloadType", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"raw", "json", "slack", "discord", "datadog"}, Description: "options: raw, json, slack, discord, datadog"},
 	{FlagName: "method", Shorthand: "m", FieldPath: "Body.Method", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"POST", "PUT", "PATCH"}, Description: "options: POST, PUT, PATCH"},
 	{FlagName: "headers", FieldPath: "Body.Headers", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"headers,omitempty"`, Description: "value"},
 	{FlagName: "timeout-seconds", FieldPath: "Body.TimeoutSeconds", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"timeoutSeconds,omitempty"`, Description: "Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default."},
+	{FlagName: "datadog", FieldPath: "Body.Datadog", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"datadog,omitempty"`, Description: "JSON object"},
 }
 
 // initUpdateCmd initializes the update command.

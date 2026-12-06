@@ -1037,8 +1037,10 @@ func (a *AnalyticsExplorationDateRange6) GetEndDate() optionalnullable.OptionalN
 type AnalyticsExplorationShowAs6 string
 
 const (
-	AnalyticsExplorationShowAs6Total   AnalyticsExplorationShowAs6 = "total"
-	AnalyticsExplorationShowAs6PerUnit AnalyticsExplorationShowAs6 = "per_unit"
+	AnalyticsExplorationShowAs6Total               AnalyticsExplorationShowAs6 = "total"
+	AnalyticsExplorationShowAs6PerUnit             AnalyticsExplorationShowAs6 = "per_unit"
+	AnalyticsExplorationShowAs6PercentOfPopulation AnalyticsExplorationShowAs6 = "percent_of_population"
+	AnalyticsExplorationShowAs6PerPopulationMember AnalyticsExplorationShowAs6 = "per_population_member"
 )
 
 func (e AnalyticsExplorationShowAs6) ToPointer() *AnalyticsExplorationShowAs6 {
@@ -1049,7 +1051,7 @@ func (e AnalyticsExplorationShowAs6) ToPointer() *AnalyticsExplorationShowAs6 {
 func (e *AnalyticsExplorationShowAs6) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -1061,6 +1063,8 @@ type AnalyticsExplorationChartSettings6 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings6) MarshalJSON() ([]byte, error) {
@@ -1093,6 +1097,13 @@ func (a *AnalyticsExplorationChartSettings6) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return a.AnchorYAxisToZero
+}
+
+func (a *AnalyticsExplorationChartSettings6) GetSeparateValueCharts() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SeparateValueCharts
 }
 
 // #region class-body-analyticsexplorationchartsettings6
@@ -2055,8 +2066,10 @@ func (a *AnalyticsExplorationDateRange5) GetEndDate() optionalnullable.OptionalN
 type AnalyticsExplorationShowAs5 string
 
 const (
-	AnalyticsExplorationShowAs5Total   AnalyticsExplorationShowAs5 = "total"
-	AnalyticsExplorationShowAs5PerUnit AnalyticsExplorationShowAs5 = "per_unit"
+	AnalyticsExplorationShowAs5Total               AnalyticsExplorationShowAs5 = "total"
+	AnalyticsExplorationShowAs5PerUnit             AnalyticsExplorationShowAs5 = "per_unit"
+	AnalyticsExplorationShowAs5PercentOfPopulation AnalyticsExplorationShowAs5 = "percent_of_population"
+	AnalyticsExplorationShowAs5PerPopulationMember AnalyticsExplorationShowAs5 = "per_population_member"
 )
 
 func (e AnalyticsExplorationShowAs5) ToPointer() *AnalyticsExplorationShowAs5 {
@@ -2067,7 +2080,7 @@ func (e AnalyticsExplorationShowAs5) ToPointer() *AnalyticsExplorationShowAs5 {
 func (e *AnalyticsExplorationShowAs5) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -2079,6 +2092,8 @@ type AnalyticsExplorationChartSettings5 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings5) MarshalJSON() ([]byte, error) {
@@ -2113,42 +2128,49 @@ func (a *AnalyticsExplorationChartSettings5) GetAnchorYAxisToZero() *bool {
 	return a.AnchorYAxisToZero
 }
 
+func (a *AnalyticsExplorationChartSettings5) GetSeparateValueCharts() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SeparateValueCharts
+}
+
 // #region class-body-analyticsexplorationchartsettings5
 // #endregion class-body-analyticsexplorationchartsettings5
 
-type AnalyticsExplorationOperatorFunnel string
+type AnalyticsExplorationStepOperator string
 
 const (
-	AnalyticsExplorationOperatorFunnelEqual             AnalyticsExplorationOperatorFunnel = "="
-	AnalyticsExplorationOperatorFunnelNotEqual          AnalyticsExplorationOperatorFunnel = "!="
-	AnalyticsExplorationOperatorFunnelLessThan          AnalyticsExplorationOperatorFunnel = "<"
-	AnalyticsExplorationOperatorFunnelLessThanEqual     AnalyticsExplorationOperatorFunnel = "<="
-	AnalyticsExplorationOperatorFunnelGreaterThan       AnalyticsExplorationOperatorFunnel = ">"
-	AnalyticsExplorationOperatorFunnelGreaterThanEqual  AnalyticsExplorationOperatorFunnel = ">="
-	AnalyticsExplorationOperatorFunnelBetween           AnalyticsExplorationOperatorFunnel = "between"
-	AnalyticsExplorationOperatorFunnelNotBetween        AnalyticsExplorationOperatorFunnel = "not_between"
-	AnalyticsExplorationOperatorFunnelIn                AnalyticsExplorationOperatorFunnel = "in"
-	AnalyticsExplorationOperatorFunnelNotIn             AnalyticsExplorationOperatorFunnel = "not_in"
-	AnalyticsExplorationOperatorFunnelContains          AnalyticsExplorationOperatorFunnel = "contains"
-	AnalyticsExplorationOperatorFunnelNotContains       AnalyticsExplorationOperatorFunnel = "not_contains"
-	AnalyticsExplorationOperatorFunnelMatchesPattern    AnalyticsExplorationOperatorFunnel = "matches_pattern"
-	AnalyticsExplorationOperatorFunnelNotMatchesPattern AnalyticsExplorationOperatorFunnel = "not_matches_pattern"
-	AnalyticsExplorationOperatorFunnelStartsWith        AnalyticsExplorationOperatorFunnel = "starts_with"
-	AnalyticsExplorationOperatorFunnelEndsWith          AnalyticsExplorationOperatorFunnel = "ends_with"
-	AnalyticsExplorationOperatorFunnelIsNull            AnalyticsExplorationOperatorFunnel = "is_null"
-	AnalyticsExplorationOperatorFunnelNotNull           AnalyticsExplorationOperatorFunnel = "not_null"
-	AnalyticsExplorationOperatorFunnelIsTrue            AnalyticsExplorationOperatorFunnel = "is_true"
-	AnalyticsExplorationOperatorFunnelIsFalse           AnalyticsExplorationOperatorFunnel = "is_false"
-	AnalyticsExplorationOperatorFunnelSQLExpr           AnalyticsExplorationOperatorFunnel = "sql_expr"
-	AnalyticsExplorationOperatorFunnelSavedFilter       AnalyticsExplorationOperatorFunnel = "saved_filter"
+	AnalyticsExplorationStepOperatorEqual             AnalyticsExplorationStepOperator = "="
+	AnalyticsExplorationStepOperatorNotEqual          AnalyticsExplorationStepOperator = "!="
+	AnalyticsExplorationStepOperatorLessThan          AnalyticsExplorationStepOperator = "<"
+	AnalyticsExplorationStepOperatorLessThanEqual     AnalyticsExplorationStepOperator = "<="
+	AnalyticsExplorationStepOperatorGreaterThan       AnalyticsExplorationStepOperator = ">"
+	AnalyticsExplorationStepOperatorGreaterThanEqual  AnalyticsExplorationStepOperator = ">="
+	AnalyticsExplorationStepOperatorBetween           AnalyticsExplorationStepOperator = "between"
+	AnalyticsExplorationStepOperatorNotBetween        AnalyticsExplorationStepOperator = "not_between"
+	AnalyticsExplorationStepOperatorIn                AnalyticsExplorationStepOperator = "in"
+	AnalyticsExplorationStepOperatorNotIn             AnalyticsExplorationStepOperator = "not_in"
+	AnalyticsExplorationStepOperatorContains          AnalyticsExplorationStepOperator = "contains"
+	AnalyticsExplorationStepOperatorNotContains       AnalyticsExplorationStepOperator = "not_contains"
+	AnalyticsExplorationStepOperatorMatchesPattern    AnalyticsExplorationStepOperator = "matches_pattern"
+	AnalyticsExplorationStepOperatorNotMatchesPattern AnalyticsExplorationStepOperator = "not_matches_pattern"
+	AnalyticsExplorationStepOperatorStartsWith        AnalyticsExplorationStepOperator = "starts_with"
+	AnalyticsExplorationStepOperatorEndsWith          AnalyticsExplorationStepOperator = "ends_with"
+	AnalyticsExplorationStepOperatorIsNull            AnalyticsExplorationStepOperator = "is_null"
+	AnalyticsExplorationStepOperatorNotNull           AnalyticsExplorationStepOperator = "not_null"
+	AnalyticsExplorationStepOperatorIsTrue            AnalyticsExplorationStepOperator = "is_true"
+	AnalyticsExplorationStepOperatorIsFalse           AnalyticsExplorationStepOperator = "is_false"
+	AnalyticsExplorationStepOperatorSQLExpr           AnalyticsExplorationStepOperator = "sql_expr"
+	AnalyticsExplorationStepOperatorSavedFilter       AnalyticsExplorationStepOperator = "saved_filter"
 )
 
-func (e AnalyticsExplorationOperatorFunnel) ToPointer() *AnalyticsExplorationOperatorFunnel {
+func (e AnalyticsExplorationStepOperator) ToPointer() *AnalyticsExplorationStepOperator {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AnalyticsExplorationOperatorFunnel) IsExact() bool {
+func (e *AnalyticsExplorationStepOperator) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "=", "!=", "<", "<=", ">", ">=", "between", "not_between", "in", "not_in", "contains", "not_contains", "matches_pattern", "not_matches_pattern", "starts_with", "ends_with", "is_null", "not_null", "is_true", "is_false", "sql_expr", "saved_filter":
@@ -2159,9 +2181,9 @@ func (e *AnalyticsExplorationOperatorFunnel) IsExact() bool {
 }
 
 type AnalyticsExplorationRowFilterFunnel struct {
-	Operator AnalyticsExplorationOperatorFunnel `json:"operator"`
-	Column   *string                            `json:"column,omitzero"`
-	Values   []string                           `json:"values,omitzero"`
+	Operator AnalyticsExplorationStepOperator `json:"operator"`
+	Column   *string                          `json:"column,omitzero"`
+	Values   []string                         `json:"values,omitzero"`
 }
 
 func (a AnalyticsExplorationRowFilterFunnel) MarshalJSON() ([]byte, error) {
@@ -2175,9 +2197,9 @@ func (a *AnalyticsExplorationRowFilterFunnel) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *AnalyticsExplorationRowFilterFunnel) GetOperator() AnalyticsExplorationOperatorFunnel {
+func (a *AnalyticsExplorationRowFilterFunnel) GetOperator() AnalyticsExplorationStepOperator {
 	if a == nil {
-		return AnalyticsExplorationOperatorFunnel("")
+		return AnalyticsExplorationStepOperator("")
 	}
 	return a.Operator
 }
@@ -3051,8 +3073,10 @@ func (a *AnalyticsExplorationDateRange4) GetEndDate() optionalnullable.OptionalN
 type AnalyticsExplorationShowAs4 string
 
 const (
-	AnalyticsExplorationShowAs4Total   AnalyticsExplorationShowAs4 = "total"
-	AnalyticsExplorationShowAs4PerUnit AnalyticsExplorationShowAs4 = "per_unit"
+	AnalyticsExplorationShowAs4Total               AnalyticsExplorationShowAs4 = "total"
+	AnalyticsExplorationShowAs4PerUnit             AnalyticsExplorationShowAs4 = "per_unit"
+	AnalyticsExplorationShowAs4PercentOfPopulation AnalyticsExplorationShowAs4 = "percent_of_population"
+	AnalyticsExplorationShowAs4PerPopulationMember AnalyticsExplorationShowAs4 = "per_population_member"
 )
 
 func (e AnalyticsExplorationShowAs4) ToPointer() *AnalyticsExplorationShowAs4 {
@@ -3063,7 +3087,7 @@ func (e AnalyticsExplorationShowAs4) ToPointer() *AnalyticsExplorationShowAs4 {
 func (e *AnalyticsExplorationShowAs4) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -3075,6 +3099,8 @@ type AnalyticsExplorationChartSettings4 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings4) MarshalJSON() ([]byte, error) {
@@ -3107,6 +3133,13 @@ func (a *AnalyticsExplorationChartSettings4) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return a.AnchorYAxisToZero
+}
+
+func (a *AnalyticsExplorationChartSettings4) GetSeparateValueCharts() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SeparateValueCharts
 }
 
 // #region class-body-analyticsexplorationchartsettings4
@@ -4033,8 +4066,10 @@ func (a *AnalyticsExplorationDateRange3) GetEndDate() optionalnullable.OptionalN
 type AnalyticsExplorationShowAs3 string
 
 const (
-	AnalyticsExplorationShowAs3Total   AnalyticsExplorationShowAs3 = "total"
-	AnalyticsExplorationShowAs3PerUnit AnalyticsExplorationShowAs3 = "per_unit"
+	AnalyticsExplorationShowAs3Total               AnalyticsExplorationShowAs3 = "total"
+	AnalyticsExplorationShowAs3PerUnit             AnalyticsExplorationShowAs3 = "per_unit"
+	AnalyticsExplorationShowAs3PercentOfPopulation AnalyticsExplorationShowAs3 = "percent_of_population"
+	AnalyticsExplorationShowAs3PerPopulationMember AnalyticsExplorationShowAs3 = "per_population_member"
 )
 
 func (e AnalyticsExplorationShowAs3) ToPointer() *AnalyticsExplorationShowAs3 {
@@ -4045,7 +4080,7 @@ func (e AnalyticsExplorationShowAs3) ToPointer() *AnalyticsExplorationShowAs3 {
 func (e *AnalyticsExplorationShowAs3) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -4057,6 +4092,8 @@ type AnalyticsExplorationChartSettings3 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings3) MarshalJSON() ([]byte, error) {
@@ -4089,6 +4126,13 @@ func (a *AnalyticsExplorationChartSettings3) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return a.AnchorYAxisToZero
+}
+
+func (a *AnalyticsExplorationChartSettings3) GetSeparateValueCharts() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SeparateValueCharts
 }
 
 // #region class-body-analyticsexplorationchartsettings3
@@ -5015,8 +5059,10 @@ func (a *AnalyticsExplorationDateRange2) GetEndDate() optionalnullable.OptionalN
 type AnalyticsExplorationShowAs2 string
 
 const (
-	AnalyticsExplorationShowAs2Total   AnalyticsExplorationShowAs2 = "total"
-	AnalyticsExplorationShowAs2PerUnit AnalyticsExplorationShowAs2 = "per_unit"
+	AnalyticsExplorationShowAs2Total               AnalyticsExplorationShowAs2 = "total"
+	AnalyticsExplorationShowAs2PerUnit             AnalyticsExplorationShowAs2 = "per_unit"
+	AnalyticsExplorationShowAs2PercentOfPopulation AnalyticsExplorationShowAs2 = "percent_of_population"
+	AnalyticsExplorationShowAs2PerPopulationMember AnalyticsExplorationShowAs2 = "per_population_member"
 )
 
 func (e AnalyticsExplorationShowAs2) ToPointer() *AnalyticsExplorationShowAs2 {
@@ -5027,7 +5073,7 @@ func (e AnalyticsExplorationShowAs2) ToPointer() *AnalyticsExplorationShowAs2 {
 func (e *AnalyticsExplorationShowAs2) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -5039,6 +5085,8 @@ type AnalyticsExplorationChartSettings2 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings2) MarshalJSON() ([]byte, error) {
@@ -5071,6 +5119,13 @@ func (a *AnalyticsExplorationChartSettings2) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return a.AnchorYAxisToZero
+}
+
+func (a *AnalyticsExplorationChartSettings2) GetSeparateValueCharts() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SeparateValueCharts
 }
 
 // #region class-body-analyticsexplorationchartsettings2
@@ -5948,8 +6003,10 @@ func (a *AnalyticsExplorationDateRange1) GetEndDate() optionalnullable.OptionalN
 type AnalyticsExplorationShowAs1 string
 
 const (
-	AnalyticsExplorationShowAs1Total   AnalyticsExplorationShowAs1 = "total"
-	AnalyticsExplorationShowAs1PerUnit AnalyticsExplorationShowAs1 = "per_unit"
+	AnalyticsExplorationShowAs1Total               AnalyticsExplorationShowAs1 = "total"
+	AnalyticsExplorationShowAs1PerUnit             AnalyticsExplorationShowAs1 = "per_unit"
+	AnalyticsExplorationShowAs1PercentOfPopulation AnalyticsExplorationShowAs1 = "percent_of_population"
+	AnalyticsExplorationShowAs1PerPopulationMember AnalyticsExplorationShowAs1 = "per_population_member"
 )
 
 func (e AnalyticsExplorationShowAs1) ToPointer() *AnalyticsExplorationShowAs1 {
@@ -5960,7 +6017,7 @@ func (e AnalyticsExplorationShowAs1) ToPointer() *AnalyticsExplorationShowAs1 {
 func (e *AnalyticsExplorationShowAs1) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -5972,6 +6029,8 @@ type AnalyticsExplorationChartSettings1 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings1) MarshalJSON() ([]byte, error) {
@@ -6004,6 +6063,13 @@ func (a *AnalyticsExplorationChartSettings1) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return a.AnchorYAxisToZero
+}
+
+func (a *AnalyticsExplorationChartSettings1) GetSeparateValueCharts() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SeparateValueCharts
 }
 
 // #region class-body-analyticsexplorationchartsettings1
@@ -6089,12 +6155,14 @@ func (a *AnalyticsExplorationRowFilterMetric) GetValues() []string {
 	return a.Values
 }
 
-// AnalyticsExplorationShowAsMetric - How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+// AnalyticsExplorationShowAsMetric - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type AnalyticsExplorationShowAsMetric string
 
 const (
-	AnalyticsExplorationShowAsMetricTotal   AnalyticsExplorationShowAsMetric = "total"
-	AnalyticsExplorationShowAsMetricPerUnit AnalyticsExplorationShowAsMetric = "per_unit"
+	AnalyticsExplorationShowAsMetricTotal               AnalyticsExplorationShowAsMetric = "total"
+	AnalyticsExplorationShowAsMetricPerUnit             AnalyticsExplorationShowAsMetric = "per_unit"
+	AnalyticsExplorationShowAsMetricPercentOfPopulation AnalyticsExplorationShowAsMetric = "percent_of_population"
+	AnalyticsExplorationShowAsMetricPerPopulationMember AnalyticsExplorationShowAsMetric = "per_population_member"
 )
 
 func (e AnalyticsExplorationShowAsMetric) ToPointer() *AnalyticsExplorationShowAsMetric {
@@ -6105,7 +6173,7 @@ func (e AnalyticsExplorationShowAsMetric) ToPointer() *AnalyticsExplorationShowA
 func (e *AnalyticsExplorationShowAsMetric) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -6120,7 +6188,7 @@ type ConfigValueMetric struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *AnalyticsExplorationShowAsMetric `json:"showAs,omitzero"`
 }
 

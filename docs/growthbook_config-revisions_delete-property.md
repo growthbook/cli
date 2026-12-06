@@ -6,6 +6,8 @@ Remove one property from a config draft revision's value
 
 Stages removal of a single property from this config's own value on the draft; the config then inherits that property from its parent (if any). Every other property is untouched. Pass `version: "new"` to auto-create a draft.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 ```
 growthbook config-revisions delete-property [flags]
 ```

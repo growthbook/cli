@@ -8,6 +8,8 @@ Stages a single property of this config's own value on the draft, leaving every 
 
 `null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: "new"` to auto-create a draft.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 ```
 growthbook config-revisions set-property [flags]
 ```

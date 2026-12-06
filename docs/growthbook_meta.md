@@ -1,10 +1,10 @@
 ## growthbook meta
 
-Server metadata, including the running build's version and commit for version-skew checks
+Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference
 
 ### Synopsis
 
-Server metadata, including the running build's version and commit for version-skew checks.
+Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference.
 
 ```
 growthbook meta [flags]
@@ -44,4 +44,7 @@ growthbook meta [flags]
 
 * [growthbook](growthbook.md)	 - GrowthBook REST API: A command-line interface for GrowthBook — manage feature flags, experiments, metrics, and more from your terminal
 * [growthbook meta get-confirmation](growthbook_meta_get-confirmation.md)	 - Get a confirmation
+* [growthbook meta get-docs-page](growthbook_meta_get-docs-page.md)	 - Read a GrowthBook docs page or REST API operation
 * [growthbook meta get-version](growthbook_meta_get-version.md)	 - Get the GrowthBook server version and build info
+* [growthbook meta list-confirmations](growthbook_meta_list-confirmations.md)	 - List confirmations
+* [growthbook meta search-docs](growthbook_meta_search-docs.md)	 - Search the GrowthBook docs and REST API reference

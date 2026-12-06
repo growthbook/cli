@@ -1579,8 +1579,10 @@ func (c *CreateDashboardV2DateRangeSQL) GetEndDate() optionalnullable.OptionalNu
 type CreateDashboardV2ShowAsSQL string
 
 const (
-	CreateDashboardV2ShowAsSQLTotal   CreateDashboardV2ShowAsSQL = "total"
-	CreateDashboardV2ShowAsSQLPerUnit CreateDashboardV2ShowAsSQL = "per_unit"
+	CreateDashboardV2ShowAsSQLTotal               CreateDashboardV2ShowAsSQL = "total"
+	CreateDashboardV2ShowAsSQLPerUnit             CreateDashboardV2ShowAsSQL = "per_unit"
+	CreateDashboardV2ShowAsSQLPercentOfPopulation CreateDashboardV2ShowAsSQL = "percent_of_population"
+	CreateDashboardV2ShowAsSQLPerPopulationMember CreateDashboardV2ShowAsSQL = "per_population_member"
 )
 
 func (e CreateDashboardV2ShowAsSQL) ToPointer() *CreateDashboardV2ShowAsSQL {
@@ -1595,6 +1597,10 @@ func (e *CreateDashboardV2ShowAsSQL) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardV2ShowAsSQL(v)
 		return nil
 	default:
@@ -1607,6 +1613,8 @@ type CreateDashboardV2ChartSettingsSQL struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (c CreateDashboardV2ChartSettingsSQL) MarshalJSON() ([]byte, error) {
@@ -1639,6 +1647,13 @@ func (c *CreateDashboardV2ChartSettingsSQL) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return c.AnchorYAxisToZero
+}
+
+func (c *CreateDashboardV2ChartSettingsSQL) GetSeparateValueCharts() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SeparateValueCharts
 }
 
 // #region class-body-createdashboardv2chartsettingssql
@@ -3099,8 +3114,10 @@ func (c *CreateDashboardV2DateRangeFunnel) GetEndDate() optionalnullable.Optiona
 type CreateDashboardV2ShowAsFunnel string
 
 const (
-	CreateDashboardV2ShowAsFunnelTotal   CreateDashboardV2ShowAsFunnel = "total"
-	CreateDashboardV2ShowAsFunnelPerUnit CreateDashboardV2ShowAsFunnel = "per_unit"
+	CreateDashboardV2ShowAsFunnelTotal               CreateDashboardV2ShowAsFunnel = "total"
+	CreateDashboardV2ShowAsFunnelPerUnit             CreateDashboardV2ShowAsFunnel = "per_unit"
+	CreateDashboardV2ShowAsFunnelPercentOfPopulation CreateDashboardV2ShowAsFunnel = "percent_of_population"
+	CreateDashboardV2ShowAsFunnelPerPopulationMember CreateDashboardV2ShowAsFunnel = "per_population_member"
 )
 
 func (e CreateDashboardV2ShowAsFunnel) ToPointer() *CreateDashboardV2ShowAsFunnel {
@@ -3115,6 +3132,10 @@ func (e *CreateDashboardV2ShowAsFunnel) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardV2ShowAsFunnel(v)
 		return nil
 	default:
@@ -3127,6 +3148,8 @@ type CreateDashboardV2ChartSettingsFunnel struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (c CreateDashboardV2ChartSettingsFunnel) MarshalJSON() ([]byte, error) {
@@ -3159,6 +3182,13 @@ func (c *CreateDashboardV2ChartSettingsFunnel) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return c.AnchorYAxisToZero
+}
+
+func (c *CreateDashboardV2ChartSettingsFunnel) GetSeparateValueCharts() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SeparateValueCharts
 }
 
 // #region class-body-createdashboardv2chartsettingsfunnel
@@ -4640,8 +4670,10 @@ func (c *CreateDashboardV2DateRangeDataSource) GetEndDate() optionalnullable.Opt
 type CreateDashboardV2ShowAsDataSource string
 
 const (
-	CreateDashboardV2ShowAsDataSourceTotal   CreateDashboardV2ShowAsDataSource = "total"
-	CreateDashboardV2ShowAsDataSourcePerUnit CreateDashboardV2ShowAsDataSource = "per_unit"
+	CreateDashboardV2ShowAsDataSourceTotal               CreateDashboardV2ShowAsDataSource = "total"
+	CreateDashboardV2ShowAsDataSourcePerUnit             CreateDashboardV2ShowAsDataSource = "per_unit"
+	CreateDashboardV2ShowAsDataSourcePercentOfPopulation CreateDashboardV2ShowAsDataSource = "percent_of_population"
+	CreateDashboardV2ShowAsDataSourcePerPopulationMember CreateDashboardV2ShowAsDataSource = "per_population_member"
 )
 
 func (e CreateDashboardV2ShowAsDataSource) ToPointer() *CreateDashboardV2ShowAsDataSource {
@@ -4656,6 +4688,10 @@ func (e *CreateDashboardV2ShowAsDataSource) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardV2ShowAsDataSource(v)
 		return nil
 	default:
@@ -4668,6 +4704,8 @@ type CreateDashboardV2ChartSettingsDataSource struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (c CreateDashboardV2ChartSettingsDataSource) MarshalJSON() ([]byte, error) {
@@ -4700,6 +4738,13 @@ func (c *CreateDashboardV2ChartSettingsDataSource) GetAnchorYAxisToZero() *bool 
 		return nil
 	}
 	return c.AnchorYAxisToZero
+}
+
+func (c *CreateDashboardV2ChartSettingsDataSource) GetSeparateValueCharts() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SeparateValueCharts
 }
 
 // #region class-body-createdashboardv2chartsettingsdatasource
@@ -6160,8 +6205,10 @@ func (c *CreateDashboardV2DateRangeFactTable) GetEndDate() optionalnullable.Opti
 type CreateDashboardV2ShowAsFactTable string
 
 const (
-	CreateDashboardV2ShowAsFactTableTotal   CreateDashboardV2ShowAsFactTable = "total"
-	CreateDashboardV2ShowAsFactTablePerUnit CreateDashboardV2ShowAsFactTable = "per_unit"
+	CreateDashboardV2ShowAsFactTableTotal               CreateDashboardV2ShowAsFactTable = "total"
+	CreateDashboardV2ShowAsFactTablePerUnit             CreateDashboardV2ShowAsFactTable = "per_unit"
+	CreateDashboardV2ShowAsFactTablePercentOfPopulation CreateDashboardV2ShowAsFactTable = "percent_of_population"
+	CreateDashboardV2ShowAsFactTablePerPopulationMember CreateDashboardV2ShowAsFactTable = "per_population_member"
 )
 
 func (e CreateDashboardV2ShowAsFactTable) ToPointer() *CreateDashboardV2ShowAsFactTable {
@@ -6176,6 +6223,10 @@ func (e *CreateDashboardV2ShowAsFactTable) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = CreateDashboardV2ShowAsFactTable(v)
 		return nil
 	default:
@@ -6188,6 +6239,8 @@ type CreateDashboardV2ChartSettingsFactTable struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (c CreateDashboardV2ChartSettingsFactTable) MarshalJSON() ([]byte, error) {
@@ -6220,6 +6273,13 @@ func (c *CreateDashboardV2ChartSettingsFactTable) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return c.AnchorYAxisToZero
+}
+
+func (c *CreateDashboardV2ChartSettingsFactTable) GetSeparateValueCharts() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SeparateValueCharts
 }
 
 // #region class-body-createdashboardv2chartsettingsfacttable

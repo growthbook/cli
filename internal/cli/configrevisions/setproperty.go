@@ -31,7 +31,7 @@ func initSetPropertyCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "set-property",
 		Short:   "Set one property of a config draft revision's value",
-		Long:    "Stages a single property of this config's own value on the draft, leaving every other property untouched. Prefer this over `PUT .../value` when changing one field: a whole-value write from a stale read silently drops properties someone else added in the meantime.\n\n`null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: \"new\"` to auto-create a draft.",
+		Long:    "Stages a single property of this config's own value on the draft, leaving every other property untouched. Prefer this over `PUT .../value` when changing one field: a whole-value write from a stale read silently drops properties someone else added in the meantime.\n\n`null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: \"new\"` to auto-create a draft.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
 		Example: "  growthbook config-revisions set-property --key <key> --version-param <value> --property <value> --value <value>",
 		RunE:    runSetPropertyCmd,
 		Aliases: []string{"spro"},

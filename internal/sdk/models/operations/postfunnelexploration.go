@@ -645,8 +645,10 @@ func (p *PostFunnelExplorationDateRangeRequest) GetEndDate() optionalnullable.Op
 type PostFunnelExplorationShowAsRequest string
 
 const (
-	PostFunnelExplorationShowAsRequestTotal   PostFunnelExplorationShowAsRequest = "total"
-	PostFunnelExplorationShowAsRequestPerUnit PostFunnelExplorationShowAsRequest = "per_unit"
+	PostFunnelExplorationShowAsRequestTotal               PostFunnelExplorationShowAsRequest = "total"
+	PostFunnelExplorationShowAsRequestPerUnit             PostFunnelExplorationShowAsRequest = "per_unit"
+	PostFunnelExplorationShowAsRequestPercentOfPopulation PostFunnelExplorationShowAsRequest = "percent_of_population"
+	PostFunnelExplorationShowAsRequestPerPopulationMember PostFunnelExplorationShowAsRequest = "per_population_member"
 )
 
 func (e PostFunnelExplorationShowAsRequest) ToPointer() *PostFunnelExplorationShowAsRequest {
@@ -661,6 +663,10 @@ func (e *PostFunnelExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = PostFunnelExplorationShowAsRequest(v)
 		return nil
 	default:
@@ -673,6 +679,8 @@ type PostFunnelExplorationChartSettingsRequest struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostFunnelExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -694,6 +702,13 @@ func (p *PostFunnelExplorationChartSettingsRequest) GetAnchorYAxisToZero() *bool
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostFunnelExplorationChartSettingsRequest) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type PostFunnelExplorationStepOperatorRequest string
@@ -2097,8 +2112,10 @@ func (p *PostFunnelExplorationDateRangeResponse) GetEndDate() optionalnullable.O
 type PostFunnelExplorationShowAsResponse string
 
 const (
-	PostFunnelExplorationShowAsResponseTotal   PostFunnelExplorationShowAsResponse = "total"
-	PostFunnelExplorationShowAsResponsePerUnit PostFunnelExplorationShowAsResponse = "per_unit"
+	PostFunnelExplorationShowAsResponseTotal               PostFunnelExplorationShowAsResponse = "total"
+	PostFunnelExplorationShowAsResponsePerUnit             PostFunnelExplorationShowAsResponse = "per_unit"
+	PostFunnelExplorationShowAsResponsePercentOfPopulation PostFunnelExplorationShowAsResponse = "percent_of_population"
+	PostFunnelExplorationShowAsResponsePerPopulationMember PostFunnelExplorationShowAsResponse = "per_population_member"
 )
 
 func (e PostFunnelExplorationShowAsResponse) ToPointer() *PostFunnelExplorationShowAsResponse {
@@ -2109,7 +2126,7 @@ func (e PostFunnelExplorationShowAsResponse) ToPointer() *PostFunnelExplorationS
 func (e *PostFunnelExplorationShowAsResponse) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -2121,6 +2138,8 @@ type PostFunnelExplorationChartSettingsResponse struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostFunnelExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2142,6 +2161,13 @@ func (p *PostFunnelExplorationChartSettingsResponse) GetAnchorYAxisToZero() *boo
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostFunnelExplorationChartSettingsResponse) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type ExplorationStepOperator string

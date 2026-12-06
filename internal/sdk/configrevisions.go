@@ -804,6 +804,8 @@ func (s *ConfigRevisions) GetConfigRevision(ctx context.Context, request operati
 
 // SetMetadata - Update config metadata in a draft revision
 // Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: "new"` to auto-create a draft. The change is only applied to the live config when the revision is merged.
+//
+// If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 func (s *ConfigRevisions) SetMetadata(ctx context.Context, request operations.PutConfigRevisionMetadataRequest, opts ...operations.Option) (*operations.PutConfigRevisionMetadataResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -985,6 +987,8 @@ func (s *ConfigRevisions) SetMetadata(ctx context.Context, request operations.Pu
 // Inheritance is a deep (targeted) patch: this value is merged onto the resolved parent recursively, key by key — restate only the leaves you want to change and the rest are inherited. Arrays and scalars replace wholesale, `null` is a value (it does not delete a key), and a value composed from a constant via `$extends` is applied whole.
 //
 // Set `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.
+//
+// If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 func (s *ConfigRevisions) SetValue(ctx context.Context, request operations.PutConfigRevisionValueRequest, opts ...operations.Option) (*operations.PutConfigRevisionValueResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1164,6 +1168,8 @@ func (s *ConfigRevisions) SetValue(ctx context.Context, request operations.PutCo
 // Stages a single property of this config's own value on the draft, leaving every other property untouched. Prefer this over `PUT .../value` when changing one field: a whole-value write from a stale read silently drops properties someone else added in the meantime.
 //
 // `null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: "new"` to auto-create a draft.
+//
+// If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 func (s *ConfigRevisions) SetProperty(ctx context.Context, request operations.PutConfigRevisionPropertyRequest, opts ...operations.Option) (*operations.PutConfigRevisionPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1341,6 +1347,8 @@ func (s *ConfigRevisions) SetProperty(ctx context.Context, request operations.Pu
 
 // DeleteProperty - Remove one property from a config draft revision's value
 // Stages removal of a single property from this config's own value on the draft; the config then inherits that property from its parent (if any). Every other property is untouched. Pass `version: "new"` to auto-create a draft.
+//
+// If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 func (s *ConfigRevisions) DeleteProperty(ctx context.Context, request operations.DeleteConfigRevisionPropertyRequest, opts ...operations.Option) (*operations.DeleteConfigRevisionPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1519,6 +1527,8 @@ func (s *ConfigRevisions) DeleteProperty(ctx context.Context, request operations
 // - `infer: true`: derive the schema from the draft's value.
 //
 // Fields whose key a published ancestor already owns follow "base wins": an identical re-declaration is stripped with a `redundant-declaration` warning; one with a differing definition is rejected. Pass `version: "new"` to auto-create a draft.
+//
+// If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 func (s *ConfigRevisions) SetSchema(ctx context.Context, request operations.PutConfigRevisionSchemaRequest, opts ...operations.Option) (*operations.PutConfigRevisionSchemaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1696,6 +1706,8 @@ func (s *ConfigRevisions) SetSchema(ctx context.Context, request operations.PutC
 
 // SetProjection - Set (or update) a config's per-source render projection on a draft
 // Stages a per-source render projection on the draft, AND the schema it implies. Provide a named `schema` source (`{ type: "typescript" | "protobuf" | "python" | "go" | "rust" | "json-schema", value }`) for the consuming codebase identified by `source`: GrowthBook derives the config's canonical schema from it (so the change projects into the Config) and captures that source's named-type structure under `renderProjections[source]`. Both are staged on the draft and published through the normal flow. Pass `version: "new"` to auto-create a draft. Lossy conversions degrade with `warnings`.
+//
+// If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 func (s *ConfigRevisions) SetProjection(ctx context.Context, request operations.PutConfigRevisionProjectionRequest, opts ...operations.Option) (*operations.PutConfigRevisionProjectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2614,10 +2626,6 @@ func (s *ConfigRevisions) UndoReview(ctx context.Context, request operations.Pos
 		OperationID:      "postConfigRevisionUndoReview",
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "Body", "json", `request:"mediaType=application/json"`)
-	if err != nil {
-		return nil, err
-	}
 
 	timeout := o.Timeout
 	if timeout == nil {
@@ -2630,15 +2638,12 @@ func (s *ConfigRevisions) UndoReview(ctx context.Context, request operations.Pos
 		defer cancel()
 	}
 
-	req, err := http.NewRequestWithContext(ctx, "POST", opURL, bodyReader)
+	req, err := http.NewRequestWithContext(ctx, "POST", opURL, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
-	if reqContentType != "" {
-		req.Header.Set("Content-Type", reqContentType)
-	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
 		return nil, err
@@ -2791,10 +2796,6 @@ func (s *ConfigRevisions) RecallReview(ctx context.Context, request operations.P
 		OperationID:      "postConfigRevisionRecallReview",
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, true, "Body", "json", `request:"mediaType=application/json"`)
-	if err != nil {
-		return nil, err
-	}
 
 	timeout := o.Timeout
 	if timeout == nil {
@@ -2807,15 +2808,12 @@ func (s *ConfigRevisions) RecallReview(ctx context.Context, request operations.P
 		defer cancel()
 	}
 
-	req, err := http.NewRequestWithContext(ctx, "POST", opURL, bodyReader)
+	req, err := http.NewRequestWithContext(ctx, "POST", opURL, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
-	if reqContentType != "" {
-		req.Header.Set("Content-Type", reqContentType)
-	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
 		return nil, err
@@ -2968,10 +2966,6 @@ func (s *ConfigRevisions) Reopen(ctx context.Context, request operations.PostCon
 		OperationID:      "postConfigRevisionReopen",
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, true, "Body", "json", `request:"mediaType=application/json"`)
-	if err != nil {
-		return nil, err
-	}
 
 	timeout := o.Timeout
 	if timeout == nil {
@@ -2984,15 +2978,12 @@ func (s *ConfigRevisions) Reopen(ctx context.Context, request operations.PostCon
 		defer cancel()
 	}
 
-	req, err := http.NewRequestWithContext(ctx, "POST", opURL, bodyReader)
+	req, err := http.NewRequestWithContext(ctx, "POST", opURL, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
-	if reqContentType != "" {
-		req.Header.Set("Content-Type", reqContentType)
-	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
 		return nil, err
@@ -3966,6 +3957,8 @@ func (s *ConfigRevisions) Discard(ctx context.Context, request operations.PostCo
 
 // Revert the config to a prior revision
 // Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.
+//
+// If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 func (s *ConfigRevisions) Revert(ctx context.Context, request operations.PostConfigRevisionRevertRequest, opts ...operations.Option) (*operations.PostConfigRevisionRevertResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
