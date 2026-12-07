@@ -29,6 +29,11 @@ var pinnedShorthands = map[string]map[string]map[string]string{
 		"create": {"allowed-custom-fields-in-metadata": "a"},
 		"update": {"allowed-custom-fields-in-metadata": "a"},
 	},
+	// -b is the block payload across dashboards (--blocks, --body-param), never --block-id.
+	"dashboards": {
+		"replace-draft-block": {"body-param": "b"},
+		"remove-draft-block":  {"block-id": ""},
+	},
 	"SDK-webhooks": {
 		"create": {"id": "i"},
 		"delete": {"id": "i"},

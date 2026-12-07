@@ -56,8 +56,8 @@ go install github.com/growthbook/cli/v5/cmd/growthbook@latest
   `schedule-publish`, `rebase`, `publish`, `discard`, `revert`).
 - **Dashboard drafts**: `dashboards create --is-draft`, then `get-draft`, `update-draft`,
   `add-draft-block`, `replace-draft-block`, `remove-draft-block` and `publish-draft`.
-- **`data-sources create`**, and **`meta search-docs`**, **`meta get-docs-page`** and
-  **`meta list-confirmations`**.
+- **`data-sources create`**, and **`meta search-docs`** (search text in `--query` or `--q`),
+  **`meta get-docs-page`** and **`meta list-confirmations`**.
 - **`SDK-connections create|update`** gain `--allow-cross-origin-redirects`,
   `--allow-custom-js`, `--traces-enabled`, `--ignore-warnings` and `--skip-hooks`; `update` also
   gains `--archived` and `--bypass-approval`, and `list` gains `--archived`.
