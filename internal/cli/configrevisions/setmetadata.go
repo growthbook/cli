@@ -4,13 +4,13 @@ package configrevisions
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -36,7 +36,7 @@ func initSetMetadataCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "set-metadata",
 		Short:   "Update config metadata in a draft revision",
-		Long:    "Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: \"new\"` to auto-create a draft. The change is only applied to the live config when the revision is merged.",
+		Long:    "Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: \"new\"` to auto-create a draft. The change is only applied to the live config when the revision is merged.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
 		Example: "  growthbook config-revisions set-metadata --key <key> --version-param <value>",
 		RunE:    runSetMetadataCmd,
 		Aliases: []string{"sm"},

@@ -5,10 +5,10 @@ package operations
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
-	"github.com/growthbook/cli/v4/internal/sdk/types"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/types"
 	"time"
 )
 
@@ -180,11 +180,14 @@ func (p *PutFeatureRevisionRuleVariation) GetValue() string {
 
 type PutFeatureRevisionRuleRule struct {
 	// Short note on why the rule exists (e.g. `Beta testers only`).
-	Description       *string                                                               `json:"description,omitzero"`
-	Enabled           *bool                                                                 `json:"enabled,omitzero"`
-	Condition         *string                                                               `json:"condition,omitzero"`
-	SavedGroups       []PutFeatureRevisionRuleSavedGroup                                    `json:"savedGroups,omitzero"`
-	Prerequisites     []PutFeatureRevisionRulePrerequisite                                  `json:"prerequisites,omitzero"`
+	Description   *string                              `json:"description,omitzero"`
+	Enabled       *bool                                `json:"enabled,omitzero"`
+	Condition     *string                              `json:"condition,omitzero"`
+	SavedGroups   []PutFeatureRevisionRuleSavedGroup   `json:"savedGroups,omitzero"`
+	Prerequisites []PutFeatureRevisionRulePrerequisite `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules     optionalnullable.OptionalNullable[[]ScheduleRules]                    `json:"scheduleRules,omitzero"`
 	ScheduleType      optionalnullable.OptionalNullable[PutFeatureRevisionRuleScheduleType] `json:"scheduleType,omitzero"`
 	Type              *PutFeatureRevisionRuleType                                           `json:"type,omitzero"`

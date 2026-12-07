@@ -6,10 +6,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
-	"github.com/growthbook/cli/v4/internal/sdk/types"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/types"
 	"time"
 )
 
@@ -198,11 +198,14 @@ func (e *PostFeatureRevisionRuleAddType) UnmarshalJSON(data []byte) error {
 
 type PostFeatureRevisionRuleAddRule struct {
 	// Short note on why the rule exists (e.g. `Beta testers only`).
-	Description       *string                                   `json:"description,omitzero"`
-	Enabled           *bool                                     `json:"enabled,omitzero"`
-	Condition         *string                                   `json:"condition,omitzero"`
-	SavedGroups       []PostFeatureRevisionRuleAddSavedGroup3   `json:"savedGroups,omitzero"`
-	Prerequisites     []PostFeatureRevisionRuleAddPrerequisite3 `json:"prerequisites,omitzero"`
+	Description   *string                                   `json:"description,omitzero"`
+	Enabled       *bool                                     `json:"enabled,omitzero"`
+	Condition     *string                                   `json:"condition,omitzero"`
+	SavedGroups   []PostFeatureRevisionRuleAddSavedGroup3   `json:"savedGroups,omitzero"`
+	Prerequisites []PostFeatureRevisionRuleAddPrerequisite3 `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules     []PostFeatureRevisionRuleAddScheduleRule3 `json:"scheduleRules,omitzero"`
 	ScheduleType      *PostFeatureRevisionRuleAddScheduleType3  `json:"scheduleType,omitzero"`
 	Type              *PostFeatureRevisionRuleAddType           `json:"type,omitzero"`
@@ -716,6 +719,9 @@ type PostFeatureRevisionRuleAddRuleSafeRollout struct {
 	Condition     *string                                   `json:"condition,omitzero"`
 	SavedGroups   []PostFeatureRevisionRuleAddSavedGroup2   `json:"savedGroups,omitzero"`
 	Prerequisites []PostFeatureRevisionRuleAddPrerequisite2 `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules []PostFeatureRevisionRuleAddScheduleRule2 `json:"scheduleRules,omitzero"`
 	ScheduleType  *PostFeatureRevisionRuleAddScheduleType2  `json:"scheduleType,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
@@ -1028,6 +1034,9 @@ type PostFeatureRevisionRuleAddRuleExperimentRef struct {
 	Condition     *string                                   `json:"condition,omitzero"`
 	SavedGroups   []PostFeatureRevisionRuleAddSavedGroup1   `json:"savedGroups,omitzero"`
 	Prerequisites []PostFeatureRevisionRuleAddPrerequisite1 `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules []PostFeatureRevisionRuleAddScheduleRule1 `json:"scheduleRules,omitzero"`
 	ScheduleType  *PostFeatureRevisionRuleAddScheduleType1  `json:"scheduleType,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling

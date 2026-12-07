@@ -4,18 +4,18 @@ package codereferences
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
 var submitCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "delete-missing", FieldPath: "DeleteMissing", Kind: flagutil.FlagKindEnum, Optional: true, HasDefault: true, DefaultStr: "false", EnumValues: []string{"true", "false"}, Description: "Whether to delete code references that are no longer present in the submitted data (options: true, false)"},
+	{FlagName: "delete-missing", FieldPath: "DeleteMissing", Kind: flagutil.FlagKindBool, Optional: true, HasDefault: true, Description: "Whether to delete code references that are no longer present in the submitted data"},
 	{FlagName: "branch", Shorthand: "b", FieldPath: "Body.Branch", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
 	{FlagName: "repo-name", FieldPath: "Body.RepoName", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
 	{FlagName: "refs", FieldPath: "Body.Refs", Kind: flagutil.FlagKindJSON, Required: true, Annotations: `json:"refs"`, Description: "[required]"},

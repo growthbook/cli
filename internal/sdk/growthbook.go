@@ -8,13 +8,13 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/sdk/models/sdkerrors"
-	"github.com/growthbook/cli/v4/internal/sdk/retry"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/config"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/hooks"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/sdk/models/sdkerrors"
+	"github.com/growthbook/cli/v5/internal/sdk/retry"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/config"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/hooks"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"net/http"
 	"net/url"
 	"time"
@@ -101,6 +101,10 @@ type Growthbook struct {
 	Attributes *Attributes
 	// Client keys and settings for connecting SDKs to a GrowthBook instance
 	SDKConnections *SDKConnections
+	// Draft revisions for SDK Connections: staged changes to a connection's settings and webhooks, their review, and their lifecycle (publish, discard, rebase).
+	//
+	// Pass `version: "new"` on the edit endpoints to create the draft. Use these when the organization requires approvals for a connection, or to group several changes into one publish.
+	SDKConnectionRevisions *SDKConnectionRevisions
 	// How GrowthBook connects and queries your data, including cached database schema metadata (information schemas) for tables and columns.
 	DataSources *DataSources
 	// Defined sets of attribute values which can be used with feature rules for targeting features at particular users.
@@ -145,7 +149,7 @@ type Growthbook struct {
 	Queries *Queries
 	// Get the organization settings.
 	Settings *Settings
-	// Server metadata, including the running build's version and commit for version-skew checks.
+	// Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference.
 	Meta                    *Meta
 	InformationSchemaTables *InformationSchemaTables
 	// Multi-step rollout schedules that gradually increase feature rule traffic over time, with optional real-time monitoring. Each step supports interval timers, approval gates, and hold conditions. Monitored steps are backed by a live analysis experiment that can automatically hold, roll back, or advance the ramp based on guardrail and signal metric health.
@@ -272,7 +276,7 @@ func New(opts ...SDKOption) *Growthbook {
 	sdk := &Growthbook{
 		SDKVersion: "0.0.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:  "speakeasy-sdk/go 0.0.1 2.930.0 5.2.0 github.com/growthbook/cli/v4/internal/sdk",
+			UserAgent:  "speakeasy-sdk/go 0.0.1 2.930.0 5.2.0 github.com/growthbook/cli/v5/internal/sdk",
 			ServerList: ServerList,
 			ServerVariables: []map[string]string{
 				{},
@@ -311,6 +315,7 @@ func New(opts ...SDKOption) *Growthbook {
 	sdk.Environments = newEnvironments(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Attributes = newAttributes(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.SDKConnections = newSDKConnections(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.SDKConnectionRevisions = newSDKConnectionRevisions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DataSources = newDataSources(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.SavedGroups = newSavedGroups(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.SavedGroupRevisions = newSavedGroupRevisions(sdk, sdk.sdkConfiguration, sdk.hooks)

@@ -3,15 +3,15 @@
 package meta
 
 import (
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
 func InitMetaRoot(parent *cobra.Command) error {
 	var MetaCmd = &cobra.Command{
 		Use:   "meta",
-		Short: "Server metadata, including the running build's version and commit for version-skew checks",
-		Long:  "Server metadata, including the running build's version and commit for version-skew checks.",
+		Short: "Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference",
+		Long:  "Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference.",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if usage.UsageRequested(cmd) {
 				return usage.EmitSchema(cmd, cmd.OutOrStdout())
@@ -21,6 +21,18 @@ func InitMetaRoot(parent *cobra.Command) error {
 	}
 
 	if err := initGetVersionCmd(MetaCmd); err != nil {
+		return err
+	}
+
+	if err := initSearchDocsCmd(MetaCmd); err != nil {
+		return err
+	}
+
+	if err := initGetDocsPageCmd(MetaCmd); err != nil {
+		return err
+	}
+
+	if err := initListConfirmationsCmd(MetaCmd); err != nil {
 		return err
 	}
 

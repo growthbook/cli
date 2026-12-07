@@ -43,10 +43,16 @@ growthbook dashboards [flags]
 ### SEE ALSO
 
 * [growthbook](growthbook.md)	 - GrowthBook REST API: A command-line interface for GrowthBook — manage feature flags, experiments, metrics, and more from your terminal
+* [growthbook dashboards add-draft-block](growthbook_dashboards_add-draft-block.md)	 - Add one block to a dashboard's draft
 * [growthbook dashboards create](growthbook_dashboards_create.md)	 - Create a single dashboard
 * [growthbook dashboards create-v1](growthbook_dashboards_create-v1.md)	 - Create a single dashboard
 * [growthbook dashboards delete](growthbook_dashboards_delete.md)	 - Delete a single dashboard
 * [growthbook dashboards get](growthbook_dashboards_get.md)	 - Get a single dashboard
+* [growthbook dashboards get-draft](growthbook_dashboards_get-draft.md)	 - Get a dashboard's draft, or the content a new draft would start from
 * [growthbook dashboards list](growthbook_dashboards_list.md)	 - Get all dashboards
 * [growthbook dashboards list-for-experiment](growthbook_dashboards_list-for-experiment.md)	 - Get all dashboards for an experiment
+* [growthbook dashboards publish-draft](growthbook_dashboards_publish-draft.md)	 - Publish a dashboard's draft as its next version
+* [growthbook dashboards remove-draft-block](growthbook_dashboards_remove-draft-block.md)	 - Remove one block from a dashboard's draft
+* [growthbook dashboards replace-draft-block](growthbook_dashboards_replace-draft-block.md)	 - Replace one block in a dashboard's draft
 * [growthbook dashboards update](growthbook_dashboards_update.md)	 - Update a single dashboard
+* [growthbook dashboards update-draft](growthbook_dashboards_update-draft.md)	 - Change a draft's title or dashboard-wide controls

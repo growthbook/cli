@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
-	"github.com/growthbook/cli/v4/internal/sdk/types"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/types"
 	"time"
 )
 

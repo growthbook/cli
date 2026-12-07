@@ -2,8 +2,8 @@ speakeasyVersion: 1.794.0
 sources:
     GrowthBook REST API:
         sourceNamespace: growth-book-rest-api
-        sourceRevisionDigest: sha256:378eeca5c82ff2332833d8d8aa1db0d87c6f645802a91de30855c9c8ab74593e
-        sourceBlobDigest: sha256:ae68a4aeeb2565f22945e7ec0e0f9cf3fa94140c7d3034ce912ed24fe8b05f7e
+        sourceRevisionDigest: sha256:6370a4e4afcff25ff49c9d2c2f7a5eb3994a7e056fd41f08d1ad95766335e92f
+        sourceBlobDigest: sha256:86237f03d11df252c7090d0ebdcad108b100478739238ef5fe215d4971a3f9ff
         tags:
             - latest
             - 5.2.0
@@ -11,8 +11,8 @@ targets:
     growthbook:
         source: GrowthBook REST API
         sourceNamespace: growth-book-rest-api
-        sourceRevisionDigest: sha256:378eeca5c82ff2332833d8d8aa1db0d87c6f645802a91de30855c9c8ab74593e
-        sourceBlobDigest: sha256:ae68a4aeeb2565f22945e7ec0e0f9cf3fa94140c7d3034ce912ed24fe8b05f7e
+        sourceRevisionDigest: sha256:6370a4e4afcff25ff49c9d2c2f7a5eb3994a7e056fd41f08d1ad95766335e92f
+        sourceBlobDigest: sha256:86237f03d11df252c7090d0ebdcad108b100478739238ef5fe215d4971a3f9ff
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.794.0

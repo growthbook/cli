@@ -35,7 +35,6 @@ growthbook experiments update [flags]
       --bandit-schedule-value float                  number value
       --body string                                  Request body as JSON (alternative to individual flags). Can also be provided via stdin.
       --bucket-version int                           integer value
-      --bypass-approval                              Deprecated and ignored. Approval is bypassed automatically when the caller has Bypass draft approvals access for this resource or when the organization enables the REST API approval bypass. Otherwise, the revision must be approved before it can be published.
       --bypass-duplicate-key-check                   If true, allow updating the tracking key even if another experiment with the same tracking key already exist. This is ignored if the organization requires unique tracking keys as a rule. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
       --cluster-sub-unit-identifier string           The nested sub-unit identifier type analyzed within each cluster (e.g. user_id). Required when isClusterExperiment is true; must be declared by the assignment query and differ from its cluster identifier type.
       --custom-fields string                         value

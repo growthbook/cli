@@ -4,13 +4,13 @@ package metrics
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -25,7 +25,7 @@ var listExperimentsCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "result", Shorthand: "r", FieldPath: "Result", Kind: flagutil.FlagKindString, Optional: true, Description: "Filter by comma-separated results (won, lost, inconclusive, dnf)"},
 	{FlagName: "tag", FieldPath: "Tag", Kind: flagutil.FlagKindString, Optional: true, Description: "Filter by comma-separated tags"},
 	{FlagName: "type", FieldPath: "Type", Kind: flagutil.FlagKindString, Optional: true, Description: "Filter by comma-separated experiment types (feature, visualChange, redirect)"},
-	{FlagName: "bandits", Shorthand: "b", FieldPath: "Bandits", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"true", "false"}, Description: "When true, return only multi-armed bandits; when false, exclude them (options: true, false)"},
+	{FlagName: "bandits", Shorthand: "b", FieldPath: "Bandits", Kind: flagutil.FlagKindBool, Optional: true, Description: "When true, return only multi-armed bandits; when false, exclude them"},
 	{FlagName: "start-date", FieldPath: "StartDate", Kind: flagutil.FlagKindString, Optional: true, Description: "Only include experiments that have a phase which ended on or after this date"},
 	{FlagName: "end-date", Shorthand: "e", FieldPath: "EndDate", Kind: flagutil.FlagKindString, Optional: true, Description: "Only include experiments that have a phase which ended on or before this date"},
 }

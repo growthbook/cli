@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type UpdateDashboardDimensionMetricUnion2Type string
@@ -330,8 +330,10 @@ func (u *UpdateDashboardDateRangeMetric2) GetEndDate() optionalnullable.Optional
 type UpdateDashboardShowAsMetric3 string
 
 const (
-	UpdateDashboardShowAsMetric3Total   UpdateDashboardShowAsMetric3 = "total"
-	UpdateDashboardShowAsMetric3PerUnit UpdateDashboardShowAsMetric3 = "per_unit"
+	UpdateDashboardShowAsMetric3Total               UpdateDashboardShowAsMetric3 = "total"
+	UpdateDashboardShowAsMetric3PerUnit             UpdateDashboardShowAsMetric3 = "per_unit"
+	UpdateDashboardShowAsMetric3PercentOfPopulation UpdateDashboardShowAsMetric3 = "percent_of_population"
+	UpdateDashboardShowAsMetric3PerPopulationMember UpdateDashboardShowAsMetric3 = "per_population_member"
 )
 
 func (e UpdateDashboardShowAsMetric3) ToPointer() *UpdateDashboardShowAsMetric3 {
@@ -346,6 +348,10 @@ func (e *UpdateDashboardShowAsMetric3) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = UpdateDashboardShowAsMetric3(v)
 		return nil
 	default:
@@ -358,6 +364,8 @@ type UpdateDashboardChartSettingsMetric2 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsMetric2) MarshalJSON() ([]byte, error) {
@@ -390,6 +398,13 @@ func (u *UpdateDashboardChartSettingsMetric2) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return u.AnchorYAxisToZero
+}
+
+func (u *UpdateDashboardChartSettingsMetric2) GetSeparateValueCharts() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.SeparateValueCharts
 }
 
 // #region class-body-updatedashboardchartsettingsmetric2
@@ -522,12 +537,14 @@ func (u *UpdateDashboardRowFilterMetric2) GetValues() []string {
 // #region class-body-updatedashboardrowfiltermetric2
 // #endregion class-body-updatedashboardrowfiltermetric2
 
-// UpdateDashboardShowAsMetric4 - How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+// UpdateDashboardShowAsMetric4 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type UpdateDashboardShowAsMetric4 string
 
 const (
-	UpdateDashboardShowAsMetric4Total   UpdateDashboardShowAsMetric4 = "total"
-	UpdateDashboardShowAsMetric4PerUnit UpdateDashboardShowAsMetric4 = "per_unit"
+	UpdateDashboardShowAsMetric4Total               UpdateDashboardShowAsMetric4 = "total"
+	UpdateDashboardShowAsMetric4PerUnit             UpdateDashboardShowAsMetric4 = "per_unit"
+	UpdateDashboardShowAsMetric4PercentOfPopulation UpdateDashboardShowAsMetric4 = "percent_of_population"
+	UpdateDashboardShowAsMetric4PerPopulationMember UpdateDashboardShowAsMetric4 = "per_population_member"
 )
 
 func (e UpdateDashboardShowAsMetric4) ToPointer() *UpdateDashboardShowAsMetric4 {
@@ -542,6 +559,10 @@ func (e *UpdateDashboardShowAsMetric4) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = UpdateDashboardShowAsMetric4(v)
 		return nil
 	default:
@@ -557,7 +578,7 @@ type UpdateDashboardValueMetric2 struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *UpdateDashboardShowAsMetric4 `json:"showAs,omitzero"`
 }
 
@@ -6489,8 +6510,10 @@ func (u *UpdateDashboardDateRangeSQL1) GetEndDate() optionalnullable.OptionalNul
 type UpdateDashboardShowAsSQL1 string
 
 const (
-	UpdateDashboardShowAsSQL1Total   UpdateDashboardShowAsSQL1 = "total"
-	UpdateDashboardShowAsSQL1PerUnit UpdateDashboardShowAsSQL1 = "per_unit"
+	UpdateDashboardShowAsSQL1Total               UpdateDashboardShowAsSQL1 = "total"
+	UpdateDashboardShowAsSQL1PerUnit             UpdateDashboardShowAsSQL1 = "per_unit"
+	UpdateDashboardShowAsSQL1PercentOfPopulation UpdateDashboardShowAsSQL1 = "percent_of_population"
+	UpdateDashboardShowAsSQL1PerPopulationMember UpdateDashboardShowAsSQL1 = "per_population_member"
 )
 
 func (e UpdateDashboardShowAsSQL1) ToPointer() *UpdateDashboardShowAsSQL1 {
@@ -6505,6 +6528,10 @@ func (e *UpdateDashboardShowAsSQL1) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = UpdateDashboardShowAsSQL1(v)
 		return nil
 	default:
@@ -6517,6 +6544,8 @@ type UpdateDashboardChartSettingsSQL1 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsSQL1) MarshalJSON() ([]byte, error) {
@@ -6549,6 +6578,13 @@ func (u *UpdateDashboardChartSettingsSQL1) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return u.AnchorYAxisToZero
+}
+
+func (u *UpdateDashboardChartSettingsSQL1) GetSeparateValueCharts() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.SeparateValueCharts
 }
 
 // #region class-body-updatedashboardchartsettingssql1
@@ -8033,8 +8069,10 @@ func (u *UpdateDashboardDateRangeFunnel1) GetEndDate() optionalnullable.Optional
 type UpdateDashboardShowAsFunnel1 string
 
 const (
-	UpdateDashboardShowAsFunnel1Total   UpdateDashboardShowAsFunnel1 = "total"
-	UpdateDashboardShowAsFunnel1PerUnit UpdateDashboardShowAsFunnel1 = "per_unit"
+	UpdateDashboardShowAsFunnel1Total               UpdateDashboardShowAsFunnel1 = "total"
+	UpdateDashboardShowAsFunnel1PerUnit             UpdateDashboardShowAsFunnel1 = "per_unit"
+	UpdateDashboardShowAsFunnel1PercentOfPopulation UpdateDashboardShowAsFunnel1 = "percent_of_population"
+	UpdateDashboardShowAsFunnel1PerPopulationMember UpdateDashboardShowAsFunnel1 = "per_population_member"
 )
 
 func (e UpdateDashboardShowAsFunnel1) ToPointer() *UpdateDashboardShowAsFunnel1 {
@@ -8049,6 +8087,10 @@ func (e *UpdateDashboardShowAsFunnel1) UnmarshalJSON(data []byte) error {
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = UpdateDashboardShowAsFunnel1(v)
 		return nil
 	default:
@@ -8061,6 +8103,8 @@ type UpdateDashboardChartSettingsFunnel1 struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsFunnel1) MarshalJSON() ([]byte, error) {
@@ -8093,6 +8137,13 @@ func (u *UpdateDashboardChartSettingsFunnel1) GetAnchorYAxisToZero() *bool {
 		return nil
 	}
 	return u.AnchorYAxisToZero
+}
+
+func (u *UpdateDashboardChartSettingsFunnel1) GetSeparateValueCharts() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.SeparateValueCharts
 }
 
 // #region class-body-updatedashboardchartsettingsfunnel1

@@ -4,13 +4,13 @@ package organizations
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -24,8 +24,8 @@ var listOrganizationsCmdMeta = []flagutil.FlagMeta{
 func initListOrganizationsCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "list",
-		Short:   "Get all organizations (only for super admins on multi-org Enterprise Plan only)",
-		Long:    "Get all organizations (only for super admins on multi-org Enterprise Plan only)",
+		Short:   "Get all organizations (requires a super admin token on a multi-org Enterprise Plan)",
+		Long:    "Get all organizations (requires a super admin token on a multi-org Enterprise Plan)",
 		Example: "  growthbook organizations list",
 		RunE:    runListOrganizationsCmd,
 	}

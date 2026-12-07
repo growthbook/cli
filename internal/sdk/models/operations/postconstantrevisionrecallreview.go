@@ -3,17 +3,13 @@
 package operations
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
-type PostConstantRevisionRecallReviewRequestBody struct {
-}
-
 type PostConstantRevisionRecallReviewRequest struct {
-	Key     string                                      `pathParam:"style=simple,explode=false,name=key"`
-	Version string                                      `pathParam:"style=simple,explode=false,name=version"`
-	Body    PostConstantRevisionRecallReviewRequestBody `request:"mediaType=application/json"`
+	Key     string `pathParam:"style=simple,explode=false,name=key"`
+	Version string `pathParam:"style=simple,explode=false,name=version"`
 }
 
 func (p *PostConstantRevisionRecallReviewRequest) GetKey() string {
@@ -28,13 +24,6 @@ func (p *PostConstantRevisionRecallReviewRequest) GetVersion() string {
 		return ""
 	}
 	return p.Version
-}
-
-func (p *PostConstantRevisionRecallReviewRequest) GetBody() PostConstantRevisionRecallReviewRequestBody {
-	if p == nil {
-		return PostConstantRevisionRecallReviewRequestBody{}
-	}
-	return p.Body
 }
 
 // PostConstantRevisionRecallReviewResponseBody - Resource created

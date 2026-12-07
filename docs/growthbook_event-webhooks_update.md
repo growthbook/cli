@@ -20,19 +20,20 @@ growthbook event-webhooks update [flags]
 
 ```
       --body string                Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+      --datadog string             JSON object
       --enabled                    boolean flag
       --environments stringArray   list of values
-      --events stringArray         list of values
+      --events datadog             Event names or wildcards such as "feature.*", or "*" for every event. Required, except a datadog webhook defaults to "*" and sends only the events it supports.
       --headers string             value
   -h, --help                       help for update
   -i, --id string                  [required]
   -m, --method string              options: POST, PUT, PATCH
   -n, --name string                string value
-      --payload-type string        options: raw, json, slack, discord
+      --payload-type string        options: raw, json, slack, discord, datadog
       --projects stringArray       list of values
       --tags stringArray           list of values
       --timeout-seconds string     Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.
-  -u, --url string                 string value
+  -u, --url datadog                Where events are sent. For a datadog webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`.
 ```
 
 ### Options inherited from parent commands

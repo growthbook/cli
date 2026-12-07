@@ -15,9 +15,9 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/growthbook/cli/v4/internal/config"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/output"
+	"github.com/growthbook/cli/v5/internal/config"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/output"
 )
 
 // IsInteractive returns true when the CLI should use interactive features.

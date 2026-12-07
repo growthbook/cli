@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
@@ -1268,8 +1268,6 @@ type UpdateExperimentRequestBody struct {
 	// Short display name (e.g. `Express checkout button`). Put reasoning in `hypothesis` and context in `description`.
 	Name *string               `json:"name,omitzero"`
 	Type *UpdateExperimentType `json:"type,omitzero"`
-	// Deprecated and ignored. Approval is bypassed automatically when the caller has Bypass draft approvals access for this resource or when the organization enables the REST API approval bypass. Otherwise, the revision must be approved before it can be published.
-	BypassApproval *bool `json:"bypassApproval,omitzero"`
 	// Project ID which the experiment belongs to
 	Project *string `json:"project,omitzero"`
 	// Markdown. If we change X, metric Y will move because Z.
@@ -1424,13 +1422,6 @@ func (u *UpdateExperimentRequestBody) GetType() *UpdateExperimentType {
 		return nil
 	}
 	return u.Type
-}
-
-func (u *UpdateExperimentRequestBody) GetBypassApproval() *bool {
-	if u == nil {
-		return nil
-	}
-	return u.BypassApproval
 }
 
 func (u *UpdateExperimentRequestBody) GetProject() *string {

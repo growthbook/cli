@@ -2,6 +2,83 @@
 
 ## [Unreleased]
 
+Upgrading from 4.x: a value after a boolean flag must now be attached with `=`. `--archived false`
+used to send `archived=true` without complaint, and now fails. Write `--archived=false`. Scripts
+that passed `--body '{}'` to the revision commands listed under "Removed" must drop it. The Go
+module path is now `github.com/growthbook/cli/v5`:
+
+```
+go install github.com/growthbook/cli/v5/cmd/growthbook@latest
+```
+
+### Changed
+
+- **Breaking: stray arguments are rejected.** Every command used to ignore extra positional
+  arguments, so a space-separated value after a boolean flag was silently dropped. `--archived
+  false`, `--bandits false` or `--delete-missing false` turned the filter on, and
+  `code-references submit --delete-missing false` deleted references. These now exit non-zero
+  with `unexpected argument "false" … set a boolean flag with --flag=false`. Use
+  `--archived=false`, or leave the flag off. A mistyped or removed subcommand (`<group> <name>`)
+  now fails with `unknown command` instead of printing help and exiting 0.
+- **Breaking: `--bandits` (`experiments list`, `metrics list-experiments`) and `--delete-missing`
+  (`code-references submit`) are boolean switches.** They used to take `true`/`false` as a value.
+  `--bandits=false` still works; `--bandits false` is now an error (see above).
+
+### Removed
+
+- **Breaking: `--body` / `--body-param` on revision state commands.** These request bodies were
+  always empty (`{}`), and the API no longer accepts one. Drop the flag (`experiments unarchive`
+  listed `--body-param` as required, so scripts copied from its docs will need the edit):
+  `config-revisions`, `constant-revisions` and `saved-group-revisions`
+  `recall-review|reopen|undo-review`; `feature-revisions
+  delete-log-entry|discard|recall-review|reopen|undo-review`; `feature-revisions-v1
+  post-feature-revision-discard`; `experiments unarchive`.
+- **Breaking: flags the server ignores.** `--bypass-approval` on `experiments start|update` and
+  on `publish` in `config-revisions`, `constant-revisions`, `feature-revisions`,
+  `feature-revisions-v1` and `saved-group-revisions`. Approval is bypassed automatically when you
+  have Bypass draft approvals access or the organization enables the REST API approval bypass.
+  Also `--risk-threshold-danger` / `--risk-threshold-success` on `fact-metrics create|update`, and
+  the `riskThresholdDanger` / `riskThresholdSuccess` / `winRisk` / `loseRisk` JSON fields on
+  metrics, fact metrics, bulk fact imports and report metric overrides. All were deprecated and
+  had no effect. Remove them from scripts.
+- **Breaking: inline populations in `analytics-explorations`.** A population is now
+  `{"populationId": …, "unit": …}`. The inline fact-table form (`source`, `factTableId`,
+  `column`, `operator`, `values`, `rowFilters`, `aggregateFilter*`) is gone. Create it with
+  `populations create` and pass its id.
+- **`featureKillSwitchBehavior`** is no longer returned by `settings get`.
+
+### Added
+
+- **`SDK-connection-revisions`**: draft, review and publish SDK connection changes, the same
+  workflow as `config-revisions` (`list`, `list-for-SDK-connection`, `get`, `create`, `latest`,
+  `merge-status`, `set-settings`, `archive`, `add-webhook`, `update-webhook`, `delete-webhook`,
+  `request-review`, `submit-review`, `recall-review`, `undo-review`, `reopen`,
+  `schedule-publish`, `rebase`, `publish`, `discard`, `revert`).
+- **Dashboard drafts**: `dashboards create --is-draft`, then `get-draft`, `update-draft`,
+  `add-draft-block`, `replace-draft-block`, `remove-draft-block` and `publish-draft`.
+- **`data-sources create`**, and **`meta search-docs`**, **`meta get-docs-page`** and
+  **`meta list-confirmations`**.
+- **`SDK-connections create|update`** gain `--allow-cross-origin-redirects`,
+  `--allow-custom-js`, `--traces-enabled`, `--ignore-warnings` and `--skip-hooks`; `update` also
+  gains `--archived` and `--bypass-approval`, and `list` gains `--archived`.
+- **`SDK-webhooks create|update|delete`** gain `--bypass-approval`, `--ignore-warnings` and
+  `--skip-hooks`.
+- `config-revisions set-schema --value`, `config-revisions set-value --infer-undeclared-fields`,
+  `event-webhooks create|update --datadog`, `experiments create-snapshot --update-scope` and
+  `organizations create --owner-email`.
+- Responses gain `advisories` on experiment results, `managedByIdp` on members, and a `queued`
+  status on reports and contextual-bandit results.
+
+### Deprecated
+
+- **`scheduleRules` on feature rules** (`features create|update`, `feature-revisions
+  add-rule|update-rule`). Use `feature-revisions set-rule-ramp-schedule` with no steps and a start
+  or end date. It still works.
+- **`managedbyIdp` on members.** Read `managedByIdp` instead.
+- **`updatedId` in the `metrics update` response.** Read `metric.id` instead.
+- **`showAs` on date-granularity metric dashboard blocks.** Set `showAs` on each metric value, as
+  for the chart-level `showAs` deprecated in 4.1.0.
+
 ## [4.1.0] - 2026-11-17
 
 ### Added

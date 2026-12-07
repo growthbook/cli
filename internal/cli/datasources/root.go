@@ -3,7 +3,7 @@
 package datasources
 
 import (
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -22,6 +22,10 @@ func InitDataSourcesRoot(parent *cobra.Command) error {
 	}
 
 	if err := initListDataSourcesCmd(DataSourcesCmd); err != nil {
+		return err
+	}
+
+	if err := initCreateCmd(DataSourcesCmd); err != nil {
 		return err
 	}
 

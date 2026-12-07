@@ -4,11 +4,11 @@ package client
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/config"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/testclient"
+	"github.com/growthbook/cli/v5/internal/config"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/testclient"
 	"github.com/spf13/cobra"
 	"net/http"
 	"strconv"

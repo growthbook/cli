@@ -5,8 +5,8 @@ package components
 import (
 	"encoding/json"
 	"errors"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
-	"github.com/growthbook/cli/v4/internal/sdk/types"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/types"
 	"time"
 )
 
@@ -363,20 +363,20 @@ func (e *CustomFieldType) IsExact() bool {
 	return false
 }
 
-type Section string
+type CustomFieldSection string
 
 const (
-	SectionFeature    Section = "feature"
-	SectionExperiment Section = "experiment"
-	SectionAttribute  Section = "attribute"
+	CustomFieldSectionFeature    CustomFieldSection = "feature"
+	CustomFieldSectionExperiment CustomFieldSection = "experiment"
+	CustomFieldSectionAttribute  CustomFieldSection = "attribute"
 )
 
-func (e Section) ToPointer() *Section {
+func (e CustomFieldSection) ToPointer() *CustomFieldSection {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Section) IsExact() bool {
+func (e *CustomFieldSection) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "feature", "experiment", "attribute":
@@ -387,21 +387,21 @@ func (e *Section) IsExact() bool {
 }
 
 type CustomField struct {
-	ID           string          `json:"id"`
-	DateCreated  time.Time       `json:"dateCreated"`
-	DateUpdated  time.Time       `json:"dateUpdated"`
-	Name         string          `json:"name"`
-	Description  *string         `json:"description,omitzero"`
-	Placeholder  *string         `json:"placeholder,omitzero"`
-	DefaultValue *DefaultValue   `json:"defaultValue,omitzero"`
-	Type         CustomFieldType `json:"type"`
-	Values       *string         `json:"values,omitzero"`
-	Creatable    *bool           `json:"creatable,omitzero"`
-	Required     bool            `json:"required"`
-	Creator      *string         `json:"creator,omitzero"`
-	Projects     []string        `json:"projects,omitzero"`
-	Sections     []Section       `json:"sections"`
-	Active       *bool           `json:"active,omitzero"`
+	ID           string               `json:"id"`
+	DateCreated  time.Time            `json:"dateCreated"`
+	DateUpdated  time.Time            `json:"dateUpdated"`
+	Name         string               `json:"name"`
+	Description  *string              `json:"description,omitzero"`
+	Placeholder  *string              `json:"placeholder,omitzero"`
+	DefaultValue *DefaultValue        `json:"defaultValue,omitzero"`
+	Type         CustomFieldType      `json:"type"`
+	Values       *string              `json:"values,omitzero"`
+	Creatable    *bool                `json:"creatable,omitzero"`
+	Required     bool                 `json:"required"`
+	Creator      *string              `json:"creator,omitzero"`
+	Projects     []string             `json:"projects,omitzero"`
+	Sections     []CustomFieldSection `json:"sections"`
+	Active       *bool                `json:"active,omitzero"`
 }
 
 func (c CustomField) MarshalJSON() ([]byte, error) {
@@ -506,9 +506,9 @@ func (c *CustomField) GetProjects() []string {
 	return c.Projects
 }
 
-func (c *CustomField) GetSections() []Section {
+func (c *CustomField) GetSections() []CustomFieldSection {
 	if c == nil {
-		return []Section{}
+		return []CustomFieldSection{}
 	}
 	return c.Sections
 }

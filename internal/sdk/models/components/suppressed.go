@@ -3,7 +3,7 @@
 package components
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 // Suppressed - Outcomes the previous state produced too, which Incremental Changes Only would hide on a real save

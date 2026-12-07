@@ -6,10 +6,10 @@
 package cli
 
 import (
-	"github.com/growthbook/cli/v4/internal/customcfg"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/customcfg"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -29,6 +29,7 @@ func customRegister(rootCmd *cobra.Command) {
 	rootCmd.AddCommand(newGenerateTypesCmd())
 	rootCmd.AddCommand(newProfilesCmd())
 	pinShorthands(rootCmd)
+	rejectPositionalArgs(rootCmd)
 	registerConfirmationHandling(rootCmd)
 
 	// Drop `table` from the advertised output formats — it's disabled pending an

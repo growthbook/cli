@@ -43,6 +43,7 @@ growthbook data-sources [flags]
 ### SEE ALSO
 
 * [growthbook](growthbook.md)	 - GrowthBook REST API: A command-line interface for GrowthBook — manage feature flags, experiments, metrics, and more from your terminal
+* [growthbook data-sources create](growthbook_data-sources_create.md)	 - Create a data source
 * [growthbook data-sources delete](growthbook_data-sources_delete.md)	 - Delete a data source
 * [growthbook data-sources get](growthbook_data-sources_get.md)	 - Get a single data source
 * [growthbook data-sources get-information-schema](growthbook_data-sources_get-information-schema.md)	 - Get a Data Source's Information Schema

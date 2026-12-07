@@ -5,9 +5,9 @@ package operations
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type PostFactMetricMetricType string
@@ -1464,14 +1464,6 @@ type PostFactMetricRequest struct {
 	PriorSettings *PostFactMetricPriorSettings `json:"priorSettings,omitzero"`
 	// Controls the regression adjustment (CUPED) settings for the metric
 	RegressionAdjustmentSettings *PostFactMetricRegressionAdjustmentSettings `json:"regressionAdjustmentSettings,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	RiskThresholdSuccess *float64 `json:"riskThresholdSuccess,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	RiskThresholdDanger *float64 `json:"riskThresholdDanger,omitzero"`
 	// If true and the metric is a ratio or dailyParticipation metric, variation means will be displayed as a percentage. Defaults to true for dailyParticipation metrics and false for ratio metrics.
 	DisplayAsPercentage *bool `json:"displayAsPercentage,omitzero"`
 	// Minimum percent change to consider uplift significant, as a proportion (e.g. put 0.005 for 0.5%)
@@ -1617,20 +1609,6 @@ func (p *PostFactMetricRequest) GetRegressionAdjustmentSettings() *PostFactMetri
 		return nil
 	}
 	return p.RegressionAdjustmentSettings
-}
-
-func (p *PostFactMetricRequest) GetRiskThresholdSuccess() *float64 {
-	if p == nil {
-		return nil
-	}
-	return p.RiskThresholdSuccess
-}
-
-func (p *PostFactMetricRequest) GetRiskThresholdDanger() *float64 {
-	if p == nil {
-		return nil
-	}
-	return p.RiskThresholdDanger
 }
 
 func (p *PostFactMetricRequest) GetDisplayAsPercentage() *bool {

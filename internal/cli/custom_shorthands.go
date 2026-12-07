@@ -21,6 +21,19 @@ var pinnedShorthands = map[string]map[string]map[string]string{
 	"experiments": {
 		"create-snapshot": {"id": "i"},
 	},
+	// 5.0.0's --value, --allow-*, --ignore-warnings and --skip-hooks would otherwise strip these.
+	"config-revisions": {
+		"set-schema": {"version-param": "v"},
+	},
+	"SDK-connections": {
+		"create": {"allowed-custom-fields-in-metadata": "a"},
+		"update": {"allowed-custom-fields-in-metadata": "a"},
+	},
+	"SDK-webhooks": {
+		"create": {"id": "i"},
+		"delete": {"id": "i"},
+		"update": {"id": "i", "sdk-connections": "s"},
+	},
 	// A guardrail bypass shouldn't be one keystroke away.
 	"feature-revisions": {
 		"add-rule":    {"allow-unscoped-rules": ""},

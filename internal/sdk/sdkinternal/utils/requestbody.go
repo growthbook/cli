@@ -15,7 +15,7 @@ import (
 	"reflect"
 	"regexp"
 
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 )
 
 const (

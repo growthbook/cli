@@ -4,18 +4,18 @@ package audits
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
 var listAuditsCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "entity-type", FieldPath: "EntityType", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"agreement", "approvalFlow", "revision", "aiPrompt", "aiCredential", "attribute", "experiment", "project", "environment", "feature", "featureRevisionLog", "urlRedirect", "metric", "metricAnalysis", "metricGroup", "populationData", "population", "datasource", "comment", "sdk-connection", "user", "organization", "apiKey", "oauthAuthCode", "oauthGrant", "oauthRefreshToken", "installation", "savedGroup", "constant", "config", "segment", "archetype", "team", "vercelNativeIntegration", "factTable", "customField", "autoRun", "experimentTemplate", "safeRollout", "decisionCriteria", "execReport", "holdout", "savedQuery", "dashboard", "dashboardTemplate", "incrementalRefresh", "vector", "customHook", "ssoConnection", "sqlResultChunk", "rampSchedule", "rampScheduleTemplate", "learning", "contextualBandit", "interleaving", "eventForwarderConfig"}, Description: "options: agreement, approvalFlow, revision, aiPrompt, aiCredential, attribute, experiment, project, environment, feature, featureRevisionLog, urlRedirect, metric, metricAnalysis, metricGroup, populationData, population, datasource, comment, sdk-connection, user, organization, apiKey, oauthAuthCode, oauthGrant, oauthRefreshToken, installation, savedGroup, constant, config, segment, archetype, team, vercelNativeIntegration, factTable, customField, autoRun, experimentTemplate, safeRollout, decisionCriteria, execReport, holdout, savedQuery, dashboard, dashboardTemplate, incrementalRefresh, vector, customHook, ssoConnection, sqlResultChunk, rampSchedule, rampScheduleTemplate, learning, contextualBandit, interleaving, eventForwarderConfig [required]"},
+	{FlagName: "entity-type", FieldPath: "EntityType", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"agreement", "approvalFlow", "revision", "aiPrompt", "aiCredential", "attribute", "experiment", "project", "environment", "feature", "featureRevisionLog", "urlRedirect", "experimentQaOverride", "metric", "metricAnalysis", "metricGroup", "populationData", "population", "datasource", "comment", "sdk-connection", "user", "organization", "apiKey", "oauthAuthCode", "oauthGrant", "oauthRefreshToken", "installation", "savedGroup", "constant", "config", "segment", "archetype", "team", "vercelNativeIntegration", "factTable", "customField", "autoRun", "experimentTemplate", "safeRollout", "decisionCriteria", "execReport", "holdout", "savedQuery", "dashboard", "dashboardTemplate", "incrementalRefresh", "vector", "customHook", "ssoConnection", "sqlResultChunk", "rampSchedule", "rampScheduleTemplate", "learning", "contextualBandit", "interleaving", "eventForwarderConfig"}, Description: "options: agreement, approvalFlow, revision, aiPrompt, aiCredential, attribute, experiment, project, environment, feature, featureRevisionLog, urlRedirect, experimentQaOverride, metric, metricAnalysis, metricGroup, populationData, population, datasource, comment, sdk-connection, user, organization, apiKey, oauthAuthCode, oauthGrant, oauthRefreshToken, installation, savedGroup, constant, config, segment, archetype, team, vercelNativeIntegration, factTable, customField, autoRun, experimentTemplate, safeRollout, decisionCriteria, execReport, holdout, savedQuery, dashboard, dashboardTemplate, incrementalRefresh, vector, customHook, ssoConnection, sqlResultChunk, rampSchedule, rampScheduleTemplate, learning, contextualBandit, interleaving, eventForwarderConfig [required]"},
 	{FlagName: "entity-id", FieldPath: "EntityID", Kind: flagutil.FlagKindString, Optional: true, Description: "Omit for every entity of this type"},
 	{FlagName: "limit", Shorthand: "l", FieldPath: "Limit", Kind: flagutil.FlagKindInt64, Optional: true, Description: "Defaults to 50"},
 	{FlagName: "before", Shorthand: "b", FieldPath: "Before", Kind: flagutil.FlagKindString, Optional: true, Description: "Only return entries older than this date-time. To page back, pass the previous page's `nextCursor` instead."},

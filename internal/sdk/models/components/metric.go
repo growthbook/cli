@@ -3,8 +3,8 @@
 package components
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 // MetricManagedBy - Where this metric must be managed from. If not set (empty string), it can be managed from anywhere.
@@ -649,9 +649,9 @@ type Metric struct {
 	ManagedBy   MetricManagedBy `json:"managedBy"`
 	DateCreated string          `json:"dateCreated"`
 	DateUpdated string          `json:"dateUpdated"`
-	// The userId of the owner (or raw owner name/email for legacy records)
+	// The userId of the owner (or raw owner name/email for legacy records). An owner set by email comes back here as its userId; compare against `ownerEmail` instead.
 	Owner string `json:"owner"`
-	// The email address of the owner, when the owner can be resolved to a known user.
+	// The email address of the owner, when the owner can be resolved to a known user. Matches an `owner` that was sent as an email address.
 	OwnerEmail   *string     `json:"ownerEmail,omitzero"`
 	DatasourceID string      `json:"datasourceId"`
 	Name         string      `json:"name"`

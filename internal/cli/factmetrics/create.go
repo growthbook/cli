@@ -4,13 +4,13 @@ package factmetrics
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -32,8 +32,6 @@ var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "window-settings", Shorthand: "w", FieldPath: "WindowSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"windowSettings,omitempty"`, Description: "Controls the conversion window for the metric"},
 	{FlagName: "prior-settings", FieldPath: "PriorSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"priorSettings,omitempty"`, Description: "Controls the bayesian prior for the metric. If omitted, organization defaults will be used."},
 	{FlagName: "regression-adjustment-settings", FieldPath: "RegressionAdjustmentSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"regressionAdjustmentSettings,omitempty"`, Description: "Controls the regression adjustment (CUPED) settings for the metric"},
-	{FlagName: "risk-threshold-success", FieldPath: "RiskThresholdSuccess", Kind: flagutil.FlagKindFloat64, Optional: true, Description: "No longer used. Accepted and ignored."},
-	{FlagName: "risk-threshold-danger", FieldPath: "RiskThresholdDanger", Kind: flagutil.FlagKindFloat64, Optional: true, Description: "No longer used. Accepted and ignored."},
 	{FlagName: "display-as-percentage", FieldPath: "DisplayAsPercentage", Kind: flagutil.FlagKindBool, Optional: true, Description: "If true and the metric is a ratio or dailyParticipation metric, variation means will be displayed as a percentage. Defaults to true for dailyParticipation metrics and false for ratio metrics."},
 	{FlagName: "min-percent-change", FieldPath: "MinPercentChange", Kind: flagutil.FlagKindFloat64, Optional: true, Description: "Minimum percent change to consider uplift significant, as a proportion (e.g. put 0.005 for 0.5%)"},
 	{FlagName: "max-percent-change", FieldPath: "MaxPercentChange", Kind: flagutil.FlagKindFloat64, Optional: true, Description: "Maximum percent change to consider uplift significant, as a proportion (e.g. put 0.5 for 50%)"},

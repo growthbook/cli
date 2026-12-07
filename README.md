@@ -82,7 +82,7 @@ iwr -useb https://raw.githubusercontent.com/growthbook/cli/main/scripts/install.
 Alternatively, install directly via Go:
 
 ```bash
-go install github.com/growthbook/cli/v4/cmd/growthbook@latest
+go install github.com/growthbook/cli/v5/cmd/growthbook@latest
 ```
 
 ### Manual Download
@@ -447,9 +447,34 @@ Attributes are optional keys by default. Pass `--strict-attributes` to make each
 * [`delete`](docs/growthbook_SDK-connections_delete.md) - Deletes a single SDK connection
 * [`lookup`](docs/growthbook_SDK-connections_lookup.md) - Find a single sdk connection by its key
 
+### [SDK-connection-revisions](docs/growthbook_SDK-connection-revisions.md)
+
+* [`list`](docs/growthbook_SDK-connection-revisions_list.md) - List SDK Connection revisions across the organization
+* [`list-for-SDK-connection`](docs/growthbook_SDK-connection-revisions_list-for-SDK-connection.md) - List revisions for an SDK Connection
+* [`create`](docs/growthbook_SDK-connection-revisions_create.md) - Create a draft revision
+* [`latest`](docs/growthbook_SDK-connection-revisions_latest.md) - Get the most recent active draft revision
+* [`get`](docs/growthbook_SDK-connection-revisions_get.md) - Get a single SDK Connection revision
+* [`merge-status`](docs/growthbook_SDK-connection-revisions_merge-status.md) - Get merge status for a draft revision
+* [`set-settings`](docs/growthbook_SDK-connection-revisions_set-settings.md) - Update SDK Connection settings in a draft revision
+* [`archive`](docs/growthbook_SDK-connection-revisions_archive.md) - Stage an archive or restore in a draft revision
+* [`add-webhook`](docs/growthbook_SDK-connection-revisions_add-webhook.md) - Add a webhook in a draft revision
+* [`update-webhook`](docs/growthbook_SDK-connection-revisions_update-webhook.md) - Update a webhook in a draft revision
+* [`delete-webhook`](docs/growthbook_SDK-connection-revisions_delete-webhook.md) - Remove a webhook in a draft revision
+* [`request-review`](docs/growthbook_SDK-connection-revisions_request-review.md) - Request review for a draft revision
+* [`submit-review`](docs/growthbook_SDK-connection-revisions_submit-review.md) - Submit a review on a draft revision
+* [`recall-review`](docs/growthbook_SDK-connection-revisions_recall-review.md) - Recall a review request
+* [`undo-review`](docs/growthbook_SDK-connection-revisions_undo-review.md) - Retract your own review verdict
+* [`reopen`](docs/growthbook_SDK-connection-revisions_reopen.md) - Reopen a discarded revision
+* [`schedule-publish`](docs/growthbook_SDK-connection-revisions_schedule-publish.md) - Schedule (or cancel) a deferred publish
+* [`rebase`](docs/growthbook_SDK-connection-revisions_rebase.md) - Rebase a draft revision onto the live SDK Connection
+* [`publish`](docs/growthbook_SDK-connection-revisions_publish.md) - Publish a draft revision
+* [`discard`](docs/growthbook_SDK-connection-revisions_discard.md) - Discard a draft revision
+* [`revert`](docs/growthbook_SDK-connection-revisions_revert.md) - Revert the SDK Connection to a prior revision
+
 ### [data-sources](docs/growthbook_data-sources.md)
 
 * [`list`](docs/growthbook_data-sources_list.md) - Get all data sources
+* [`create`](docs/growthbook_data-sources_create.md) - Create a data source
 * [`get`](docs/growthbook_data-sources_get.md) - Get a single data source
 * [`update`](docs/growthbook_data-sources_update.md) - Update a data source
 * [`delete`](docs/growthbook_data-sources_delete.md) - Delete a data source
@@ -598,9 +623,9 @@ Attributes are optional keys by default. Pass `--strict-attributes` to make each
 
 ### [organizations](docs/growthbook_organizations.md)
 
-* [`list`](docs/growthbook_organizations_list.md) - Get all organizations (only for super admins on multi-org Enterprise Plan only)
-* [`create`](docs/growthbook_organizations_create.md) - Create a single organization (only for super admins on multi-org Enterprise Plan only)
-* [`update`](docs/growthbook_organizations_update.md) - Edit a single organization (only for super admins on multi-org Enterprise Plan only)
+* [`list`](docs/growthbook_organizations_list.md) - Get all organizations (requires a super admin token on a multi-org Enterprise Plan)
+* [`create`](docs/growthbook_organizations_create.md) - Create a single organization (requires a super admin token on a multi-org Enterprise Plan)
+* [`update`](docs/growthbook_organizations_update.md) - Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)
 
 ### [fact-tables](docs/growthbook_fact-tables.md)
 
@@ -658,6 +683,9 @@ Attributes are optional keys by default. Pass `--strict-attributes` to make each
 ### [meta](docs/growthbook_meta.md)
 
 * [`get-version`](docs/growthbook_meta_get-version.md) - Get the GrowthBook server version and build info
+* [`search-docs`](docs/growthbook_meta_search-docs.md) - Search the GrowthBook docs and REST API reference
+* [`get-docs-page`](docs/growthbook_meta_get-docs-page.md) - Read a GrowthBook docs page or REST API operation
+* [`list-confirmations`](docs/growthbook_meta_list-confirmations.md) - List confirmations
 * [`get-confirmation`](docs/growthbook_meta_get-confirmation.md) - Get a confirmation
 
 ### [information-schema-tables](docs/growthbook_information-schema-tables.md)
@@ -736,6 +764,12 @@ Attributes are optional keys by default. Pass `--strict-attributes` to make each
 * [`~~create-v1~~`](docs/growthbook_dashboards_create-v1.md) - Create a single dashboard :warning: **Deprecated**
 * [`list`](docs/growthbook_dashboards_list.md) - Get all dashboards
 * [`create`](docs/growthbook_dashboards_create.md) - Create a single dashboard
+* [`get-draft`](docs/growthbook_dashboards_get-draft.md) - Get a dashboard's draft, or the content a new draft would start from
+* [`update-draft`](docs/growthbook_dashboards_update-draft.md) - Change a draft's title or dashboard-wide controls
+* [`add-draft-block`](docs/growthbook_dashboards_add-draft-block.md) - Add one block to a dashboard's draft
+* [`replace-draft-block`](docs/growthbook_dashboards_replace-draft-block.md) - Replace one block in a dashboard's draft
+* [`remove-draft-block`](docs/growthbook_dashboards_remove-draft-block.md) - Remove one block from a dashboard's draft
+* [`publish-draft`](docs/growthbook_dashboards_publish-draft.md) - Publish a dashboard's draft as its next version
 * [`list-for-experiment`](docs/growthbook_dashboards_list-for-experiment.md) - Get all dashboards for an experiment
 
 ### [contextual-bandit-queries](docs/growthbook_contextual-bandit-queries.md)

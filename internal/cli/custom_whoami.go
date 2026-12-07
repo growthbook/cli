@@ -4,8 +4,8 @@ package cli
 import (
 	"strconv"
 
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/sdk"
 	"github.com/spf13/cobra"
 )
 

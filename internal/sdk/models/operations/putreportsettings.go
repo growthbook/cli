@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
@@ -80,14 +80,6 @@ type PutReportSettingsMetricOverride struct {
 	RegressionAdjustmentOverride *bool                        `json:"regressionAdjustmentOverride,omitzero"`
 	RegressionAdjustmentEnabled  *bool                        `json:"regressionAdjustmentEnabled,omitzero"`
 	RegressionAdjustmentDays     *float64                     `json:"regressionAdjustmentDays,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	WinRisk *float64 `json:"winRisk,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	LoseRisk *float64 `json:"loseRisk,omitzero"`
 }
 
 func (p *PutReportSettingsMetricOverride) GetID() string {
@@ -165,20 +157,6 @@ func (p *PutReportSettingsMetricOverride) GetRegressionAdjustmentDays() *float64
 		return nil
 	}
 	return p.RegressionAdjustmentDays
-}
-
-func (p *PutReportSettingsMetricOverride) GetWinRisk() *float64 {
-	if p == nil {
-		return nil
-	}
-	return p.WinRisk
-}
-
-func (p *PutReportSettingsMetricOverride) GetLoseRisk() *float64 {
-	if p == nil {
-		return nil
-	}
-	return p.LoseRisk
 }
 
 type PutReportSettingsSlice struct {
