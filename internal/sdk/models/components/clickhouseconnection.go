@@ -3,27 +3,28 @@
 package components
 
 import (
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type ClickHouseConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_            string  `const:"clickhouse" json:"type"`
-	URL              string  `json:"url"`
-	Port             int64   `json:"port"`
-	Username         *string `json:"username,omitzero"`
-	Password         string  `json:"password"`
-	Database         string  `json:"database"`
-	MaxExecutionTime *int64  `json:"maxExecutionTime,omitzero"`
-	Ssl              *bool   `json:"ssl,omitzero"`
-	CaCert           *string `json:"caCert,omitzero"`
-	ClientCert       *string `json:"clientCert,omitzero"`
-	ClientKey        *string `json:"clientKey,omitzero"`
-	CaCertPath       *string `json:"caCertPath,omitzero"`
-	ClientCertPath   *string `json:"clientCertPath,omitzero"`
-	ClientKeyPath    *string `json:"clientKeyPath,omitzero"`
+	type_            string                                    `const:"clickhouse" json:"type"`
+	URL              string                                    `json:"url"`
+	Port             int64                                     `json:"port"`
+	Username         optionalnullable.OptionalNullable[string] `json:"username,omitzero"`
+	Password         string                                    `json:"password"`
+	Database         string                                    `json:"database"`
+	MaxExecutionTime optionalnullable.OptionalNullable[int64]  `json:"maxExecutionTime,omitzero"`
+	Ssl              optionalnullable.OptionalNullable[bool]   `json:"ssl,omitzero"`
+	CaCert           optionalnullable.OptionalNullable[string] `json:"caCert,omitzero"`
+	ClientCert       optionalnullable.OptionalNullable[string] `json:"clientCert,omitzero"`
+	ClientKey        optionalnullable.OptionalNullable[string] `json:"clientKey,omitzero"`
+	CaCertPath       optionalnullable.OptionalNullable[string] `json:"caCertPath,omitzero"`
+	ClientCertPath   optionalnullable.OptionalNullable[string] `json:"clientCertPath,omitzero"`
+	ClientKeyPath    optionalnullable.OptionalNullable[string] `json:"clientKeyPath,omitzero"`
 	// The `*Path` fields read PEM files on the GrowthBook server: self-hosted with a single organization only
-	ClientCertChainPath *string `json:"clientCertChainPath,omitzero"`
+	ClientCertChainPath optionalnullable.OptionalNullable[string] `json:"clientCertChainPath,omitzero"`
 }
 
 func (c ClickHouseConnection) MarshalJSON() ([]byte, error) {
@@ -55,7 +56,7 @@ func (c *ClickHouseConnection) GetPort() int64 {
 	return c.Port
 }
 
-func (c *ClickHouseConnection) GetUsername() *string {
+func (c *ClickHouseConnection) GetUsername() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}
@@ -76,63 +77,63 @@ func (c *ClickHouseConnection) GetDatabase() string {
 	return c.Database
 }
 
-func (c *ClickHouseConnection) GetMaxExecutionTime() *int64 {
+func (c *ClickHouseConnection) GetMaxExecutionTime() optionalnullable.OptionalNullable[int64] {
 	if c == nil {
 		return nil
 	}
 	return c.MaxExecutionTime
 }
 
-func (c *ClickHouseConnection) GetSsl() *bool {
+func (c *ClickHouseConnection) GetSsl() optionalnullable.OptionalNullable[bool] {
 	if c == nil {
 		return nil
 	}
 	return c.Ssl
 }
 
-func (c *ClickHouseConnection) GetCaCert() *string {
+func (c *ClickHouseConnection) GetCaCert() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}
 	return c.CaCert
 }
 
-func (c *ClickHouseConnection) GetClientCert() *string {
+func (c *ClickHouseConnection) GetClientCert() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}
 	return c.ClientCert
 }
 
-func (c *ClickHouseConnection) GetClientKey() *string {
+func (c *ClickHouseConnection) GetClientKey() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}
 	return c.ClientKey
 }
 
-func (c *ClickHouseConnection) GetCaCertPath() *string {
+func (c *ClickHouseConnection) GetCaCertPath() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}
 	return c.CaCertPath
 }
 
-func (c *ClickHouseConnection) GetClientCertPath() *string {
+func (c *ClickHouseConnection) GetClientCertPath() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}
 	return c.ClientCertPath
 }
 
-func (c *ClickHouseConnection) GetClientKeyPath() *string {
+func (c *ClickHouseConnection) GetClientKeyPath() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}
 	return c.ClientKeyPath
 }
 
-func (c *ClickHouseConnection) GetClientCertChainPath() *string {
+func (c *ClickHouseConnection) GetClientCertChainPath() optionalnullable.OptionalNullable[string] {
 	if c == nil {
 		return nil
 	}

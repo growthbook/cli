@@ -3,22 +3,23 @@
 package components
 
 import (
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type PostgresConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_         string  `const:"postgres" json:"type"`
-	Host          string  `json:"host"`
-	Port          int64   `json:"port"`
-	Database      string  `json:"database"`
-	User          string  `json:"user"`
-	Password      string  `json:"password"`
-	DefaultSchema *string `json:"defaultSchema,omitzero"`
-	Ssl           *bool   `json:"ssl,omitzero"`
-	CaCert        *string `json:"caCert,omitzero"`
-	ClientCert    *string `json:"clientCert,omitzero"`
-	ClientKey     *string `json:"clientKey,omitzero"`
+	type_         string                                    `const:"postgres" json:"type"`
+	Host          string                                    `json:"host"`
+	Port          int64                                     `json:"port"`
+	Database      string                                    `json:"database"`
+	User          string                                    `json:"user"`
+	Password      string                                    `json:"password"`
+	DefaultSchema optionalnullable.OptionalNullable[string] `json:"defaultSchema,omitzero"`
+	Ssl           optionalnullable.OptionalNullable[bool]   `json:"ssl,omitzero"`
+	CaCert        optionalnullable.OptionalNullable[string] `json:"caCert,omitzero"`
+	ClientCert    optionalnullable.OptionalNullable[string] `json:"clientCert,omitzero"`
+	ClientKey     optionalnullable.OptionalNullable[string] `json:"clientKey,omitzero"`
 }
 
 func (p PostgresConnection) MarshalJSON() ([]byte, error) {
@@ -71,35 +72,35 @@ func (p *PostgresConnection) GetPassword() string {
 	return p.Password
 }
 
-func (p *PostgresConnection) GetDefaultSchema() *string {
+func (p *PostgresConnection) GetDefaultSchema() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.DefaultSchema
 }
 
-func (p *PostgresConnection) GetSsl() *bool {
+func (p *PostgresConnection) GetSsl() optionalnullable.OptionalNullable[bool] {
 	if p == nil {
 		return nil
 	}
 	return p.Ssl
 }
 
-func (p *PostgresConnection) GetCaCert() *string {
+func (p *PostgresConnection) GetCaCert() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.CaCert
 }
 
-func (p *PostgresConnection) GetClientCert() *string {
+func (p *PostgresConnection) GetClientCert() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.ClientCert
 }
 
-func (p *PostgresConnection) GetClientKey() *string {
+func (p *PostgresConnection) GetClientKey() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}

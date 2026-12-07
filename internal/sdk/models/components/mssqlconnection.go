@@ -3,6 +3,7 @@
 package components
 
 import (
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
@@ -38,15 +39,15 @@ func (o *OptionsObj) GetTrustServerCertificate() *bool {
 
 type MssqlConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_          string      `const:"mssql" json:"type"`
-	Server         string      `json:"server"`
-	Port           int64       `json:"port"`
-	Database       string      `json:"database"`
-	User           string      `json:"user"`
-	Password       string      `json:"password"`
-	DefaultSchema  *string     `json:"defaultSchema,omitzero"`
-	RequestTimeout *int64      `json:"requestTimeout,omitzero"`
-	Options        *OptionsObj `json:"options,omitzero"`
+	type_          string                                        `const:"mssql" json:"type"`
+	Server         string                                        `json:"server"`
+	Port           int64                                         `json:"port"`
+	Database       string                                        `json:"database"`
+	User           string                                        `json:"user"`
+	Password       string                                        `json:"password"`
+	DefaultSchema  optionalnullable.OptionalNullable[string]     `json:"defaultSchema,omitzero"`
+	RequestTimeout optionalnullable.OptionalNullable[int64]      `json:"requestTimeout,omitzero"`
+	Options        optionalnullable.OptionalNullable[OptionsObj] `json:"options,omitzero"`
 }
 
 func (m MssqlConnection) MarshalJSON() ([]byte, error) {
@@ -99,21 +100,21 @@ func (m *MssqlConnection) GetPassword() string {
 	return m.Password
 }
 
-func (m *MssqlConnection) GetDefaultSchema() *string {
+func (m *MssqlConnection) GetDefaultSchema() optionalnullable.OptionalNullable[string] {
 	if m == nil {
 		return nil
 	}
 	return m.DefaultSchema
 }
 
-func (m *MssqlConnection) GetRequestTimeout() *int64 {
+func (m *MssqlConnection) GetRequestTimeout() optionalnullable.OptionalNullable[int64] {
 	if m == nil {
 		return nil
 	}
 	return m.RequestTimeout
 }
 
-func (m *MssqlConnection) GetOptions() *OptionsObj {
+func (m *MssqlConnection) GetOptions() optionalnullable.OptionalNullable[OptionsObj] {
 	if m == nil {
 		return nil
 	}

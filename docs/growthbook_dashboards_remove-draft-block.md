@@ -19,7 +19,7 @@ growthbook dashboards remove-draft-block [flags]
 ### Options
 
 ```
-  -b, --block-id string   [required]
+      --block-id string   [required]
   -h, --help              help for remove-draft-block
   -i, --id string         [required]
 ```

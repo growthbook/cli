@@ -5,6 +5,7 @@ package components
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
@@ -36,11 +37,11 @@ func (e *Server) UnmarshalJSON(data []byte) error {
 
 type MixpanelConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_     string  `const:"mixpanel" json:"type"`
-	Username  string  `json:"username"`
-	Secret    string  `json:"secret"`
-	ProjectID string  `json:"projectId"`
-	Server    *Server `json:"server,omitzero"`
+	type_     string                                    `const:"mixpanel" json:"type"`
+	Username  string                                    `json:"username"`
+	Secret    string                                    `json:"secret"`
+	ProjectID string                                    `json:"projectId"`
+	Server    optionalnullable.OptionalNullable[Server] `json:"server,omitzero"`
 }
 
 func (m MixpanelConnection) MarshalJSON() ([]byte, error) {
@@ -79,7 +80,7 @@ func (m *MixpanelConnection) GetProjectID() string {
 	return m.ProjectID
 }
 
-func (m *MixpanelConnection) GetServer() *Server {
+func (m *MixpanelConnection) GetServer() optionalnullable.OptionalNullable[Server] {
 	if m == nil {
 		return nil
 	}

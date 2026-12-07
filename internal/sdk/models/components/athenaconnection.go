@@ -5,10 +5,10 @@ package components
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
-// AthenaConnectionAuthType - `auto` uses the server's own credentials: self-hosted only
 type AthenaConnectionAuthType string
 
 const (
@@ -42,19 +42,19 @@ type AthenaConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"athena" json:"type"`
 	// `auto` uses the server's own credentials: self-hosted only
-	AuthType                   *AthenaConnectionAuthType `json:"authType,omitzero"`
-	AccessKeyID                *string                   `json:"accessKeyId,omitzero"`
-	SecretAccessKey            *string                   `json:"secretAccessKey,omitzero"`
-	AssumeRoleARN              *string                   `json:"assumeRoleARN,omitzero"`
-	RoleSessionName            *string                   `json:"roleSessionName,omitzero"`
-	DurationSeconds            *int64                    `json:"durationSeconds,omitzero"`
-	ExternalID                 *string                   `json:"externalId,omitzero"`
-	Region                     string                    `json:"region"`
-	Database                   *string                   `json:"database,omitzero"`
-	BucketURI                  string                    `json:"bucketUri"`
-	WorkGroup                  *string                   `json:"workGroup,omitzero"`
-	Catalog                    *string                   `json:"catalog,omitzero"`
-	ResultReuseMaxAgeInMinutes *string                   `json:"resultReuseMaxAgeInMinutes,omitzero"`
+	AuthType                   optionalnullable.OptionalNullable[AthenaConnectionAuthType] `json:"authType,omitzero"`
+	AccessKeyID                optionalnullable.OptionalNullable[string]                   `json:"accessKeyId,omitzero"`
+	SecretAccessKey            optionalnullable.OptionalNullable[string]                   `json:"secretAccessKey,omitzero"`
+	AssumeRoleARN              optionalnullable.OptionalNullable[string]                   `json:"assumeRoleARN,omitzero"`
+	RoleSessionName            optionalnullable.OptionalNullable[string]                   `json:"roleSessionName,omitzero"`
+	DurationSeconds            optionalnullable.OptionalNullable[int64]                    `json:"durationSeconds,omitzero"`
+	ExternalID                 optionalnullable.OptionalNullable[string]                   `json:"externalId,omitzero"`
+	Region                     string                                                      `json:"region"`
+	Database                   optionalnullable.OptionalNullable[string]                   `json:"database,omitzero"`
+	BucketURI                  string                                                      `json:"bucketUri"`
+	WorkGroup                  optionalnullable.OptionalNullable[string]                   `json:"workGroup,omitzero"`
+	Catalog                    optionalnullable.OptionalNullable[string]                   `json:"catalog,omitzero"`
+	ResultReuseMaxAgeInMinutes optionalnullable.OptionalNullable[string]                   `json:"resultReuseMaxAgeInMinutes,omitzero"`
 }
 
 func (a AthenaConnection) MarshalJSON() ([]byte, error) {
@@ -72,49 +72,49 @@ func (a *AthenaConnection) GetType() string {
 	return "athena"
 }
 
-func (a *AthenaConnection) GetAuthType() *AthenaConnectionAuthType {
+func (a *AthenaConnection) GetAuthType() optionalnullable.OptionalNullable[AthenaConnectionAuthType] {
 	if a == nil {
 		return nil
 	}
 	return a.AuthType
 }
 
-func (a *AthenaConnection) GetAccessKeyID() *string {
+func (a *AthenaConnection) GetAccessKeyID() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.AccessKeyID
 }
 
-func (a *AthenaConnection) GetSecretAccessKey() *string {
+func (a *AthenaConnection) GetSecretAccessKey() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.SecretAccessKey
 }
 
-func (a *AthenaConnection) GetAssumeRoleARN() *string {
+func (a *AthenaConnection) GetAssumeRoleARN() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.AssumeRoleARN
 }
 
-func (a *AthenaConnection) GetRoleSessionName() *string {
+func (a *AthenaConnection) GetRoleSessionName() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.RoleSessionName
 }
 
-func (a *AthenaConnection) GetDurationSeconds() *int64 {
+func (a *AthenaConnection) GetDurationSeconds() optionalnullable.OptionalNullable[int64] {
 	if a == nil {
 		return nil
 	}
 	return a.DurationSeconds
 }
 
-func (a *AthenaConnection) GetExternalID() *string {
+func (a *AthenaConnection) GetExternalID() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
@@ -128,7 +128,7 @@ func (a *AthenaConnection) GetRegion() string {
 	return a.Region
 }
 
-func (a *AthenaConnection) GetDatabase() *string {
+func (a *AthenaConnection) GetDatabase() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
@@ -142,21 +142,21 @@ func (a *AthenaConnection) GetBucketURI() string {
 	return a.BucketURI
 }
 
-func (a *AthenaConnection) GetWorkGroup() *string {
+func (a *AthenaConnection) GetWorkGroup() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.WorkGroup
 }
 
-func (a *AthenaConnection) GetCatalog() *string {
+func (a *AthenaConnection) GetCatalog() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.Catalog
 }
 
-func (a *AthenaConnection) GetResultReuseMaxAgeInMinutes() *string {
+func (a *AthenaConnection) GetResultReuseMaxAgeInMinutes() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}

@@ -547,7 +547,7 @@ func (s *DataSources) GetDataSource(ctx context.Context, request operations.GetD
 }
 
 // UpdateDataSource - Update a data source
-// Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`). Connection settings are changed in the app.
+// Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`).
 func (s *DataSources) UpdateDataSource(ctx context.Context, request operations.UpdateDataSourceRequest, opts ...operations.Option) (*operations.UpdateDataSourceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

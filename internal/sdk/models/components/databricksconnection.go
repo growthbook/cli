@@ -5,6 +5,7 @@ package components
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
@@ -39,15 +40,15 @@ type DatabricksConnection struct {
 	type_    string                       `const:"databricks" json:"type"`
 	AuthType DatabricksConnectionAuthType `json:"authType"`
 	// For pat
-	Token *string `json:"token,omitzero"`
+	Token optionalnullable.OptionalNullable[string] `json:"token,omitzero"`
 	// For oauth-m2m
-	OauthClientID *string `json:"oauthClientId,omitzero"`
+	OauthClientID optionalnullable.OptionalNullable[string] `json:"oauthClientId,omitzero"`
 	// For oauth-m2m
-	OauthClientSecret *string `json:"oauthClientSecret,omitzero"`
-	Host              string  `json:"host"`
-	Port              int64   `json:"port"`
-	Path              string  `json:"path"`
-	Catalog           string  `json:"catalog"`
+	OauthClientSecret optionalnullable.OptionalNullable[string] `json:"oauthClientSecret,omitzero"`
+	Host              string                                    `json:"host"`
+	Port              int64                                     `json:"port"`
+	Path              string                                    `json:"path"`
+	Catalog           string                                    `json:"catalog"`
 }
 
 func (d DatabricksConnection) MarshalJSON() ([]byte, error) {
@@ -72,21 +73,21 @@ func (d *DatabricksConnection) GetAuthType() DatabricksConnectionAuthType {
 	return d.AuthType
 }
 
-func (d *DatabricksConnection) GetToken() *string {
+func (d *DatabricksConnection) GetToken() optionalnullable.OptionalNullable[string] {
 	if d == nil {
 		return nil
 	}
 	return d.Token
 }
 
-func (d *DatabricksConnection) GetOauthClientID() *string {
+func (d *DatabricksConnection) GetOauthClientID() optionalnullable.OptionalNullable[string] {
 	if d == nil {
 		return nil
 	}
 	return d.OauthClientID
 }
 
-func (d *DatabricksConnection) GetOauthClientSecret() *string {
+func (d *DatabricksConnection) GetOauthClientSecret() optionalnullable.OptionalNullable[string] {
 	if d == nil {
 		return nil
 	}

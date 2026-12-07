@@ -5,6 +5,7 @@ package components
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
@@ -68,31 +69,31 @@ func (e *PrestoConnectionAuthType) UnmarshalJSON(data []byte) error {
 
 type PrestoConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_    string                    `const:"presto" json:"type"`
-	Engine   PrestoConnectionEngine    `json:"engine"`
-	AuthType *PrestoConnectionAuthType `json:"authType,omitzero"`
-	Host     string                    `json:"host"`
-	Port     int64                     `json:"port"`
+	type_    string                                                      `const:"presto" json:"type"`
+	Engine   PrestoConnectionEngine                                      `json:"engine"`
+	AuthType optionalnullable.OptionalNullable[PrestoConnectionAuthType] `json:"authType,omitzero"`
+	Host     string                                                      `json:"host"`
+	Port     int64                                                       `json:"port"`
 	// Presto only
-	User *string `json:"user,omitzero"`
+	User optionalnullable.OptionalNullable[string] `json:"user,omitzero"`
 	// Trino only
-	TrinoUser *string `json:"trinoUser,omitzero"`
+	TrinoUser optionalnullable.OptionalNullable[string] `json:"trinoUser,omitzero"`
 	// For basicAuth
-	Username *string `json:"username,omitzero"`
+	Username optionalnullable.OptionalNullable[string] `json:"username,omitzero"`
 	// For basicAuth
-	Password                 *string `json:"password,omitzero"`
-	CustomAuth               *string `json:"customAuth,omitzero"`
-	KerberosServicePrincipal *string `json:"kerberosServicePrincipal,omitzero"`
-	KerberosClientPrincipal  *string `json:"kerberosClientPrincipal,omitzero"`
-	KerberosUser             *string `json:"kerberosUser,omitzero"`
-	Source                   *string `json:"source,omitzero"`
-	Catalog                  string  `json:"catalog"`
-	Schema                   string  `json:"schema"`
-	RequestTimeout           *int64  `json:"requestTimeout,omitzero"`
-	Ssl                      *bool   `json:"ssl,omitzero"`
-	CaCert                   *string `json:"caCert,omitzero"`
-	ClientCert               *string `json:"clientCert,omitzero"`
-	ClientKey                *string `json:"clientKey,omitzero"`
+	Password                 optionalnullable.OptionalNullable[string] `json:"password,omitzero"`
+	CustomAuth               optionalnullable.OptionalNullable[string] `json:"customAuth,omitzero"`
+	KerberosServicePrincipal optionalnullable.OptionalNullable[string] `json:"kerberosServicePrincipal,omitzero"`
+	KerberosClientPrincipal  optionalnullable.OptionalNullable[string] `json:"kerberosClientPrincipal,omitzero"`
+	KerberosUser             optionalnullable.OptionalNullable[string] `json:"kerberosUser,omitzero"`
+	Source                   optionalnullable.OptionalNullable[string] `json:"source,omitzero"`
+	Catalog                  string                                    `json:"catalog"`
+	Schema                   string                                    `json:"schema"`
+	RequestTimeout           optionalnullable.OptionalNullable[int64]  `json:"requestTimeout,omitzero"`
+	Ssl                      optionalnullable.OptionalNullable[bool]   `json:"ssl,omitzero"`
+	CaCert                   optionalnullable.OptionalNullable[string] `json:"caCert,omitzero"`
+	ClientCert               optionalnullable.OptionalNullable[string] `json:"clientCert,omitzero"`
+	ClientKey                optionalnullable.OptionalNullable[string] `json:"clientKey,omitzero"`
 }
 
 func (p PrestoConnection) MarshalJSON() ([]byte, error) {
@@ -117,7 +118,7 @@ func (p *PrestoConnection) GetEngine() PrestoConnectionEngine {
 	return p.Engine
 }
 
-func (p *PrestoConnection) GetAuthType() *PrestoConnectionAuthType {
+func (p *PrestoConnection) GetAuthType() optionalnullable.OptionalNullable[PrestoConnectionAuthType] {
 	if p == nil {
 		return nil
 	}
@@ -138,63 +139,63 @@ func (p *PrestoConnection) GetPort() int64 {
 	return p.Port
 }
 
-func (p *PrestoConnection) GetUser() *string {
+func (p *PrestoConnection) GetUser() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.User
 }
 
-func (p *PrestoConnection) GetTrinoUser() *string {
+func (p *PrestoConnection) GetTrinoUser() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.TrinoUser
 }
 
-func (p *PrestoConnection) GetUsername() *string {
+func (p *PrestoConnection) GetUsername() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.Username
 }
 
-func (p *PrestoConnection) GetPassword() *string {
+func (p *PrestoConnection) GetPassword() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.Password
 }
 
-func (p *PrestoConnection) GetCustomAuth() *string {
+func (p *PrestoConnection) GetCustomAuth() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.CustomAuth
 }
 
-func (p *PrestoConnection) GetKerberosServicePrincipal() *string {
+func (p *PrestoConnection) GetKerberosServicePrincipal() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.KerberosServicePrincipal
 }
 
-func (p *PrestoConnection) GetKerberosClientPrincipal() *string {
+func (p *PrestoConnection) GetKerberosClientPrincipal() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.KerberosClientPrincipal
 }
 
-func (p *PrestoConnection) GetKerberosUser() *string {
+func (p *PrestoConnection) GetKerberosUser() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.KerberosUser
 }
 
-func (p *PrestoConnection) GetSource() *string {
+func (p *PrestoConnection) GetSource() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
@@ -215,35 +216,35 @@ func (p *PrestoConnection) GetSchema() string {
 	return p.Schema
 }
 
-func (p *PrestoConnection) GetRequestTimeout() *int64 {
+func (p *PrestoConnection) GetRequestTimeout() optionalnullable.OptionalNullable[int64] {
 	if p == nil {
 		return nil
 	}
 	return p.RequestTimeout
 }
 
-func (p *PrestoConnection) GetSsl() *bool {
+func (p *PrestoConnection) GetSsl() optionalnullable.OptionalNullable[bool] {
 	if p == nil {
 		return nil
 	}
 	return p.Ssl
 }
 
-func (p *PrestoConnection) GetCaCert() *string {
+func (p *PrestoConnection) GetCaCert() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.CaCert
 }
 
-func (p *PrestoConnection) GetClientCert() *string {
+func (p *PrestoConnection) GetClientCert() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}
 	return p.ClientCert
 }
 
-func (p *PrestoConnection) GetClientKey() *string {
+func (p *PrestoConnection) GetClientKey() optionalnullable.OptionalNullable[string] {
 	if p == nil {
 		return nil
 	}

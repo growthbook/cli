@@ -3,22 +3,23 @@
 package components
 
 import (
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type RedshiftConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_         string  `const:"redshift" json:"type"`
-	Host          string  `json:"host"`
-	Port          int64   `json:"port"`
-	Database      string  `json:"database"`
-	User          string  `json:"user"`
-	Password      string  `json:"password"`
-	DefaultSchema *string `json:"defaultSchema,omitzero"`
-	Ssl           *bool   `json:"ssl,omitzero"`
-	CaCert        *string `json:"caCert,omitzero"`
-	ClientCert    *string `json:"clientCert,omitzero"`
-	ClientKey     *string `json:"clientKey,omitzero"`
+	type_         string                                    `const:"redshift" json:"type"`
+	Host          string                                    `json:"host"`
+	Port          int64                                     `json:"port"`
+	Database      string                                    `json:"database"`
+	User          string                                    `json:"user"`
+	Password      string                                    `json:"password"`
+	DefaultSchema optionalnullable.OptionalNullable[string] `json:"defaultSchema,omitzero"`
+	Ssl           optionalnullable.OptionalNullable[bool]   `json:"ssl,omitzero"`
+	CaCert        optionalnullable.OptionalNullable[string] `json:"caCert,omitzero"`
+	ClientCert    optionalnullable.OptionalNullable[string] `json:"clientCert,omitzero"`
+	ClientKey     optionalnullable.OptionalNullable[string] `json:"clientKey,omitzero"`
 }
 
 func (r RedshiftConnection) MarshalJSON() ([]byte, error) {
@@ -71,35 +72,35 @@ func (r *RedshiftConnection) GetPassword() string {
 	return r.Password
 }
 
-func (r *RedshiftConnection) GetDefaultSchema() *string {
+func (r *RedshiftConnection) GetDefaultSchema() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}
 	return r.DefaultSchema
 }
 
-func (r *RedshiftConnection) GetSsl() *bool {
+func (r *RedshiftConnection) GetSsl() optionalnullable.OptionalNullable[bool] {
 	if r == nil {
 		return nil
 	}
 	return r.Ssl
 }
 
-func (r *RedshiftConnection) GetCaCert() *string {
+func (r *RedshiftConnection) GetCaCert() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}
 	return r.CaCert
 }
 
-func (r *RedshiftConnection) GetClientCert() *string {
+func (r *RedshiftConnection) GetClientCert() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}
 	return r.ClientCert
 }
 
-func (r *RedshiftConnection) GetClientKey() *string {
+func (r *RedshiftConnection) GetClientKey() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}
