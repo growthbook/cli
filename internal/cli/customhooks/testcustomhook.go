@@ -4,21 +4,21 @@ package customhooks
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
 var testCustomHookCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "function-body", FieldPath: "FunctionBody", Kind: flagutil.FlagKindString, Required: true, Description: "JavaScript function body to execute in the sandbox [required]"},
-	{FlagName: "function-args", FieldPath: "FunctionArgs", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"functionArgs,omitempty"`, Description: "Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`)"},
+	{FlagName: "function-args", FieldPath: "FunctionArgs", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"functionArgs,omitempty"`, Description: "Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`, `sdkConnection`, `sdkWebhooks`)"},
 	{FlagName: "original-function-args", FieldPath: "OriginalFunctionArgs", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"originalFunctionArgs,omitempty"`, Description: "State before the change. When supplied, the hook also runs against it and Incremental Changes Only suppression is applied to the result."},
-	{FlagName: "entity-type", FieldPath: "EntityType", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"feature", "config", "experiment"}, Description: "options: feature, config, experiment"},
+	{FlagName: "entity-type", FieldPath: "EntityType", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"feature", "config", "experiment", "sdkConnection"}, Description: "options: feature, config, experiment, sdkConnection"},
 	{FlagName: "entity-id", FieldPath: "EntityID", Kind: flagutil.FlagKindString, Optional: true, Description: "string value"},
 }
 

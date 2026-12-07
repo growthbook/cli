@@ -4,13 +4,13 @@ package configrevisions
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -21,6 +21,7 @@ var setValueCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "revision-comment", FieldPath: "Body.RevisionComment", Kind: flagutil.FlagKindString, Optional: true, Description: "Markdown. What changed and why, for reviewers. Only used when `version` is \"new\"; ignored for existing drafts."},
 	{FlagName: "value", FieldPath: "Body.Value", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"value,omitempty"`, Description: "This config's own value as a JSON object — a targeted patch deep-merged onto the resolved parent value."},
 	{FlagName: "infer-schema-if-missing", FieldPath: "Body.InferSchemaIfMissing", Kind: flagutil.FlagKindBool, Optional: true, Description: "When the config has no schema yet, infer one from the supplied `value` and stage it on the same draft."},
+	{FlagName: "infer-undeclared-fields", FieldPath: "Body.InferUndeclaredFields", Kind: flagutil.FlagKindBool, Optional: true, Description: "Add an optional schema field, inferred from its value, for each top-level key in `value` that the Config's effective schema doesn't declare, staged on the same draft. Existing fields are never changed, and keys holding a `@const:`/`@config:` reference are skipped. Each added field is listed in `warnings` with code `inferred-field`. When `inferSchemaIfMissing` infers a whole schema, that takes precedence."},
 	{FlagName: "ignore-warnings", FieldPath: "Body.IgnoreWarnings", Kind: flagutil.FlagKindBool, Optional: true, Description: "Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, and references affected by an archive. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it."},
 	{FlagName: "skip-schema-validation", FieldPath: "Body.SkipSchemaValidation", Kind: flagutil.FlagKindBool, Optional: true, Description: "Set to true to publish despite schema validation errors, failed invariants, or schema changes that invalidate dependent resources. This does not bypass a rejected Custom Hook; use `skipHooks` for that. The caller must have Bypass draft approvals access for Feature Flags, Configs, and Constants in every Project. Otherwise, this field is ignored. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it."},
 	{FlagName: "skip-hooks", FieldPath: "Body.SkipHooks", Kind: flagutil.FlagKindBool, Optional: true, Description: "Set to true to publish despite a Custom Hook rejection. This does not bypass schema validation; use `skipSchemaValidation` for that. The caller must have Bypass draft approvals access for Feature Flags, Configs, and Constants in every Project. Otherwise, this field is ignored. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it."},
@@ -31,7 +32,7 @@ func initSetValueCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "set-value",
 		Short:   "Update the value of a config draft revision",
-		Long:    "Stages a new `value` (this config's own JSON object) on the draft. Pass `version: \"new\"` to auto-create a draft. A `@config:` inheritance entry in the value is rejected — express lineage via the `parent`/`extends` metadata fields instead. Configs are environment-agnostic: there is no per-environment override (use a Constant for that).\n\nInheritance is a deep (targeted) patch: this value is merged onto the resolved parent recursively, key by key — restate only the leaves you want to change and the rest are inherited. Arrays and scalars replace wholesale, `null` is a value (it does not delete a key), and a value composed from a constant via `$extends` is applied whole.\n\nSet `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.",
+		Long:    "Stages a new `value` (this config's own JSON object) on the draft. Pass `version: \"new\"` to auto-create a draft. A `@config:` inheritance entry in the value is rejected — express lineage via the `parent`/`extends` metadata fields instead. Configs are environment-agnostic: there is no per-environment override (use a Constant for that).\n\nInheritance is a deep (targeted) patch: this value is merged onto the resolved parent recursively, key by key — restate only the leaves you want to change and the rest are inherited. Arrays and scalars replace wholesale, `null` is a value (it does not delete a key), and a value composed from a constant via `$extends` is applied whole.\n\nSet `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
 		Example: "  growthbook config-revisions set-value --key <key> --version-param <value>",
 		RunE:    runSetValueCmd,
 		Aliases: []string{"sv"},

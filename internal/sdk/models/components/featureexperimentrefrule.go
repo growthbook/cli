@@ -3,7 +3,7 @@
 package components
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 // FeatureExperimentRefRuleScheduleType - UI hint for which scheduling mode is active:
@@ -154,7 +154,9 @@ type FeatureExperimentRefRule struct {
 	Condition   *string `json:"condition,omitzero"`
 	ID          string  `json:"id"`
 	Enabled     bool    `json:"enabled"`
-	// Simple time-based on/off schedule for this rule
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules []ScheduleRule `json:"scheduleRules,omitzero"`
 	// UI hint for which scheduling mode is active:
 	// - `none` – no schedule

@@ -4,28 +4,29 @@ package eventwebhooks
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
 var createCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "events", FieldPath: "Events", Kind: flagutil.FlagKindStringArray, Required: true, Description: "[required]"},
+	{FlagName: "events", FieldPath: "Events", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "Event names or wildcards such as \"feature.*\", or \"*\" for every event. Required, except a `datadog` webhook defaults to \"*\" and sends only the events it supports."},
 	{FlagName: "projects", FieldPath: "Projects", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "list of values"},
 	{FlagName: "tags", FieldPath: "Tags", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "list of values"},
 	{FlagName: "environments", FieldPath: "Environments", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "list of values"},
-	{FlagName: "url", Shorthand: "u", FieldPath: "URL", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
+	{FlagName: "url", Shorthand: "u", FieldPath: "URL", Kind: flagutil.FlagKindString, Required: true, Description: "Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`. [required]"},
 	{FlagName: "name", Shorthand: "n", FieldPath: "Name", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
 	{FlagName: "enabled", FieldPath: "Enabled", Kind: flagutil.FlagKindBool, Required: true, Description: "[required]"},
-	{FlagName: "payload-type", FieldPath: "PayloadType", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"raw", "json", "slack", "discord"}, Description: "options: raw, json, slack, discord [required]"},
+	{FlagName: "payload-type", FieldPath: "PayloadType", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"raw", "json", "slack", "discord", "datadog"}, Description: "options: raw, json, slack, discord, datadog [required]"},
 	{FlagName: "method", Shorthand: "m", FieldPath: "Method", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"POST", "PUT", "PATCH"}, Description: "options: POST, PUT, PATCH"},
 	{FlagName: "headers", FieldPath: "Headers", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"headers,omitempty"`, Description: "value"},
 	{FlagName: "timeout-seconds", FieldPath: "TimeoutSeconds", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"timeoutSeconds,omitempty"`, Description: "Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default."},
+	{FlagName: "datadog", FieldPath: "Datadog", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"datadog,omitempty"`, Description: "JSON object"},
 }
 
 // initCreateCmd initializes the create command.
@@ -33,8 +34,8 @@ func initCreateCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "create",
 		Short:   "Create an event webhook",
-		Long:    "The URL and header values can reference webhook secrets as `{ { KEY } }`, which are filled in at send time.",
-		Example: "  growthbook event-webhooks create --events '[\"<value 1>\"]' --url https://ajar-hippodrome.org --name <value> --enabled false --payload-type slack",
+		Long:    "The URL and header values can reference webhook secrets as `{ { KEY } }`, which are filled in at send time. A `datadog` webhook must use `POST` and send its API key in a `DD-API-KEY` header; see [Send changes to Datadog](https://docs.growthbook.io/integrations/datadog#send-changes-to-datadog).",
+		Example: "  growthbook event-webhooks create --url https://ajar-hippodrome.org --name <value> --enabled false --payload-type slack",
 		RunE:    runCreateCmd,
 	}
 	flagutil.RegisterFlags(cmd, createCmdMeta)

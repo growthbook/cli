@@ -7,7 +7,7 @@ package cli
 import (
 	"fmt"
 
-	"github.com/growthbook/cli/v4/internal/customcfg"
+	"github.com/growthbook/cli/v5/internal/customcfg"
 	"github.com/spf13/cobra"
 )
 

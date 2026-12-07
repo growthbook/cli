@@ -4,13 +4,13 @@ package dashboards
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -32,6 +32,7 @@ var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "global-controls", Shorthand: "g", FieldPath: "GlobalControls", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"globalControls,omitempty"`, Description: "JSON object"},
 	{FlagName: "comparison", Shorthand: "c", FieldPath: "Comparison", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"comparison,omitempty"`, Description: "Dashboard-wide compare-to-previous-period. Takes precedence over any per-block comparison."},
 	{FlagName: "blocks", Shorthand: "b", FieldPath: "Blocks", Kind: flagutil.FlagKindJSON, Required: true, Annotations: `json:"blocks"`, Description: "[required]"},
+	{FlagName: "is-draft", Shorthand: "i", FieldPath: "IsDraft", Kind: flagutil.FlagKindBool, Optional: true, Description: "Create the dashboard unpublished: only its owner can see it until its draft is published with POST /v2/dashboards/{id}/draft/publish. Send `blocks: []` and add blocks to the draft one at a time."},
 	{FlagName: "owner", FieldPath: "Owner", Kind: flagutil.FlagKindString, Optional: true, Description: "The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. Optional when authenticating with a Personal Access Token (PAT): when omitted, the owner defaults to the PAT's user. Required when authenticating with an organization secret API key (which has no associated user): omitting it fails with a 400. A private dashboard created with an organization secret API key can only be retrieved or updated using its owner's Personal Access Token (PAT)."},
 }
 

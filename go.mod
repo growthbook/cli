@@ -1,4 +1,4 @@
-module github.com/growthbook/cli/v4
+module github.com/growthbook/cli/v5
 
 go 1.25.10
 

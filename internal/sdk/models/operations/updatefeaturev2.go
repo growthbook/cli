@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
@@ -254,8 +254,11 @@ type UpdateFeatureV2RuleSafeRollout struct {
 	// Read-only; ignored on write. Accepted so a GET response can be posted back unchanged.
 	RampScheduleID any `json:"rampScheduleId,omitzero"`
 	// Read-only; ignored on write. Accepted so a GET response can be posted back unchanged.
-	ScheduleType   any                            `json:"scheduleType,omitzero"`
-	Prerequisites  []UpdateFeatureV2Prerequisite4 `json:"prerequisites,omitzero"`
+	ScheduleType  any                            `json:"scheduleType,omitzero"`
+	Prerequisites []UpdateFeatureV2Prerequisite4 `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules  []UpdateFeatureV2ScheduleRule4 `json:"scheduleRules,omitzero"`
 	ControlValue   string                         `json:"controlValue"`
 	VariationValue string                         `json:"variationValue"`
@@ -701,6 +704,9 @@ type UpdateFeatureV2RuleExperimentRef struct {
 	// Read-only; ignored on write. Accepted so a GET response can be posted back unchanged.
 	ScheduleType  any                            `json:"scheduleType,omitzero"`
 	Prerequisites []UpdateFeatureV2Prerequisite3 `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules []UpdateFeatureV2ScheduleRule3 `json:"scheduleRules,omitzero"`
 	Variations    []UpdateFeatureV2Variation     `json:"variations"`
 	ExperimentID  string                         `json:"experimentId"`
@@ -1068,6 +1074,9 @@ type UpdateFeatureV2RuleRollout struct {
 	// Read-only; ignored on write. Accepted so a GET response can be posted back unchanged.
 	ScheduleType  any                            `json:"scheduleType,omitzero"`
 	Prerequisites []UpdateFeatureV2Prerequisite2 `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules []UpdateFeatureV2ScheduleRule2 `json:"scheduleRules,omitzero"`
 	ID            *string                        `json:"id,omitzero"`
 	Enabled       *bool                          `json:"enabled,omitzero"`
@@ -1482,6 +1491,9 @@ type UpdateFeatureV2RuleForce struct {
 	// Read-only; ignored on write. Accepted so a GET response can be posted back unchanged.
 	ScheduleType  any                            `json:"scheduleType,omitzero"`
 	Prerequisites []UpdateFeatureV2Prerequisite1 `json:"prerequisites,omitzero"`
+	// Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ScheduleRules []UpdateFeatureV2ScheduleRule1 `json:"scheduleRules,omitzero"`
 	ID            *string                        `json:"id,omitzero"`
 	Enabled       *bool                          `json:"enabled,omitzero"`

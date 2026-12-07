@@ -5,9 +5,9 @@ package operations
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 // DefaultManagedBy - Fallback `managedBy` for Fact Tables and Fact Metrics that omit the field. Defaults to `"api"`; the dbt sync sends `"dbt"`. Filters inherit `"api"` only when the parent Fact Table is api-managed.
@@ -1837,14 +1837,6 @@ type FactMetricData struct {
 	PriorSettings *PostBulkImportFactsPriorSettings `json:"priorSettings,omitzero"`
 	// Controls the regression adjustment (CUPED) settings for the metric
 	RegressionAdjustmentSettings *PostBulkImportFactsRegressionAdjustmentSettings `json:"regressionAdjustmentSettings,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	RiskThresholdSuccess *float64 `json:"riskThresholdSuccess,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	RiskThresholdDanger *float64 `json:"riskThresholdDanger,omitzero"`
 	// If true and the metric is a ratio or dailyParticipation metric, variation means will be displayed as a percentage. Defaults to true for dailyParticipation metrics and false for ratio metrics.
 	DisplayAsPercentage *bool `json:"displayAsPercentage,omitzero"`
 	// Minimum percent change to consider uplift significant, as a proportion (e.g. put 0.005 for 0.5%)
@@ -1992,20 +1984,6 @@ func (f *FactMetricData) GetRegressionAdjustmentSettings() *PostBulkImportFactsR
 		return nil
 	}
 	return f.RegressionAdjustmentSettings
-}
-
-func (f *FactMetricData) GetRiskThresholdSuccess() *float64 {
-	if f == nil {
-		return nil
-	}
-	return f.RiskThresholdSuccess
-}
-
-func (f *FactMetricData) GetRiskThresholdDanger() *float64 {
-	if f == nil {
-		return nil
-	}
-	return f.RiskThresholdDanger
 }
 
 func (f *FactMetricData) GetDisplayAsPercentage() *bool {

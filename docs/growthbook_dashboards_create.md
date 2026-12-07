@@ -27,6 +27,7 @@ growthbook dashboards create [flags]
       --experiment-id string                The parent experiment for an Experiment Dashboard, or undefined for a general dashboard
   -g, --global-controls string              JSON object
   -h, --help                                help for create
+  -i, --is-draft blocks: []                 Create the dashboard unpublished: only its owner can see it until its draft is published with POST /v2/dashboards/{id}/draft/publish. Send blocks: [] and add blocks to the draft one at a time.
       --owner string                        The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. Optional when authenticating with a Personal Access Token (PAT): when omitted, the owner defaults to the PAT's user. Required when authenticating with an organization secret API key (which has no associated user): omitting it fails with a 400. A private dashboard created with an organization secret API key can only be retrieved or updated using its owner's Personal Access Token (PAT).
   -p, --projects stringArray                General Dashboards only, Experiment Dashboards use the experiment's projects
   -s, --share-level string                  General Dashboards only. Dashboards that are "published" are viewable by organization members with appropriate permissions (options: published, private) [required]

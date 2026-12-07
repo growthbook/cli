@@ -3,8 +3,8 @@
 package components
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
@@ -394,9 +394,9 @@ type ContextualBandit struct {
 	Name        string    `json:"name"`
 	Description *string   `json:"description,omitzero"`
 	Project     *string   `json:"project,omitzero"`
-	// The userId of the owner (or raw owner name/email for legacy records)
+	// The userId of the owner (or raw owner name/email for legacy records). An owner set by email comes back here as its userId; compare against `ownerEmail` instead.
 	Owner string `json:"owner"`
-	// The email address of the owner, when the owner can be resolved to a known user.
+	// The email address of the owner, when the owner can be resolved to a known user. Matches an `owner` that was sent as an email address.
 	OwnerEmail              *string                                                 `json:"ownerEmail,omitzero"`
 	Tags                    []string                                                `json:"tags"`
 	Archived                bool                                                    `json:"archived"`

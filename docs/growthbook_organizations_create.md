@@ -1,10 +1,10 @@
 ## growthbook organizations create
 
-Create a single organization (only for super admins on multi-org Enterprise Plan only)
+Create a single organization (requires a super admin token on a multi-org Enterprise Plan)
 
 ### Synopsis
 
-Create a single organization (only for super admins on multi-org Enterprise Plan only)
+Create a single organization (requires a super admin token on a multi-org Enterprise Plan)
 
 ```
 growthbook organizations create [flags]
@@ -23,6 +23,7 @@ growthbook organizations create [flags]
   -e, --external-id string   An optional identifier that you use within your company for the organization
   -h, --help                 help for create
   -n, --name string          The name of the organization [required]
+      --owner-email string   Email of an existing user to make the organization's first admin. Required with a super admin token
 ```
 
 ### Options inherited from parent commands

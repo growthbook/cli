@@ -4,13 +4,13 @@ package experiments
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -25,7 +25,6 @@ var updateExperimentCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "bypass-duplicate-key-check", FieldPath: "Body.BypassDuplicateKeyCheck", Kind: flagutil.FlagKindBool, Optional: true, Description: "If true, allow updating the tracking key even if another experiment with the same tracking key already exist. This is ignored if the organization requires unique tracking keys as a rule. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it."},
 	{FlagName: "name", Shorthand: "n", FieldPath: "Body.Name", Kind: flagutil.FlagKindString, Optional: true, Description: "Short display name (e.g. `Express checkout button`). Put reasoning in `hypothesis` and context in `description`."},
 	{FlagName: "type", FieldPath: "Body.Type", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"standard", "multi-armed-bandit"}, Description: "options: standard, multi-armed-bandit"},
-	{FlagName: "bypass-approval", FieldPath: "Body.BypassApproval", Kind: flagutil.FlagKindBool, Optional: true, Description: "Deprecated and ignored. Approval is bypassed automatically when the caller has Bypass draft approvals access for this resource or when the organization enables the REST API approval bypass. Otherwise, the revision must be approved before it can be published."},
 	{FlagName: "project", FieldPath: "Body.Project", Kind: flagutil.FlagKindString, Optional: true, Description: "Project ID which the experiment belongs to"},
 	{FlagName: "hypothesis", FieldPath: "Body.Hypothesis", Kind: flagutil.FlagKindString, Optional: true, Description: "Markdown. If we change X, metric Y will move because Z."},
 	{FlagName: "description", FieldPath: "Body.Description", Kind: flagutil.FlagKindString, Optional: true, Description: "Markdown. Put context here, not in the name."},

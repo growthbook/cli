@@ -1,10 +1,10 @@
 ## growthbook organizations update
 
-Edit a single organization (only for super admins on multi-org Enterprise Plan only)
+Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)
 
 ### Synopsis
 
-Edit a single organization (only for super admins on multi-org Enterprise Plan only)
+Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)
 
 ```
 growthbook organizations update [flags]

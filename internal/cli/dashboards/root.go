@@ -3,7 +3,7 @@
 package dashboards
 
 import (
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
@@ -41,6 +41,30 @@ func InitDashboardsRoot(parent *cobra.Command) error {
 	}
 
 	if err := initCreateCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initGetDraftCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initUpdateDraftCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initAddDraftBlockCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initReplaceDraftBlockCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initRemoveDraftBlockCmd(DashboardsCmd); err != nil {
+		return err
+	}
+
+	if err := initPublishDraftCmd(DashboardsCmd); err != nil {
 		return err
 	}
 

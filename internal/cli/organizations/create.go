@@ -4,27 +4,28 @@ package organizations
 
 import (
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/client"
-	"github.com/growthbook/cli/v4/internal/flagutil"
-	"github.com/growthbook/cli/v4/internal/interactive"
-	"github.com/growthbook/cli/v4/internal/output"
-	"github.com/growthbook/cli/v4/internal/sdk"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/usage"
+	"github.com/growthbook/cli/v5/internal/client"
+	"github.com/growthbook/cli/v5/internal/flagutil"
+	"github.com/growthbook/cli/v5/internal/interactive"
+	"github.com/growthbook/cli/v5/internal/output"
+	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/usage"
 	"github.com/spf13/cobra"
 )
 
 var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "name", Shorthand: "n", FieldPath: "Name", Kind: flagutil.FlagKindString, Required: true, Description: "The name of the organization [required]"},
 	{FlagName: "external-id", Shorthand: "e", FieldPath: "ExternalID", Kind: flagutil.FlagKindString, Optional: true, Description: "An optional identifier that you use within your company for the organization"},
+	{FlagName: "owner-email", FieldPath: "OwnerEmail", Kind: flagutil.FlagKindString, Optional: true, Description: "Email of an existing user to make the organization's first admin. Required with a super admin token"},
 }
 
 // initCreateCmd initializes the create command.
 func initCreateCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "create",
-		Short:   "Create a single organization (only for super admins on multi-org Enterprise Plan only)",
-		Long:    "Create a single organization (only for super admins on multi-org Enterprise Plan only)",
+		Short:   "Create a single organization (requires a super admin token on a multi-org Enterprise Plan)",
+		Long:    "Create a single organization (requires a super admin token on a multi-org Enterprise Plan)",
 		Example: "  growthbook organizations create --name <value>",
 		RunE:    runCreateCmd,
 	}

@@ -3,8 +3,8 @@
 package operations
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type GetContextualBanditStatusRequest struct {
@@ -22,6 +22,7 @@ func (g *GetContextualBanditStatusRequest) GetID() string {
 type GetContextualBanditStatusStatus string
 
 const (
+	GetContextualBanditStatusStatusQueued  GetContextualBanditStatusStatus = "queued"
 	GetContextualBanditStatusStatusRunning GetContextualBanditStatusStatus = "running"
 	GetContextualBanditStatusStatusSuccess GetContextualBanditStatusStatus = "success"
 	GetContextualBanditStatusStatusError   GetContextualBanditStatusStatus = "error"
@@ -35,7 +36,7 @@ func (e GetContextualBanditStatusStatus) ToPointer() *GetContextualBanditStatusS
 func (e *GetContextualBanditStatusStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "running", "success", "error":
+		case "queued", "running", "success", "error":
 			return true
 		}
 	}

@@ -3,8 +3,8 @@
 package operations
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type PostOrganizationRequest struct {
@@ -12,6 +12,8 @@ type PostOrganizationRequest struct {
 	Name string `json:"name"`
 	// An optional identifier that you use within your company for the organization
 	ExternalID *string `json:"externalId,omitzero"`
+	// Email of an existing user to make the organization's first admin. Required with a super admin token
+	OwnerEmail *string `json:"ownerEmail,omitzero"`
 }
 
 func (p *PostOrganizationRequest) GetName() string {
@@ -26,6 +28,13 @@ func (p *PostOrganizationRequest) GetExternalID() *string {
 		return nil
 	}
 	return p.ExternalID
+}
+
+func (p *PostOrganizationRequest) GetOwnerEmail() *string {
+	if p == nil {
+		return nil
+	}
+	return p.OwnerEmail
 }
 
 // PostOrganizationResponseBody - Resource created

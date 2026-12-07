@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
@@ -56,7 +56,7 @@ func (e *ReportStatus) IsExact() bool {
 	return false
 }
 
-// ReportShareLevel - Visibility of the report. `private` (default) restricts access to the API caller and admins. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.
+// ReportShareLevel - Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.
 type ReportShareLevel string
 
 const (
@@ -80,24 +80,25 @@ func (e *ReportShareLevel) IsExact() bool {
 	return false
 }
 
-// SnapshotStatus - Status of the latest snapshot (poll this after refresh)
-type SnapshotStatus string
+// ReportSnapshotStatus - Status of the latest snapshot (poll this after refresh)
+type ReportSnapshotStatus string
 
 const (
-	SnapshotStatusRunning SnapshotStatus = "running"
-	SnapshotStatusSuccess SnapshotStatus = "success"
-	SnapshotStatusError   SnapshotStatus = "error"
+	ReportSnapshotStatusQueued  ReportSnapshotStatus = "queued"
+	ReportSnapshotStatusRunning ReportSnapshotStatus = "running"
+	ReportSnapshotStatusSuccess ReportSnapshotStatus = "success"
+	ReportSnapshotStatusError   ReportSnapshotStatus = "error"
 )
 
-func (e SnapshotStatus) ToPointer() *SnapshotStatus {
+func (e ReportSnapshotStatus) ToPointer() *ReportSnapshotStatus {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SnapshotStatus) IsExact() bool {
+func (e *ReportSnapshotStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "running", "success", "error":
+		case "queued", "running", "success", "error":
 			return true
 		}
 	}
@@ -161,14 +162,6 @@ type MetricOverride struct {
 	RegressionAdjustmentOverride *bool             `json:"regressionAdjustmentOverride,omitzero"`
 	RegressionAdjustmentEnabled  *bool             `json:"regressionAdjustmentEnabled,omitzero"`
 	RegressionAdjustmentDays     *float64          `json:"regressionAdjustmentDays,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	WinRisk *float64 `json:"winRisk,omitzero"`
-	// No longer used. Accepted and ignored.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	LoseRisk *float64 `json:"loseRisk,omitzero"`
 }
 
 func (m *MetricOverride) GetID() string {
@@ -246,20 +239,6 @@ func (m *MetricOverride) GetRegressionAdjustmentDays() *float64 {
 		return nil
 	}
 	return m.RegressionAdjustmentDays
-}
-
-func (m *MetricOverride) GetWinRisk() *float64 {
-	if m == nil {
-		return nil
-	}
-	return m.WinRisk
-}
-
-func (m *MetricOverride) GetLoseRisk() *float64 {
-	if m == nil {
-		return nil
-	}
-	return m.LoseRisk
 }
 
 type ReportSlice struct {
@@ -925,19 +904,19 @@ type Report struct {
 	Type ReportType `json:"type"`
 	// UI lifecycle marker. Note: this does NOT control public shareability — see `shareLevel` for visibility controls.
 	Status *ReportStatus `json:"status,omitzero"`
-	// Visibility of the report. `private` (default) restricts access to the API caller and admins. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.
+	// Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.
 	ShareLevel *ReportShareLevel `json:"shareLevel,omitzero"`
 	// Public URL for viewing the report. Only present when `shareLevel` is `public`.
 	ShareURL     *string `json:"shareUrl,omitzero"`
 	ExperimentID *string `json:"experimentId,omitzero"`
 	// The userId of the report owner. Absent for reports created before owner attribution existed.
 	Owner *string `json:"owner,omitzero"`
-	// The email address of the owner, when the owner can be resolved to a known user.
+	// The email address of the owner, when the owner can be resolved to a known user. Matches an `owner` that was sent as an email address.
 	OwnerEmail *string `json:"ownerEmail,omitzero"`
 	// Snapshot ID (experiment-snapshot type only)
 	SnapshotID *string `json:"snapshotId,omitzero"`
 	// Status of the latest snapshot (poll this after refresh)
-	SnapshotStatus *SnapshotStatus `json:"snapshotStatus,omitzero"`
+	SnapshotStatus *ReportSnapshotStatus `json:"snapshotStatus,omitzero"`
 	// Error message if snapshot failed
 	SnapshotError      *string                 `json:"snapshotError,omitzero"`
 	AnalysisSettings   *ReportAnalysisSettings `json:"analysisSettings,omitzero"`
@@ -1047,7 +1026,7 @@ func (r *Report) GetSnapshotID() *string {
 	return r.SnapshotID
 }
 
-func (r *Report) GetSnapshotStatus() *SnapshotStatus {
+func (r *Report) GetSnapshotStatus() *ReportSnapshotStatus {
 	if r == nil {
 		return nil
 	}

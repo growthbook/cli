@@ -6,119 +6,119 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
-type DimensionMetricDate struct {
+type DashboardDimensionMetricDate struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType   string                `const:"date" json:"dimensionType"`
-	Column          *string               `json:"column"`
-	DateGranularity DateGranularityMetric `json:"dateGranularity"`
+	dimensionType   string                     `const:"date" json:"dimensionType"`
+	Column          *string                    `json:"column"`
+	DateGranularity BlockDateGranularityMetric `json:"dateGranularity"`
 }
 
-func (d DimensionMetricDate) MarshalJSON() ([]byte, error) {
+func (d DashboardDimensionMetricDate) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(d, "", false)
 }
 
-func (d *DimensionMetricDate) UnmarshalJSON(data []byte) error {
+func (d *DashboardDimensionMetricDate) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DimensionMetricDate) GetDimensionType() string {
+func (d *DashboardDimensionMetricDate) GetDimensionType() string {
 	return "date"
 }
 
-func (d *DimensionMetricDate) GetColumn() *string {
+func (d *DashboardDimensionMetricDate) GetColumn() *string {
 	if d == nil {
 		return nil
 	}
 	return d.Column
 }
 
-func (d *DimensionMetricDate) GetDateGranularity() DateGranularityMetric {
+func (d *DashboardDimensionMetricDate) GetDateGranularity() BlockDateGranularityMetric {
 	if d == nil {
-		return DateGranularityMetric("")
+		return BlockDateGranularityMetric("")
 	}
 	return d.DateGranularity
 }
 
-type DimensionMetricUnionType string
+type DashboardDimensionMetricUnionType string
 
 const (
-	DimensionMetricUnionTypeDate    DimensionMetricUnionType = "date"
-	DimensionMetricUnionTypeDynamic DimensionMetricUnionType = "dynamic"
-	DimensionMetricUnionTypeStatic  DimensionMetricUnionType = "static"
-	DimensionMetricUnionTypeSlice   DimensionMetricUnionType = "slice"
-	DimensionMetricUnionTypeUnknown DimensionMetricUnionType = "UNKNOWN"
+	DashboardDimensionMetricUnionTypeDate    DashboardDimensionMetricUnionType = "date"
+	DashboardDimensionMetricUnionTypeDynamic DashboardDimensionMetricUnionType = "dynamic"
+	DashboardDimensionMetricUnionTypeStatic  DashboardDimensionMetricUnionType = "static"
+	DashboardDimensionMetricUnionTypeSlice   DashboardDimensionMetricUnionType = "slice"
+	DashboardDimensionMetricUnionTypeUnknown DashboardDimensionMetricUnionType = "UNKNOWN"
 )
 
-type DimensionMetricUnion struct {
-	DimensionMetricDate    *DimensionMetricDate    `queryParam:"inline" union:"member"`
-	DimensionMetricDynamic *DimensionMetricDynamic `queryParam:"inline" union:"member"`
-	DimensionMetricStatic  *DimensionMetricStatic  `queryParam:"inline" union:"member"`
-	DimensionMetricSlice   *DimensionMetricSlice   `queryParam:"inline" union:"member"`
-	UnknownRaw             json.RawMessage         `json:"-" union:"unknown"`
+type DashboardDimensionMetricUnion struct {
+	DashboardDimensionMetricDate    *DashboardDimensionMetricDate    `queryParam:"inline" union:"member"`
+	DashboardDimensionMetricDynamic *DashboardDimensionMetricDynamic `queryParam:"inline" union:"member"`
+	DashboardDimensionMetricStatic  *DashboardDimensionMetricStatic  `queryParam:"inline" union:"member"`
+	DashboardDimensionMetricSlice   *DashboardDimensionMetricSlice   `queryParam:"inline" union:"member"`
+	UnknownRaw                      json.RawMessage                  `json:"-" union:"unknown"`
 
-	Type DimensionMetricUnionType
+	Type DashboardDimensionMetricUnionType
 }
 
-func CreateDimensionMetricUnionDate(date DimensionMetricDate) DimensionMetricUnion {
-	typ := DimensionMetricUnionTypeDate
+func CreateDashboardDimensionMetricUnionDate(date DashboardDimensionMetricDate) DashboardDimensionMetricUnion {
+	typ := DashboardDimensionMetricUnionTypeDate
 
-	return DimensionMetricUnion{
-		DimensionMetricDate: &date,
-		Type:                typ,
+	return DashboardDimensionMetricUnion{
+		DashboardDimensionMetricDate: &date,
+		Type:                         typ,
 	}
 }
 
-func CreateDimensionMetricUnionDynamic(dynamic DimensionMetricDynamic) DimensionMetricUnion {
-	typ := DimensionMetricUnionTypeDynamic
+func CreateDashboardDimensionMetricUnionDynamic(dynamic DashboardDimensionMetricDynamic) DashboardDimensionMetricUnion {
+	typ := DashboardDimensionMetricUnionTypeDynamic
 
-	return DimensionMetricUnion{
-		DimensionMetricDynamic: &dynamic,
-		Type:                   typ,
+	return DashboardDimensionMetricUnion{
+		DashboardDimensionMetricDynamic: &dynamic,
+		Type:                            typ,
 	}
 }
 
-func CreateDimensionMetricUnionStatic(static DimensionMetricStatic) DimensionMetricUnion {
-	typ := DimensionMetricUnionTypeStatic
+func CreateDashboardDimensionMetricUnionStatic(static DashboardDimensionMetricStatic) DashboardDimensionMetricUnion {
+	typ := DashboardDimensionMetricUnionTypeStatic
 
-	return DimensionMetricUnion{
-		DimensionMetricStatic: &static,
-		Type:                  typ,
+	return DashboardDimensionMetricUnion{
+		DashboardDimensionMetricStatic: &static,
+		Type:                           typ,
 	}
 }
 
-func CreateDimensionMetricUnionSlice(slice DimensionMetricSlice) DimensionMetricUnion {
-	typ := DimensionMetricUnionTypeSlice
+func CreateDashboardDimensionMetricUnionSlice(slice DashboardDimensionMetricSlice) DashboardDimensionMetricUnion {
+	typ := DashboardDimensionMetricUnionTypeSlice
 
-	return DimensionMetricUnion{
-		DimensionMetricSlice: &slice,
-		Type:                 typ,
+	return DashboardDimensionMetricUnion{
+		DashboardDimensionMetricSlice: &slice,
+		Type:                          typ,
 	}
 }
 
-func CreateDimensionMetricUnionUnknown(raw json.RawMessage) DimensionMetricUnion {
-	return DimensionMetricUnion{
+func CreateDashboardDimensionMetricUnionUnknown(raw json.RawMessage) DashboardDimensionMetricUnion {
+	return DashboardDimensionMetricUnion{
 		UnknownRaw: raw,
-		Type:       DimensionMetricUnionTypeUnknown,
+		Type:       DashboardDimensionMetricUnionTypeUnknown,
 	}
 }
 
-func (u DimensionMetricUnion) GetUnknownRaw() json.RawMessage {
+func (u DashboardDimensionMetricUnion) GetUnknownRaw() json.RawMessage {
 	return u.UnknownRaw
 }
 
-func (u DimensionMetricUnion) IsUnknown() bool {
-	return u.Type == DimensionMetricUnionTypeUnknown
+func (u DashboardDimensionMetricUnion) IsUnknown() bool {
+	return u.Type == DashboardDimensionMetricUnionTypeUnknown
 }
 
-func (u *DimensionMetricUnion) UnmarshalJSON(data []byte) error {
+func (u *DashboardDimensionMetricUnion) UnmarshalJSON(data []byte) error {
 
 	type discriminator struct {
 		DimensionType string `json:"dimensionType"`
@@ -127,104 +127,104 @@ func (u *DimensionMetricUnion) UnmarshalJSON(data []byte) error {
 	dis := new(discriminator)
 	if err := json.Unmarshal(data, &dis); err != nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionMetricUnionTypeUnknown
+		u.Type = DashboardDimensionMetricUnionTypeUnknown
 		return nil
 	}
 	if dis == nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionMetricUnionTypeUnknown
+		u.Type = DashboardDimensionMetricUnionTypeUnknown
 		return nil
 	}
 
 	switch dis.DimensionType {
 	case "date":
-		dimensionMetricDate := new(DimensionMetricDate)
-		if err := utils.UnmarshalJSON(data, &dimensionMetricDate, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DimensionMetricDate within DimensionMetricUnion: %w", string(data), err)
+		dashboardDimensionMetricDate := new(DashboardDimensionMetricDate)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionMetricDate, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == date) type DashboardDimensionMetricDate within DashboardDimensionMetricUnion: %w", string(data), err)
 		}
 
-		u.DimensionMetricDate = dimensionMetricDate
-		u.Type = DimensionMetricUnionTypeDate
+		u.DashboardDimensionMetricDate = dashboardDimensionMetricDate
+		u.Type = DashboardDimensionMetricUnionTypeDate
 		return nil
 	case "dynamic":
-		dimensionMetricDynamic := new(DimensionMetricDynamic)
-		if err := utils.UnmarshalJSON(data, &dimensionMetricDynamic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DimensionMetricDynamic within DimensionMetricUnion: %w", string(data), err)
+		dashboardDimensionMetricDynamic := new(DashboardDimensionMetricDynamic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionMetricDynamic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == dynamic) type DashboardDimensionMetricDynamic within DashboardDimensionMetricUnion: %w", string(data), err)
 		}
 
-		u.DimensionMetricDynamic = dimensionMetricDynamic
-		u.Type = DimensionMetricUnionTypeDynamic
+		u.DashboardDimensionMetricDynamic = dashboardDimensionMetricDynamic
+		u.Type = DashboardDimensionMetricUnionTypeDynamic
 		return nil
 	case "static":
-		dimensionMetricStatic := new(DimensionMetricStatic)
-		if err := utils.UnmarshalJSON(data, &dimensionMetricStatic, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DimensionMetricStatic within DimensionMetricUnion: %w", string(data), err)
+		dashboardDimensionMetricStatic := new(DashboardDimensionMetricStatic)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionMetricStatic, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == static) type DashboardDimensionMetricStatic within DashboardDimensionMetricUnion: %w", string(data), err)
 		}
 
-		u.DimensionMetricStatic = dimensionMetricStatic
-		u.Type = DimensionMetricUnionTypeStatic
+		u.DashboardDimensionMetricStatic = dashboardDimensionMetricStatic
+		u.Type = DashboardDimensionMetricUnionTypeStatic
 		return nil
 	case "slice":
-		dimensionMetricSlice := new(DimensionMetricSlice)
-		if err := utils.UnmarshalJSON(data, &dimensionMetricSlice, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DimensionMetricSlice within DimensionMetricUnion: %w", string(data), err)
+		dashboardDimensionMetricSlice := new(DashboardDimensionMetricSlice)
+		if err := utils.UnmarshalJSON(data, &dashboardDimensionMetricSlice, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (DimensionType == slice) type DashboardDimensionMetricSlice within DashboardDimensionMetricUnion: %w", string(data), err)
 		}
 
-		u.DimensionMetricSlice = dimensionMetricSlice
-		u.Type = DimensionMetricUnionTypeSlice
+		u.DashboardDimensionMetricSlice = dashboardDimensionMetricSlice
+		u.Type = DashboardDimensionMetricUnionTypeSlice
 		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DimensionMetricUnionTypeUnknown
+		u.Type = DashboardDimensionMetricUnionTypeUnknown
 		return nil
 	}
 
 }
 
-func (u DimensionMetricUnion) MarshalJSON() ([]byte, error) {
-	if u.DimensionMetricDate != nil {
-		return utils.MarshalJSON(u.DimensionMetricDate, "", true)
+func (u DashboardDimensionMetricUnion) MarshalJSON() ([]byte, error) {
+	if u.DashboardDimensionMetricDate != nil {
+		return utils.MarshalJSON(u.DashboardDimensionMetricDate, "", true)
 	}
 
-	if u.DimensionMetricDynamic != nil {
-		return utils.MarshalJSON(u.DimensionMetricDynamic, "", true)
+	if u.DashboardDimensionMetricDynamic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionMetricDynamic, "", true)
 	}
 
-	if u.DimensionMetricStatic != nil {
-		return utils.MarshalJSON(u.DimensionMetricStatic, "", true)
+	if u.DashboardDimensionMetricStatic != nil {
+		return utils.MarshalJSON(u.DashboardDimensionMetricStatic, "", true)
 	}
 
-	if u.DimensionMetricSlice != nil {
-		return utils.MarshalJSON(u.DimensionMetricSlice, "", true)
+	if u.DashboardDimensionMetricSlice != nil {
+		return utils.MarshalJSON(u.DashboardDimensionMetricSlice, "", true)
 	}
 
 	if u.UnknownRaw != nil {
 		return json.RawMessage(u.UnknownRaw), nil
 	}
-	return nil, errors.New("could not marshal union type DimensionMetricUnion: all fields are null")
+	return nil, errors.New("could not marshal union type DashboardDimensionMetricUnion: all fields are null")
 }
 
-type ChartTypeMetric string
+type DashboardChartTypeMetric string
 
 const (
-	ChartTypeMetricLine                 ChartTypeMetric = "line"
-	ChartTypeMetricArea                 ChartTypeMetric = "area"
-	ChartTypeMetricTimeseriesTable      ChartTypeMetric = "timeseries-table"
-	ChartTypeMetricTable                ChartTypeMetric = "table"
-	ChartTypeMetricBar                  ChartTypeMetric = "bar"
-	ChartTypeMetricStackedBar           ChartTypeMetric = "stackedBar"
-	ChartTypeMetricHorizontalBar        ChartTypeMetric = "horizontalBar"
-	ChartTypeMetricStackedHorizontalBar ChartTypeMetric = "stackedHorizontalBar"
-	ChartTypeMetricBigNumber            ChartTypeMetric = "bigNumber"
-	ChartTypeMetricRawTable             ChartTypeMetric = "rawTable"
+	DashboardChartTypeMetricLine                 DashboardChartTypeMetric = "line"
+	DashboardChartTypeMetricArea                 DashboardChartTypeMetric = "area"
+	DashboardChartTypeMetricTimeseriesTable      DashboardChartTypeMetric = "timeseries-table"
+	DashboardChartTypeMetricTable                DashboardChartTypeMetric = "table"
+	DashboardChartTypeMetricBar                  DashboardChartTypeMetric = "bar"
+	DashboardChartTypeMetricStackedBar           DashboardChartTypeMetric = "stackedBar"
+	DashboardChartTypeMetricHorizontalBar        DashboardChartTypeMetric = "horizontalBar"
+	DashboardChartTypeMetricStackedHorizontalBar DashboardChartTypeMetric = "stackedHorizontalBar"
+	DashboardChartTypeMetricBigNumber            DashboardChartTypeMetric = "bigNumber"
+	DashboardChartTypeMetricRawTable             DashboardChartTypeMetric = "rawTable"
 )
 
-func (e ChartTypeMetric) ToPointer() *ChartTypeMetric {
+func (e DashboardChartTypeMetric) ToPointer() *DashboardChartTypeMetric {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ChartTypeMetric) IsExact() bool {
+func (e *DashboardChartTypeMetric) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "line", "area", "timeseries-table", "table", "bar", "stackedBar", "horizontalBar", "stackedHorizontalBar", "bigNumber", "rawTable":
@@ -234,26 +234,26 @@ func (e *ChartTypeMetric) IsExact() bool {
 	return false
 }
 
-type PredefinedMetric string
+type BlockPredefinedMetric string
 
 const (
-	PredefinedMetricToday            PredefinedMetric = "today"
-	PredefinedMetricYesterday        PredefinedMetric = "yesterday"
-	PredefinedMetricLast7Days        PredefinedMetric = "last7Days"
-	PredefinedMetricLast30Days       PredefinedMetric = "last30Days"
-	PredefinedMetricLast90Days       PredefinedMetric = "last90Days"
-	PredefinedMetricLast12Months     PredefinedMetric = "last12Months"
-	PredefinedMetricLastCalendarYear PredefinedMetric = "lastCalendarYear"
-	PredefinedMetricCustomLookback   PredefinedMetric = "customLookback"
-	PredefinedMetricCustomDateRange  PredefinedMetric = "customDateRange"
+	BlockPredefinedMetricToday            BlockPredefinedMetric = "today"
+	BlockPredefinedMetricYesterday        BlockPredefinedMetric = "yesterday"
+	BlockPredefinedMetricLast7Days        BlockPredefinedMetric = "last7Days"
+	BlockPredefinedMetricLast30Days       BlockPredefinedMetric = "last30Days"
+	BlockPredefinedMetricLast90Days       BlockPredefinedMetric = "last90Days"
+	BlockPredefinedMetricLast12Months     BlockPredefinedMetric = "last12Months"
+	BlockPredefinedMetricLastCalendarYear BlockPredefinedMetric = "lastCalendarYear"
+	BlockPredefinedMetricCustomLookback   BlockPredefinedMetric = "customLookback"
+	BlockPredefinedMetricCustomDateRange  BlockPredefinedMetric = "customDateRange"
 )
 
-func (e PredefinedMetric) ToPointer() *PredefinedMetric {
+func (e BlockPredefinedMetric) ToPointer() *BlockPredefinedMetric {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PredefinedMetric) IsExact() bool {
+func (e *BlockPredefinedMetric) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -263,21 +263,21 @@ func (e *PredefinedMetric) IsExact() bool {
 	return false
 }
 
-type LookbackUnitMetric string
+type BlockLookbackUnitMetric string
 
 const (
-	LookbackUnitMetricHour  LookbackUnitMetric = "hour"
-	LookbackUnitMetricDay   LookbackUnitMetric = "day"
-	LookbackUnitMetricWeek  LookbackUnitMetric = "week"
-	LookbackUnitMetricMonth LookbackUnitMetric = "month"
+	BlockLookbackUnitMetricHour  BlockLookbackUnitMetric = "hour"
+	BlockLookbackUnitMetricDay   BlockLookbackUnitMetric = "day"
+	BlockLookbackUnitMetricWeek  BlockLookbackUnitMetric = "week"
+	BlockLookbackUnitMetricMonth BlockLookbackUnitMetric = "month"
 )
 
-func (e LookbackUnitMetric) ToPointer() *LookbackUnitMetric {
+func (e BlockLookbackUnitMetric) ToPointer() *BlockLookbackUnitMetric {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *LookbackUnitMetric) IsExact() bool {
+func (e *BlockLookbackUnitMetric) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -287,58 +287,58 @@ func (e *LookbackUnitMetric) IsExact() bool {
 	return false
 }
 
-type DateRangeMetric struct {
-	Predefined    PredefinedMetric                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]            `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[LookbackUnitMetric] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]             `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]             `json:"endDate,omitzero"`
+type BlockDateRangeMetric struct {
+	Predefined    BlockPredefinedMetric                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                 `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[BlockLookbackUnitMetric] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                  `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                  `json:"endDate,omitzero"`
 }
 
-func (d DateRangeMetric) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
+func (b BlockDateRangeMetric) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
 }
 
-func (d *DateRangeMetric) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+func (b *BlockDateRangeMetric) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (d *DateRangeMetric) GetPredefined() PredefinedMetric {
-	if d == nil {
-		return PredefinedMetric("")
+func (b *BlockDateRangeMetric) GetPredefined() BlockPredefinedMetric {
+	if b == nil {
+		return BlockPredefinedMetric("")
 	}
-	return d.Predefined
+	return b.Predefined
 }
 
-func (d *DateRangeMetric) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if d == nil {
+func (b *BlockDateRangeMetric) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackValue
+	return b.LookbackValue
 }
 
-func (d *DateRangeMetric) GetLookbackUnit() optionalnullable.OptionalNullable[LookbackUnitMetric] {
-	if d == nil {
+func (b *BlockDateRangeMetric) GetLookbackUnit() optionalnullable.OptionalNullable[BlockLookbackUnitMetric] {
+	if b == nil {
 		return nil
 	}
-	return d.LookbackUnit
+	return b.LookbackUnit
 }
 
-func (d *DateRangeMetric) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeMetric) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.StartDate
+	return b.StartDate
 }
 
-func (d *DateRangeMetric) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if d == nil {
+func (b *BlockDateRangeMetric) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if b == nil {
 		return nil
 	}
-	return d.EndDate
+	return b.EndDate
 }
 
 // DashboardShowAsMetric1 - Deprecated: use `showAs` on each metric value.
@@ -347,8 +347,10 @@ func (d *DateRangeMetric) GetEndDate() optionalnullable.OptionalNullable[string]
 type DashboardShowAsMetric1 string
 
 const (
-	DashboardShowAsMetric1Total   DashboardShowAsMetric1 = "total"
-	DashboardShowAsMetric1PerUnit DashboardShowAsMetric1 = "per_unit"
+	DashboardShowAsMetric1Total               DashboardShowAsMetric1 = "total"
+	DashboardShowAsMetric1PerUnit             DashboardShowAsMetric1 = "per_unit"
+	DashboardShowAsMetric1PercentOfPopulation DashboardShowAsMetric1 = "percent_of_population"
+	DashboardShowAsMetric1PerPopulationMember DashboardShowAsMetric1 = "per_population_member"
 )
 
 func (e DashboardShowAsMetric1) ToPointer() *DashboardShowAsMetric1 {
@@ -359,50 +361,59 @@ func (e DashboardShowAsMetric1) ToPointer() *DashboardShowAsMetric1 {
 func (e *DashboardShowAsMetric1) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
 	return false
 }
 
-type ChartSettingsMetric struct {
+type DashboardChartSettingsMetric struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
-func (c ChartSettingsMetric) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+func (d DashboardChartSettingsMetric) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (c *ChartSettingsMetric) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+func (d *DashboardChartSettingsMetric) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *ChartSettingsMetric) GetCategoryAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsMetric) GetCategoryAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.CategoryAxisLabel
+	return d.CategoryAxisLabel
 }
 
-func (c *ChartSettingsMetric) GetValueAxisLabel() *string {
-	if c == nil {
+func (d *DashboardChartSettingsMetric) GetValueAxisLabel() *string {
+	if d == nil {
 		return nil
 	}
-	return c.ValueAxisLabel
+	return d.ValueAxisLabel
 }
 
-func (c *ChartSettingsMetric) GetAnchorYAxisToZero() *bool {
-	if c == nil {
+func (d *DashboardChartSettingsMetric) GetAnchorYAxisToZero() *bool {
+	if d == nil {
 		return nil
 	}
-	return c.AnchorYAxisToZero
+	return d.AnchorYAxisToZero
+}
+
+func (d *DashboardChartSettingsMetric) GetSeparateValueCharts() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.SeparateValueCharts
 }
 
 type DashboardRowFilterOperatorMetric string
@@ -485,12 +496,14 @@ func (d *DashboardRowFilterMetric) GetValues() []string {
 	return d.Values
 }
 
-// DashboardShowAsMetric2 - How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+// DashboardShowAsMetric2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type DashboardShowAsMetric2 string
 
 const (
-	DashboardShowAsMetric2Total   DashboardShowAsMetric2 = "total"
-	DashboardShowAsMetric2PerUnit DashboardShowAsMetric2 = "per_unit"
+	DashboardShowAsMetric2Total               DashboardShowAsMetric2 = "total"
+	DashboardShowAsMetric2PerUnit             DashboardShowAsMetric2 = "per_unit"
+	DashboardShowAsMetric2PercentOfPopulation DashboardShowAsMetric2 = "percent_of_population"
+	DashboardShowAsMetric2PerPopulationMember DashboardShowAsMetric2 = "per_population_member"
 )
 
 func (e DashboardShowAsMetric2) ToPointer() *DashboardShowAsMetric2 {
@@ -501,7 +514,7 @@ func (e DashboardShowAsMetric2) ToPointer() *DashboardShowAsMetric2 {
 func (e *DashboardShowAsMetric2) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -516,7 +529,7 @@ type DashboardValueMetric struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a mean metric renders: `total` sums the numerator, `per_unit` divides it by the unit count. Ignored for other metric types. Omit to use the default (`per_unit` for `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *DashboardShowAsMetric2 `json:"showAs,omitzero"`
 }
 
@@ -615,15 +628,15 @@ func (d *DashboardDatasetMetric) GetPopulation() *ExplorationPopulation {
 
 type DashboardConfigMetric struct {
 	// ID of the datasource to query
-	Datasource string                 `json:"datasource"`
-	Dimensions []DimensionMetricUnion `json:"dimensions"`
-	ChartType  ChartTypeMetric        `json:"chartType"`
-	DateRange  DateRangeMetric        `json:"dateRange"`
+	Datasource string                          `json:"datasource"`
+	Dimensions []DashboardDimensionMetricUnion `json:"dimensions"`
+	ChartType  DashboardChartTypeMetric        `json:"chartType"`
+	DateRange  BlockDateRangeMetric            `json:"dateRange"`
 	// Deprecated: use `showAs` on each metric value.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	ShowAs        *DashboardShowAsMetric1 `json:"showAs,omitzero"`
-	ChartSettings *ChartSettingsMetric    `json:"chartSettings,omitzero"`
+	ShowAs        *DashboardShowAsMetric1       `json:"showAs,omitzero"`
+	ChartSettings *DashboardChartSettingsMetric `json:"chartSettings,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_   string                 `const:"metric" json:"type"`
 	Dataset DashboardDatasetMetric `json:"dataset"`
@@ -647,23 +660,23 @@ func (d *DashboardConfigMetric) GetDatasource() string {
 	return d.Datasource
 }
 
-func (d *DashboardConfigMetric) GetDimensions() []DimensionMetricUnion {
+func (d *DashboardConfigMetric) GetDimensions() []DashboardDimensionMetricUnion {
 	if d == nil {
-		return []DimensionMetricUnion{}
+		return []DashboardDimensionMetricUnion{}
 	}
 	return d.Dimensions
 }
 
-func (d *DashboardConfigMetric) GetChartType() ChartTypeMetric {
+func (d *DashboardConfigMetric) GetChartType() DashboardChartTypeMetric {
 	if d == nil {
-		return ChartTypeMetric("")
+		return DashboardChartTypeMetric("")
 	}
 	return d.ChartType
 }
 
-func (d *DashboardConfigMetric) GetDateRange() DateRangeMetric {
+func (d *DashboardConfigMetric) GetDateRange() BlockDateRangeMetric {
 	if d == nil {
-		return DateRangeMetric{}
+		return BlockDateRangeMetric{}
 	}
 	return d.DateRange
 }
@@ -675,7 +688,7 @@ func (d *DashboardConfigMetric) GetShowAs() *DashboardShowAsMetric1 {
 	return d.ShowAs
 }
 
-func (d *DashboardConfigMetric) GetChartSettings() *ChartSettingsMetric {
+func (d *DashboardConfigMetric) GetChartSettings() *DashboardChartSettingsMetric {
 	if d == nil {
 		return nil
 	}
@@ -698,16 +711,16 @@ type BlockMetricExploration struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                        string                  `const:"metric-exploration" json:"type"`
-	Title                        string                  `json:"title"`
-	Description                  string                  `json:"description"`
-	SnapshotID                   *string                 `json:"snapshotId,omitzero"`
-	Layout                       *Layout13               `json:"layout,omitzero"`
-	ExplorerAnalysisID           string                  `json:"explorerAnalysisId"`
-	Comparison                   *BlockComparison5       `json:"comparison,omitzero"`
-	ComparisonExplorerAnalysisID *string                 `json:"comparisonExplorerAnalysisId,omitzero"`
-	GlobalControlSettings        *GlobalControlSettings5 `json:"globalControlSettings,omitzero"`
-	Config                       DashboardConfigMetric   `json:"config"`
+	type_                        string                           `const:"metric-exploration" json:"type"`
+	Title                        string                           `json:"title"`
+	Description                  string                           `json:"description"`
+	SnapshotID                   *string                          `json:"snapshotId,omitzero"`
+	Layout                       *DashboardLayout13               `json:"layout,omitzero"`
+	ExplorerAnalysisID           string                           `json:"explorerAnalysisId"`
+	Comparison                   *BlockComparison5                `json:"comparison,omitzero"`
+	ComparisonExplorerAnalysisID *string                          `json:"comparisonExplorerAnalysisId,omitzero"`
+	GlobalControlSettings        *DashboardGlobalControlSettings5 `json:"globalControlSettings,omitzero"`
+	Config                       DashboardConfigMetric            `json:"config"`
 }
 
 func (b BlockMetricExploration) MarshalJSON() ([]byte, error) {
@@ -767,7 +780,7 @@ func (b *BlockMetricExploration) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockMetricExploration) GetLayout() *Layout13 {
+func (b *BlockMetricExploration) GetLayout() *DashboardLayout13 {
 	if b == nil {
 		return nil
 	}
@@ -795,7 +808,7 @@ func (b *BlockMetricExploration) GetComparisonExplorerAnalysisID() *string {
 	return b.ComparisonExplorerAnalysisID
 }
 
-func (b *BlockMetricExploration) GetGlobalControlSettings() *GlobalControlSettings5 {
+func (b *BlockMetricExploration) GetGlobalControlSettings() *DashboardGlobalControlSettings5 {
 	if b == nil {
 		return nil
 	}
@@ -809,7 +822,7 @@ func (b *BlockMetricExploration) GetConfig() DashboardConfigMetric {
 	return b.Config
 }
 
-type Layout12 struct {
+type DashboardLayout12 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -817,68 +830,68 @@ type Layout12 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout12) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout12) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout12) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout12) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout12) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout12) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout12) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout12) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout12) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout12) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout12) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout12) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout12) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout12) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout12
-// #endregion class-body-layout12
+// #region class-body-dashboardlayout12
+// #endregion class-body-dashboardlayout12
 
 type BlockSQLExplorer struct {
 	Organization string `json:"organization"`
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_              string    `const:"sql-explorer" json:"type"`
-	Title              string    `json:"title"`
-	Description        string    `json:"description"`
-	SnapshotID         *string   `json:"snapshotId,omitzero"`
-	Layout             *Layout12 `json:"layout,omitzero"`
-	SavedQueryID       string    `json:"savedQueryId"`
-	DataVizConfigIndex *float64  `json:"dataVizConfigIndex,omitzero"`
-	BlockConfig        []string  `json:"blockConfig"`
+	type_              string             `const:"sql-explorer" json:"type"`
+	Title              string             `json:"title"`
+	Description        string             `json:"description"`
+	SnapshotID         *string            `json:"snapshotId,omitzero"`
+	Layout             *DashboardLayout12 `json:"layout,omitzero"`
+	SavedQueryID       string             `json:"savedQueryId"`
+	DataVizConfigIndex *float64           `json:"dataVizConfigIndex,omitzero"`
+	BlockConfig        []string           `json:"blockConfig"`
 }
 
 func (b BlockSQLExplorer) MarshalJSON() ([]byte, error) {
@@ -938,7 +951,7 @@ func (b *BlockSQLExplorer) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockSQLExplorer) GetLayout() *Layout12 {
+func (b *BlockSQLExplorer) GetLayout() *DashboardLayout12 {
 	if b == nil {
 		return nil
 	}
@@ -966,7 +979,7 @@ func (b *BlockSQLExplorer) GetBlockConfig() []string {
 	return b.BlockConfig
 }
 
-type Layout11 struct {
+type DashboardLayout11 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -974,68 +987,68 @@ type Layout11 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout11) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout11) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout11) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout11) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout11) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout11) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout11) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout11) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout11) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout11) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout11) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout11) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout11) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout11) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout11
-// #endregion class-body-layout11
+// #region class-body-dashboardlayout11
+// #endregion class-body-dashboardlayout11
 
 type BlockExperimentTraffic struct {
 	Organization string `json:"organization"`
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_          string    `const:"experiment-traffic" json:"type"`
-	Title          string    `json:"title"`
-	Description    string    `json:"description"`
-	SnapshotID     *string   `json:"snapshotId,omitzero"`
-	Layout         *Layout11 `json:"layout,omitzero"`
-	ExperimentID   string    `json:"experimentId"`
-	ShowTable      bool      `json:"showTable"`
-	ShowTimeseries bool      `json:"showTimeseries"`
+	type_          string             `const:"experiment-traffic" json:"type"`
+	Title          string             `json:"title"`
+	Description    string             `json:"description"`
+	SnapshotID     *string            `json:"snapshotId,omitzero"`
+	Layout         *DashboardLayout11 `json:"layout,omitzero"`
+	ExperimentID   string             `json:"experimentId"`
+	ShowTable      bool               `json:"showTable"`
+	ShowTimeseries bool               `json:"showTimeseries"`
 }
 
 func (b BlockExperimentTraffic) MarshalJSON() ([]byte, error) {
@@ -1095,7 +1108,7 @@ func (b *BlockExperimentTraffic) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentTraffic) GetLayout() *Layout11 {
+func (b *BlockExperimentTraffic) GetLayout() *DashboardLayout11 {
 	if b == nil {
 		return nil
 	}
@@ -1123,7 +1136,7 @@ func (b *BlockExperimentTraffic) GetShowTimeseries() bool {
 	return b.ShowTimeseries
 }
 
-type Layout10 struct {
+type DashboardLayout10 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -1131,54 +1144,54 @@ type Layout10 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout10) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout10) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout10) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout10) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout10) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout10) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout10) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout10) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout10) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout10) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout10) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout10) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout10) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout10) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout10
-// #endregion class-body-layout10
+// #region class-body-dashboardlayout10
+// #endregion class-body-dashboardlayout10
 
 type DashboardDifferenceType4 string
 
@@ -1227,19 +1240,19 @@ func (e *DashboardSortBy3) IsExact() bool {
 	return false
 }
 
-type SortDirection3 string
+type DashboardSortDirection3 string
 
 const (
-	SortDirection3Asc  SortDirection3 = "asc"
-	SortDirection3Desc SortDirection3 = "desc"
+	DashboardSortDirection3Asc  DashboardSortDirection3 = "asc"
+	DashboardSortDirection3Desc DashboardSortDirection3 = "desc"
 )
 
-func (e SortDirection3) ToPointer() *SortDirection3 {
+func (e DashboardSortDirection3) ToPointer() *DashboardSortDirection3 {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SortDirection3) IsExact() bool {
+func (e *DashboardSortDirection3) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "asc", "desc":
@@ -1258,7 +1271,7 @@ type BlockExperimentTimeSeries struct {
 	Title           string                   `json:"title"`
 	Description     string                   `json:"description"`
 	SnapshotID      string                   `json:"snapshotId"`
-	Layout          *Layout10                `json:"layout,omitzero"`
+	Layout          *DashboardLayout10       `json:"layout,omitzero"`
 	ExperimentID    string                   `json:"experimentId"`
 	MetricID        *string                  `json:"metricId,omitzero"`
 	MetricIds       []string                 `json:"metricIds"`
@@ -1267,7 +1280,7 @@ type BlockExperimentTimeSeries struct {
 	SliceTagsFilter []string                 `json:"sliceTagsFilter"`
 	MetricTagFilter []string                 `json:"metricTagFilter"`
 	SortBy          *DashboardSortBy3        `json:"sortBy"`
-	SortDirection   *SortDirection3          `json:"sortDirection"`
+	SortDirection   *DashboardSortDirection3 `json:"sortDirection"`
 }
 
 func (b BlockExperimentTimeSeries) MarshalJSON() ([]byte, error) {
@@ -1327,7 +1340,7 @@ func (b *BlockExperimentTimeSeries) GetSnapshotID() string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentTimeSeries) GetLayout() *Layout10 {
+func (b *BlockExperimentTimeSeries) GetLayout() *DashboardLayout10 {
 	if b == nil {
 		return nil
 	}
@@ -1390,14 +1403,14 @@ func (b *BlockExperimentTimeSeries) GetSortBy() *DashboardSortBy3 {
 	return b.SortBy
 }
 
-func (b *BlockExperimentTimeSeries) GetSortDirection() *SortDirection3 {
+func (b *BlockExperimentTimeSeries) GetSortDirection() *DashboardSortDirection3 {
 	if b == nil {
 		return nil
 	}
 	return b.SortDirection
 }
 
-type Layout9 struct {
+type DashboardLayout9 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -1405,54 +1418,54 @@ type Layout9 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout9) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout9) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout9) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout9) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout9) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout9) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout9) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout9) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout9) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout9) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout9) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout9) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout9) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout9) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout9
-// #endregion class-body-layout9
+// #region class-body-dashboardlayout9
+// #endregion class-body-dashboardlayout9
 
 type DashboardDifferenceType3 string
 
@@ -1477,23 +1490,23 @@ func (e *DashboardDifferenceType3) IsExact() bool {
 	return false
 }
 
-type ColumnsFilter2 string
+type DashboardColumnsFilter2 string
 
 const (
-	ColumnsFilter2MetricAndVariationNames ColumnsFilter2 = "Metric & Variation Names"
-	ColumnsFilter2BaselineAverage         ColumnsFilter2 = "Baseline Average"
-	ColumnsFilter2VariationAverages       ColumnsFilter2 = "Variation Averages"
-	ColumnsFilter2ChanceToWin             ColumnsFilter2 = "Chance to Win"
-	ColumnsFilter2CiGraph                 ColumnsFilter2 = "CI Graph"
-	ColumnsFilter2Lift                    ColumnsFilter2 = "Lift"
+	DashboardColumnsFilter2MetricAndVariationNames DashboardColumnsFilter2 = "Metric & Variation Names"
+	DashboardColumnsFilter2BaselineAverage         DashboardColumnsFilter2 = "Baseline Average"
+	DashboardColumnsFilter2VariationAverages       DashboardColumnsFilter2 = "Variation Averages"
+	DashboardColumnsFilter2ChanceToWin             DashboardColumnsFilter2 = "Chance to Win"
+	DashboardColumnsFilter2CiGraph                 DashboardColumnsFilter2 = "CI Graph"
+	DashboardColumnsFilter2Lift                    DashboardColumnsFilter2 = "Lift"
 )
 
-func (e ColumnsFilter2) ToPointer() *ColumnsFilter2 {
+func (e DashboardColumnsFilter2) ToPointer() *DashboardColumnsFilter2 {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ColumnsFilter2) IsExact() bool {
+func (e *DashboardColumnsFilter2) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "Metric & Variation Names", "Baseline Average", "Variation Averages", "Chance to Win", "CI Graph", "Lift":
@@ -1527,19 +1540,19 @@ func (e *DashboardSortBy2) IsExact() bool {
 	return false
 }
 
-type SortDirection2 string
+type DashboardSortDirection2 string
 
 const (
-	SortDirection2Asc  SortDirection2 = "asc"
-	SortDirection2Desc SortDirection2 = "desc"
+	DashboardSortDirection2Asc  DashboardSortDirection2 = "asc"
+	DashboardSortDirection2Desc DashboardSortDirection2 = "desc"
 )
 
-func (e SortDirection2) ToPointer() *SortDirection2 {
+func (e DashboardSortDirection2) ToPointer() *DashboardSortDirection2 {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SortDirection2) IsExact() bool {
+func (e *DashboardSortDirection2) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "asc", "desc":
@@ -1554,22 +1567,22 @@ type BlockExperimentDimension struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_           string                   `const:"experiment-dimension" json:"type"`
-	Title           string                   `json:"title"`
-	Description     string                   `json:"description"`
-	SnapshotID      string                   `json:"snapshotId"`
-	Layout          *Layout9                 `json:"layout,omitzero"`
-	ExperimentID    string                   `json:"experimentId"`
-	DimensionID     string                   `json:"dimensionId"`
-	DimensionValues []string                 `json:"dimensionValues"`
-	MetricIds       []string                 `json:"metricIds"`
-	VariationIds    []string                 `json:"variationIds"`
-	BaselineRow     float64                  `json:"baselineRow"`
-	DifferenceType  DashboardDifferenceType3 `json:"differenceType"`
-	ColumnsFilter   []ColumnsFilter2         `json:"columnsFilter"`
-	MetricTagFilter []string                 `json:"metricTagFilter"`
-	SortBy          *DashboardSortBy2        `json:"sortBy"`
-	SortDirection   *SortDirection2          `json:"sortDirection"`
+	type_           string                    `const:"experiment-dimension" json:"type"`
+	Title           string                    `json:"title"`
+	Description     string                    `json:"description"`
+	SnapshotID      string                    `json:"snapshotId"`
+	Layout          *DashboardLayout9         `json:"layout,omitzero"`
+	ExperimentID    string                    `json:"experimentId"`
+	DimensionID     string                    `json:"dimensionId"`
+	DimensionValues []string                  `json:"dimensionValues"`
+	MetricIds       []string                  `json:"metricIds"`
+	VariationIds    []string                  `json:"variationIds"`
+	BaselineRow     float64                   `json:"baselineRow"`
+	DifferenceType  DashboardDifferenceType3  `json:"differenceType"`
+	ColumnsFilter   []DashboardColumnsFilter2 `json:"columnsFilter"`
+	MetricTagFilter []string                  `json:"metricTagFilter"`
+	SortBy          *DashboardSortBy2         `json:"sortBy"`
+	SortDirection   *DashboardSortDirection2  `json:"sortDirection"`
 }
 
 func (b BlockExperimentDimension) MarshalJSON() ([]byte, error) {
@@ -1629,7 +1642,7 @@ func (b *BlockExperimentDimension) GetSnapshotID() string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentDimension) GetLayout() *Layout9 {
+func (b *BlockExperimentDimension) GetLayout() *DashboardLayout9 {
 	if b == nil {
 		return nil
 	}
@@ -1685,9 +1698,9 @@ func (b *BlockExperimentDimension) GetDifferenceType() DashboardDifferenceType3 
 	return b.DifferenceType
 }
 
-func (b *BlockExperimentDimension) GetColumnsFilter() []ColumnsFilter2 {
+func (b *BlockExperimentDimension) GetColumnsFilter() []DashboardColumnsFilter2 {
 	if b == nil {
-		return []ColumnsFilter2{}
+		return []DashboardColumnsFilter2{}
 	}
 	return b.ColumnsFilter
 }
@@ -1706,14 +1719,14 @@ func (b *BlockExperimentDimension) GetSortBy() *DashboardSortBy2 {
 	return b.SortBy
 }
 
-func (b *BlockExperimentDimension) GetSortDirection() *SortDirection2 {
+func (b *BlockExperimentDimension) GetSortDirection() *DashboardSortDirection2 {
 	if b == nil {
 		return nil
 	}
 	return b.SortDirection
 }
 
-type Layout8 struct {
+type DashboardLayout8 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -1721,54 +1734,54 @@ type Layout8 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout8) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout8) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout8) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout8) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout8) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout8) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout8) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout8) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout8) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout8) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout8) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout8) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout8) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout8) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout8
-// #endregion class-body-layout8
+// #region class-body-dashboardlayout8
+// #endregion class-body-dashboardlayout8
 
 type BlockDateRangePredefined3 string
 
@@ -2056,46 +2069,46 @@ func (b *BlockComparison4) GetPreviousTimeFrame() *BlockPreviousTimeFrame4 {
 // #region class-body-blockcomparison4
 // #endregion class-body-blockcomparison4
 
-type GlobalControlSettings4 struct {
+type DashboardGlobalControlSettings4 struct {
 	DateRange              *bool `json:"dateRange,omitzero"`
 	Projects               *bool `json:"projects,omitzero"`
 	ExperimentSearchString *bool `json:"experimentSearchString,omitzero"`
 }
 
-func (g GlobalControlSettings4) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings4) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings4) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings4) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings4) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings4) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-func (g *GlobalControlSettings4) GetProjects() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings4) GetProjects() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.Projects
+	return d.Projects
 }
 
-func (g *GlobalControlSettings4) GetExperimentSearchString() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings4) GetExperimentSearchString() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.ExperimentSearchString
+	return d.ExperimentSearchString
 }
 
-// #region class-body-globalcontrolsettings4
-// #endregion class-body-globalcontrolsettings4
+// #region class-body-dashboardglobalcontrolsettings4
+// #endregion class-body-dashboardglobalcontrolsettings4
 
 type BlockDateGranularity string
 
@@ -2128,17 +2141,17 @@ type BlockExperimentsStatus struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                  string                  `const:"experiments-status" json:"type"`
-	Title                  string                  `json:"title"`
-	Description            string                  `json:"description"`
-	SnapshotID             *string                 `json:"snapshotId,omitzero"`
-	Layout                 *Layout8                `json:"layout,omitzero"`
-	DateRange              BlockDateRange3         `json:"dateRange"`
-	Projects               []string                `json:"projects"`
-	ExperimentSearchString *string                 `json:"experimentSearchString,omitzero"`
-	Comparison             *BlockComparison4       `json:"comparison,omitzero"`
-	GlobalControlSettings  *GlobalControlSettings4 `json:"globalControlSettings,omitzero"`
-	DateGranularity        *BlockDateGranularity   `json:"dateGranularity,omitzero"`
+	type_                  string                           `const:"experiments-status" json:"type"`
+	Title                  string                           `json:"title"`
+	Description            string                           `json:"description"`
+	SnapshotID             *string                          `json:"snapshotId,omitzero"`
+	Layout                 *DashboardLayout8                `json:"layout,omitzero"`
+	DateRange              BlockDateRange3                  `json:"dateRange"`
+	Projects               []string                         `json:"projects"`
+	ExperimentSearchString *string                          `json:"experimentSearchString,omitzero"`
+	Comparison             *BlockComparison4                `json:"comparison,omitzero"`
+	GlobalControlSettings  *DashboardGlobalControlSettings4 `json:"globalControlSettings,omitzero"`
+	DateGranularity        *BlockDateGranularity            `json:"dateGranularity,omitzero"`
 }
 
 func (b BlockExperimentsStatus) MarshalJSON() ([]byte, error) {
@@ -2198,7 +2211,7 @@ func (b *BlockExperimentsStatus) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentsStatus) GetLayout() *Layout8 {
+func (b *BlockExperimentsStatus) GetLayout() *DashboardLayout8 {
 	if b == nil {
 		return nil
 	}
@@ -2233,7 +2246,7 @@ func (b *BlockExperimentsStatus) GetComparison() *BlockComparison4 {
 	return b.Comparison
 }
 
-func (b *BlockExperimentsStatus) GetGlobalControlSettings() *GlobalControlSettings4 {
+func (b *BlockExperimentsStatus) GetGlobalControlSettings() *DashboardGlobalControlSettings4 {
 	if b == nil {
 		return nil
 	}
@@ -2247,7 +2260,7 @@ func (b *BlockExperimentsStatus) GetDateGranularity() *BlockDateGranularity {
 	return b.DateGranularity
 }
 
-type Layout7 struct {
+type DashboardLayout7 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -2255,54 +2268,54 @@ type Layout7 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout7) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout7) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout7) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout7) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout7) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout7) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout7) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout7) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout7) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout7) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout7) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout7) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout7) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout7) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout7
-// #endregion class-body-layout7
+// #region class-body-dashboardlayout7
+// #endregion class-body-dashboardlayout7
 
 type BlockDateRangePredefined2 string
 
@@ -2590,63 +2603,63 @@ func (b *BlockComparison3) GetPreviousTimeFrame() *BlockPreviousTimeFrame3 {
 // #region class-body-blockcomparison3
 // #endregion class-body-blockcomparison3
 
-type GlobalControlSettings3 struct {
+type DashboardGlobalControlSettings3 struct {
 	DateRange              *bool `json:"dateRange,omitzero"`
 	Projects               *bool `json:"projects,omitzero"`
 	ExperimentSearchString *bool `json:"experimentSearchString,omitzero"`
 }
 
-func (g GlobalControlSettings3) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings3) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings3) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings3) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings3) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings3) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-func (g *GlobalControlSettings3) GetProjects() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings3) GetProjects() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.Projects
+	return d.Projects
 }
 
-func (g *GlobalControlSettings3) GetExperimentSearchString() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings3) GetExperimentSearchString() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.ExperimentSearchString
+	return d.ExperimentSearchString
 }
 
-// #region class-body-globalcontrolsettings3
-// #endregion class-body-globalcontrolsettings3
+// #region class-body-dashboardglobalcontrolsettings3
+// #endregion class-body-dashboardglobalcontrolsettings3
 
 type BlockExperimentsWinRate struct {
 	Organization string `json:"organization"`
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                  string                  `const:"experiments-win-rate" json:"type"`
-	Title                  string                  `json:"title"`
-	Description            string                  `json:"description"`
-	SnapshotID             *string                 `json:"snapshotId,omitzero"`
-	Layout                 *Layout7                `json:"layout,omitzero"`
-	DateRange              BlockDateRange2         `json:"dateRange"`
-	Projects               []string                `json:"projects"`
-	ExperimentSearchString *string                 `json:"experimentSearchString,omitzero"`
-	Comparison             *BlockComparison3       `json:"comparison,omitzero"`
-	GlobalControlSettings  *GlobalControlSettings3 `json:"globalControlSettings,omitzero"`
-	ShowProjectBreakdown   bool                    `json:"showProjectBreakdown"`
+	type_                  string                           `const:"experiments-win-rate" json:"type"`
+	Title                  string                           `json:"title"`
+	Description            string                           `json:"description"`
+	SnapshotID             *string                          `json:"snapshotId,omitzero"`
+	Layout                 *DashboardLayout7                `json:"layout,omitzero"`
+	DateRange              BlockDateRange2                  `json:"dateRange"`
+	Projects               []string                         `json:"projects"`
+	ExperimentSearchString *string                          `json:"experimentSearchString,omitzero"`
+	Comparison             *BlockComparison3                `json:"comparison,omitzero"`
+	GlobalControlSettings  *DashboardGlobalControlSettings3 `json:"globalControlSettings,omitzero"`
+	ShowProjectBreakdown   bool                             `json:"showProjectBreakdown"`
 }
 
 func (b BlockExperimentsWinRate) MarshalJSON() ([]byte, error) {
@@ -2706,7 +2719,7 @@ func (b *BlockExperimentsWinRate) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentsWinRate) GetLayout() *Layout7 {
+func (b *BlockExperimentsWinRate) GetLayout() *DashboardLayout7 {
 	if b == nil {
 		return nil
 	}
@@ -2741,7 +2754,7 @@ func (b *BlockExperimentsWinRate) GetComparison() *BlockComparison3 {
 	return b.Comparison
 }
 
-func (b *BlockExperimentsWinRate) GetGlobalControlSettings() *GlobalControlSettings3 {
+func (b *BlockExperimentsWinRate) GetGlobalControlSettings() *DashboardGlobalControlSettings3 {
 	if b == nil {
 		return nil
 	}
@@ -2755,7 +2768,7 @@ func (b *BlockExperimentsWinRate) GetShowProjectBreakdown() bool {
 	return b.ShowProjectBreakdown
 }
 
-type Layout6 struct {
+type DashboardLayout6 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -2763,54 +2776,54 @@ type Layout6 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout6) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout6) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout6) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout6) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout6) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout6) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout6) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout6) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout6) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout6) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout6) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout6) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout6) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout6) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout6
-// #endregion class-body-layout6
+// #region class-body-dashboardlayout6
+// #endregion class-body-dashboardlayout6
 
 type BlockDateRangePredefined1 string
 
@@ -3098,63 +3111,63 @@ func (b *BlockComparison2) GetPreviousTimeFrame() *BlockPreviousTimeFrame2 {
 // #region class-body-blockcomparison2
 // #endregion class-body-blockcomparison2
 
-type GlobalControlSettings2 struct {
+type DashboardGlobalControlSettings2 struct {
 	DateRange              *bool `json:"dateRange,omitzero"`
 	Projects               *bool `json:"projects,omitzero"`
 	ExperimentSearchString *bool `json:"experimentSearchString,omitzero"`
 }
 
-func (g GlobalControlSettings2) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings2) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings2) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings2) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-func (g *GlobalControlSettings2) GetProjects() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings2) GetProjects() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.Projects
+	return d.Projects
 }
 
-func (g *GlobalControlSettings2) GetExperimentSearchString() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings2) GetExperimentSearchString() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.ExperimentSearchString
+	return d.ExperimentSearchString
 }
 
-// #region class-body-globalcontrolsettings2
-// #endregion class-body-globalcontrolsettings2
+// #region class-body-dashboardglobalcontrolsettings2
+// #endregion class-body-dashboardglobalcontrolsettings2
 
 type BlockExperimentsScaledImpact struct {
 	Organization string `json:"organization"`
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                  string                  `const:"experiments-scaled-impact" json:"type"`
-	Title                  string                  `json:"title"`
-	Description            string                  `json:"description"`
-	SnapshotID             *string                 `json:"snapshotId,omitzero"`
-	Layout                 *Layout6                `json:"layout,omitzero"`
-	DateRange              BlockDateRange1         `json:"dateRange"`
-	Projects               []string                `json:"projects"`
-	ExperimentSearchString *string                 `json:"experimentSearchString,omitzero"`
-	Comparison             *BlockComparison2       `json:"comparison,omitzero"`
-	GlobalControlSettings  *GlobalControlSettings2 `json:"globalControlSettings,omitzero"`
-	MetricID               string                  `json:"metricId"`
+	type_                  string                           `const:"experiments-scaled-impact" json:"type"`
+	Title                  string                           `json:"title"`
+	Description            string                           `json:"description"`
+	SnapshotID             *string                          `json:"snapshotId,omitzero"`
+	Layout                 *DashboardLayout6                `json:"layout,omitzero"`
+	DateRange              BlockDateRange1                  `json:"dateRange"`
+	Projects               []string                         `json:"projects"`
+	ExperimentSearchString *string                          `json:"experimentSearchString,omitzero"`
+	Comparison             *BlockComparison2                `json:"comparison,omitzero"`
+	GlobalControlSettings  *DashboardGlobalControlSettings2 `json:"globalControlSettings,omitzero"`
+	MetricID               string                           `json:"metricId"`
 }
 
 func (b BlockExperimentsScaledImpact) MarshalJSON() ([]byte, error) {
@@ -3214,7 +3227,7 @@ func (b *BlockExperimentsScaledImpact) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentsScaledImpact) GetLayout() *Layout6 {
+func (b *BlockExperimentsScaledImpact) GetLayout() *DashboardLayout6 {
 	if b == nil {
 		return nil
 	}
@@ -3249,7 +3262,7 @@ func (b *BlockExperimentsScaledImpact) GetComparison() *BlockComparison2 {
 	return b.Comparison
 }
 
-func (b *BlockExperimentsScaledImpact) GetGlobalControlSettings() *GlobalControlSettings2 {
+func (b *BlockExperimentsScaledImpact) GetGlobalControlSettings() *DashboardGlobalControlSettings2 {
 	if b == nil {
 		return nil
 	}
@@ -3263,7 +3276,7 @@ func (b *BlockExperimentsScaledImpact) GetMetricID() string {
 	return b.MetricID
 }
 
-type Layout5 struct {
+type DashboardLayout5 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -3271,54 +3284,54 @@ type Layout5 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout5) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout5) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout5) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout5) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout5) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout5) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout5) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout5) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout5) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout5) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout5) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout5) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout5) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout5) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout5
-// #endregion class-body-layout5
+// #region class-body-dashboardlayout5
+// #endregion class-body-dashboardlayout5
 
 type DashboardDifferenceType2 string
 
@@ -3343,26 +3356,26 @@ func (e *DashboardDifferenceType2) IsExact() bool {
 	return false
 }
 
-type StartDateRangePredefined string
+type BlockStartDateRangePredefined string
 
 const (
-	StartDateRangePredefinedToday            StartDateRangePredefined = "today"
-	StartDateRangePredefinedYesterday        StartDateRangePredefined = "yesterday"
-	StartDateRangePredefinedLast7Days        StartDateRangePredefined = "last7Days"
-	StartDateRangePredefinedLast30Days       StartDateRangePredefined = "last30Days"
-	StartDateRangePredefinedLast90Days       StartDateRangePredefined = "last90Days"
-	StartDateRangePredefinedLast12Months     StartDateRangePredefined = "last12Months"
-	StartDateRangePredefinedLastCalendarYear StartDateRangePredefined = "lastCalendarYear"
-	StartDateRangePredefinedCustomLookback   StartDateRangePredefined = "customLookback"
-	StartDateRangePredefinedCustomDateRange  StartDateRangePredefined = "customDateRange"
+	BlockStartDateRangePredefinedToday            BlockStartDateRangePredefined = "today"
+	BlockStartDateRangePredefinedYesterday        BlockStartDateRangePredefined = "yesterday"
+	BlockStartDateRangePredefinedLast7Days        BlockStartDateRangePredefined = "last7Days"
+	BlockStartDateRangePredefinedLast30Days       BlockStartDateRangePredefined = "last30Days"
+	BlockStartDateRangePredefinedLast90Days       BlockStartDateRangePredefined = "last90Days"
+	BlockStartDateRangePredefinedLast12Months     BlockStartDateRangePredefined = "last12Months"
+	BlockStartDateRangePredefinedLastCalendarYear BlockStartDateRangePredefined = "lastCalendarYear"
+	BlockStartDateRangePredefinedCustomLookback   BlockStartDateRangePredefined = "customLookback"
+	BlockStartDateRangePredefinedCustomDateRange  BlockStartDateRangePredefined = "customDateRange"
 )
 
-func (e StartDateRangePredefined) ToPointer() *StartDateRangePredefined {
+func (e BlockStartDateRangePredefined) ToPointer() *BlockStartDateRangePredefined {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *StartDateRangePredefined) IsExact() bool {
+func (e *BlockStartDateRangePredefined) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -3372,21 +3385,21 @@ func (e *StartDateRangePredefined) IsExact() bool {
 	return false
 }
 
-type StartDateRangeLookbackUnit string
+type BlockStartDateRangeLookbackUnit string
 
 const (
-	StartDateRangeLookbackUnitHour  StartDateRangeLookbackUnit = "hour"
-	StartDateRangeLookbackUnitDay   StartDateRangeLookbackUnit = "day"
-	StartDateRangeLookbackUnitWeek  StartDateRangeLookbackUnit = "week"
-	StartDateRangeLookbackUnitMonth StartDateRangeLookbackUnit = "month"
+	BlockStartDateRangeLookbackUnitHour  BlockStartDateRangeLookbackUnit = "hour"
+	BlockStartDateRangeLookbackUnitDay   BlockStartDateRangeLookbackUnit = "day"
+	BlockStartDateRangeLookbackUnitWeek  BlockStartDateRangeLookbackUnit = "week"
+	BlockStartDateRangeLookbackUnitMonth BlockStartDateRangeLookbackUnit = "month"
 )
 
-func (e StartDateRangeLookbackUnit) ToPointer() *StartDateRangeLookbackUnit {
+func (e BlockStartDateRangeLookbackUnit) ToPointer() *BlockStartDateRangeLookbackUnit {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *StartDateRangeLookbackUnit) IsExact() bool {
+func (e *BlockStartDateRangeLookbackUnit) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -3396,80 +3409,80 @@ func (e *StartDateRangeLookbackUnit) IsExact() bool {
 	return false
 }
 
-type StartDateRange struct {
-	Predefined    StartDateRangePredefined                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                    `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[StartDateRangeLookbackUnit] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                     `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                     `json:"endDate,omitzero"`
+type DashboardStartDateRange struct {
+	Predefined    BlockStartDateRangePredefined                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                         `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[BlockStartDateRangeLookbackUnit] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                          `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                          `json:"endDate,omitzero"`
 }
 
-func (s StartDateRange) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
+func (d DashboardStartDateRange) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (s *StartDateRange) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+func (d *DashboardStartDateRange) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (s *StartDateRange) GetPredefined() StartDateRangePredefined {
-	if s == nil {
-		return StartDateRangePredefined("")
+func (d *DashboardStartDateRange) GetPredefined() BlockStartDateRangePredefined {
+	if d == nil {
+		return BlockStartDateRangePredefined("")
 	}
-	return s.Predefined
+	return d.Predefined
 }
 
-func (s *StartDateRange) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if s == nil {
+func (d *DashboardStartDateRange) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if d == nil {
 		return nil
 	}
-	return s.LookbackValue
+	return d.LookbackValue
 }
 
-func (s *StartDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[StartDateRangeLookbackUnit] {
-	if s == nil {
+func (d *DashboardStartDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[BlockStartDateRangeLookbackUnit] {
+	if d == nil {
 		return nil
 	}
-	return s.LookbackUnit
+	return d.LookbackUnit
 }
 
-func (s *StartDateRange) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if s == nil {
+func (d *DashboardStartDateRange) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return s.StartDate
+	return d.StartDate
 }
 
-func (s *StartDateRange) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if s == nil {
+func (d *DashboardStartDateRange) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return s.EndDate
+	return d.EndDate
 }
 
-type EndDateRangePredefined string
+type BlockEndDateRangePredefined string
 
 const (
-	EndDateRangePredefinedToday            EndDateRangePredefined = "today"
-	EndDateRangePredefinedYesterday        EndDateRangePredefined = "yesterday"
-	EndDateRangePredefinedLast7Days        EndDateRangePredefined = "last7Days"
-	EndDateRangePredefinedLast30Days       EndDateRangePredefined = "last30Days"
-	EndDateRangePredefinedLast90Days       EndDateRangePredefined = "last90Days"
-	EndDateRangePredefinedLast12Months     EndDateRangePredefined = "last12Months"
-	EndDateRangePredefinedLastCalendarYear EndDateRangePredefined = "lastCalendarYear"
-	EndDateRangePredefinedCustomLookback   EndDateRangePredefined = "customLookback"
-	EndDateRangePredefinedCustomDateRange  EndDateRangePredefined = "customDateRange"
+	BlockEndDateRangePredefinedToday            BlockEndDateRangePredefined = "today"
+	BlockEndDateRangePredefinedYesterday        BlockEndDateRangePredefined = "yesterday"
+	BlockEndDateRangePredefinedLast7Days        BlockEndDateRangePredefined = "last7Days"
+	BlockEndDateRangePredefinedLast30Days       BlockEndDateRangePredefined = "last30Days"
+	BlockEndDateRangePredefinedLast90Days       BlockEndDateRangePredefined = "last90Days"
+	BlockEndDateRangePredefinedLast12Months     BlockEndDateRangePredefined = "last12Months"
+	BlockEndDateRangePredefinedLastCalendarYear BlockEndDateRangePredefined = "lastCalendarYear"
+	BlockEndDateRangePredefinedCustomLookback   BlockEndDateRangePredefined = "customLookback"
+	BlockEndDateRangePredefinedCustomDateRange  BlockEndDateRangePredefined = "customDateRange"
 )
 
-func (e EndDateRangePredefined) ToPointer() *EndDateRangePredefined {
+func (e BlockEndDateRangePredefined) ToPointer() *BlockEndDateRangePredefined {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *EndDateRangePredefined) IsExact() bool {
+func (e *BlockEndDateRangePredefined) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "today", "yesterday", "last7Days", "last30Days", "last90Days", "last12Months", "lastCalendarYear", "customLookback", "customDateRange":
@@ -3479,21 +3492,21 @@ func (e *EndDateRangePredefined) IsExact() bool {
 	return false
 }
 
-type EndDateRangeLookbackUnit string
+type BlockEndDateRangeLookbackUnit string
 
 const (
-	EndDateRangeLookbackUnitHour  EndDateRangeLookbackUnit = "hour"
-	EndDateRangeLookbackUnitDay   EndDateRangeLookbackUnit = "day"
-	EndDateRangeLookbackUnitWeek  EndDateRangeLookbackUnit = "week"
-	EndDateRangeLookbackUnitMonth EndDateRangeLookbackUnit = "month"
+	BlockEndDateRangeLookbackUnitHour  BlockEndDateRangeLookbackUnit = "hour"
+	BlockEndDateRangeLookbackUnitDay   BlockEndDateRangeLookbackUnit = "day"
+	BlockEndDateRangeLookbackUnitWeek  BlockEndDateRangeLookbackUnit = "week"
+	BlockEndDateRangeLookbackUnitMonth BlockEndDateRangeLookbackUnit = "month"
 )
 
-func (e EndDateRangeLookbackUnit) ToPointer() *EndDateRangeLookbackUnit {
+func (e BlockEndDateRangeLookbackUnit) ToPointer() *BlockEndDateRangeLookbackUnit {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *EndDateRangeLookbackUnit) IsExact() bool {
+func (e *BlockEndDateRangeLookbackUnit) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hour", "day", "week", "month":
@@ -3503,58 +3516,58 @@ func (e *EndDateRangeLookbackUnit) IsExact() bool {
 	return false
 }
 
-type EndDateRange struct {
-	Predefined    EndDateRangePredefined                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                  `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[EndDateRangeLookbackUnit] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                   `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                   `json:"endDate,omitzero"`
+type DashboardEndDateRange struct {
+	Predefined    BlockEndDateRangePredefined                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                       `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[BlockEndDateRangeLookbackUnit] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                        `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                        `json:"endDate,omitzero"`
 }
 
-func (e EndDateRange) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(e, "", false)
+func (d DashboardEndDateRange) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (e *EndDateRange) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+func (d *DashboardEndDateRange) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EndDateRange) GetPredefined() EndDateRangePredefined {
-	if e == nil {
-		return EndDateRangePredefined("")
+func (d *DashboardEndDateRange) GetPredefined() BlockEndDateRangePredefined {
+	if d == nil {
+		return BlockEndDateRangePredefined("")
 	}
-	return e.Predefined
+	return d.Predefined
 }
 
-func (e *EndDateRange) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if e == nil {
+func (d *DashboardEndDateRange) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if d == nil {
 		return nil
 	}
-	return e.LookbackValue
+	return d.LookbackValue
 }
 
-func (e *EndDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[EndDateRangeLookbackUnit] {
-	if e == nil {
+func (d *DashboardEndDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[BlockEndDateRangeLookbackUnit] {
+	if d == nil {
 		return nil
 	}
-	return e.LookbackUnit
+	return d.LookbackUnit
 }
 
-func (e *EndDateRange) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if e == nil {
+func (d *DashboardEndDateRange) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return e.StartDate
+	return d.StartDate
 }
 
-func (e *EndDateRange) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if e == nil {
+func (d *DashboardEndDateRange) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if d == nil {
 		return nil
 	}
-	return e.EndDate
+	return d.EndDate
 }
 
 type DashboardColumn struct {
@@ -3587,66 +3600,66 @@ func (d *DashboardColumn) GetVisible() bool {
 	return d.Visible
 }
 
-type GlobalControlSettings1 struct {
+type DashboardGlobalControlSettings1 struct {
 	DateRange              *bool `json:"dateRange,omitzero"`
 	Projects               *bool `json:"projects,omitzero"`
 	ExperimentSearchString *bool `json:"experimentSearchString,omitzero"`
 }
 
-func (g GlobalControlSettings1) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+func (d DashboardGlobalControlSettings1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (g *GlobalControlSettings1) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+func (d *DashboardGlobalControlSettings1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GlobalControlSettings1) GetDateRange() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings1) GetDateRange() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.DateRange
+	return d.DateRange
 }
 
-func (g *GlobalControlSettings1) GetProjects() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings1) GetProjects() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.Projects
+	return d.Projects
 }
 
-func (g *GlobalControlSettings1) GetExperimentSearchString() *bool {
-	if g == nil {
+func (d *DashboardGlobalControlSettings1) GetExperimentSearchString() *bool {
+	if d == nil {
 		return nil
 	}
-	return g.ExperimentSearchString
+	return d.ExperimentSearchString
 }
 
-// #region class-body-globalcontrolsettings1
-// #endregion class-body-globalcontrolsettings1
+// #region class-body-dashboardglobalcontrolsettings1
+// #endregion class-body-dashboardglobalcontrolsettings1
 
 type BlockMetricExperiments struct {
 	Organization string `json:"organization"`
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                  string                   `const:"metric-experiments" json:"type"`
-	Title                  string                   `json:"title"`
-	Description            string                   `json:"description"`
-	SnapshotID             *string                  `json:"snapshotId,omitzero"`
-	Layout                 *Layout5                 `json:"layout,omitzero"`
-	MetricID               string                   `json:"metricId"`
-	Projects               []string                 `json:"projects"`
-	ExperimentSearchString string                   `json:"experimentSearchString"`
-	DifferenceType         DashboardDifferenceType2 `json:"differenceType"`
-	Bandits                bool                     `json:"bandits"`
-	StartDateRange         *StartDateRange          `json:"startDateRange,omitzero"`
-	EndDateRange           *EndDateRange            `json:"endDateRange,omitzero"`
-	Columns                []DashboardColumn        `json:"columns,omitzero"`
-	GlobalControlSettings  *GlobalControlSettings1  `json:"globalControlSettings,omitzero"`
+	type_                  string                           `const:"metric-experiments" json:"type"`
+	Title                  string                           `json:"title"`
+	Description            string                           `json:"description"`
+	SnapshotID             *string                          `json:"snapshotId,omitzero"`
+	Layout                 *DashboardLayout5                `json:"layout,omitzero"`
+	MetricID               string                           `json:"metricId"`
+	Projects               []string                         `json:"projects"`
+	ExperimentSearchString string                           `json:"experimentSearchString"`
+	DifferenceType         DashboardDifferenceType2         `json:"differenceType"`
+	Bandits                bool                             `json:"bandits"`
+	StartDateRange         *DashboardStartDateRange         `json:"startDateRange,omitzero"`
+	EndDateRange           *DashboardEndDateRange           `json:"endDateRange,omitzero"`
+	Columns                []DashboardColumn                `json:"columns,omitzero"`
+	GlobalControlSettings  *DashboardGlobalControlSettings1 `json:"globalControlSettings,omitzero"`
 }
 
 func (b BlockMetricExperiments) MarshalJSON() ([]byte, error) {
@@ -3706,7 +3719,7 @@ func (b *BlockMetricExperiments) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockMetricExperiments) GetLayout() *Layout5 {
+func (b *BlockMetricExperiments) GetLayout() *DashboardLayout5 {
 	if b == nil {
 		return nil
 	}
@@ -3748,14 +3761,14 @@ func (b *BlockMetricExperiments) GetBandits() bool {
 	return b.Bandits
 }
 
-func (b *BlockMetricExperiments) GetStartDateRange() *StartDateRange {
+func (b *BlockMetricExperiments) GetStartDateRange() *DashboardStartDateRange {
 	if b == nil {
 		return nil
 	}
 	return b.StartDateRange
 }
 
-func (b *BlockMetricExperiments) GetEndDateRange() *EndDateRange {
+func (b *BlockMetricExperiments) GetEndDateRange() *DashboardEndDateRange {
 	if b == nil {
 		return nil
 	}
@@ -3769,14 +3782,14 @@ func (b *BlockMetricExperiments) GetColumns() []DashboardColumn {
 	return b.Columns
 }
 
-func (b *BlockMetricExperiments) GetGlobalControlSettings() *GlobalControlSettings1 {
+func (b *BlockMetricExperiments) GetGlobalControlSettings() *DashboardGlobalControlSettings1 {
 	if b == nil {
 		return nil
 	}
 	return b.GlobalControlSettings
 }
 
-type Layout4 struct {
+type DashboardLayout4 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -3784,54 +3797,54 @@ type Layout4 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout4) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout4) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout4) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout4) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout4) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout4) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout4) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout4) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout4) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout4) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout4) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout4) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout4) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout4) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout4
-// #endregion class-body-layout4
+// #region class-body-dashboardlayout4
+// #endregion class-body-dashboardlayout4
 
 type DashboardDifferenceType1 string
 
@@ -3856,23 +3869,23 @@ func (e *DashboardDifferenceType1) IsExact() bool {
 	return false
 }
 
-type ColumnsFilter1 string
+type DashboardColumnsFilter1 string
 
 const (
-	ColumnsFilter1MetricAndVariationNames ColumnsFilter1 = "Metric & Variation Names"
-	ColumnsFilter1BaselineAverage         ColumnsFilter1 = "Baseline Average"
-	ColumnsFilter1VariationAverages       ColumnsFilter1 = "Variation Averages"
-	ColumnsFilter1ChanceToWin             ColumnsFilter1 = "Chance to Win"
-	ColumnsFilter1CiGraph                 ColumnsFilter1 = "CI Graph"
-	ColumnsFilter1Lift                    ColumnsFilter1 = "Lift"
+	DashboardColumnsFilter1MetricAndVariationNames DashboardColumnsFilter1 = "Metric & Variation Names"
+	DashboardColumnsFilter1BaselineAverage         DashboardColumnsFilter1 = "Baseline Average"
+	DashboardColumnsFilter1VariationAverages       DashboardColumnsFilter1 = "Variation Averages"
+	DashboardColumnsFilter1ChanceToWin             DashboardColumnsFilter1 = "Chance to Win"
+	DashboardColumnsFilter1CiGraph                 DashboardColumnsFilter1 = "CI Graph"
+	DashboardColumnsFilter1Lift                    DashboardColumnsFilter1 = "Lift"
 )
 
-func (e ColumnsFilter1) ToPointer() *ColumnsFilter1 {
+func (e DashboardColumnsFilter1) ToPointer() *DashboardColumnsFilter1 {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ColumnsFilter1) IsExact() bool {
+func (e *DashboardColumnsFilter1) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "Metric & Variation Names", "Baseline Average", "Variation Averages", "Chance to Win", "CI Graph", "Lift":
@@ -3906,19 +3919,19 @@ func (e *DashboardSortBy1) IsExact() bool {
 	return false
 }
 
-type SortDirection1 string
+type DashboardSortDirection1 string
 
 const (
-	SortDirection1Asc  SortDirection1 = "asc"
-	SortDirection1Desc SortDirection1 = "desc"
+	DashboardSortDirection1Asc  DashboardSortDirection1 = "asc"
+	DashboardSortDirection1Desc DashboardSortDirection1 = "desc"
 )
 
-func (e SortDirection1) ToPointer() *SortDirection1 {
+func (e DashboardSortDirection1) ToPointer() *DashboardSortDirection1 {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SortDirection1) IsExact() bool {
+func (e *DashboardSortDirection1) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "asc", "desc":
@@ -3933,21 +3946,21 @@ type BlockExperimentMetric struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_           string                   `const:"experiment-metric" json:"type"`
-	Title           string                   `json:"title"`
-	Description     string                   `json:"description"`
-	SnapshotID      string                   `json:"snapshotId"`
-	Layout          *Layout4                 `json:"layout,omitzero"`
-	ExperimentID    string                   `json:"experimentId"`
-	MetricIds       []string                 `json:"metricIds"`
-	VariationIds    []string                 `json:"variationIds"`
-	BaselineRow     float64                  `json:"baselineRow"`
-	DifferenceType  DashboardDifferenceType1 `json:"differenceType"`
-	ColumnsFilter   []ColumnsFilter1         `json:"columnsFilter"`
-	SliceTagsFilter []string                 `json:"sliceTagsFilter"`
-	MetricTagFilter []string                 `json:"metricTagFilter"`
-	SortBy          *DashboardSortBy1        `json:"sortBy"`
-	SortDirection   *SortDirection1          `json:"sortDirection"`
+	type_           string                    `const:"experiment-metric" json:"type"`
+	Title           string                    `json:"title"`
+	Description     string                    `json:"description"`
+	SnapshotID      string                    `json:"snapshotId"`
+	Layout          *DashboardLayout4         `json:"layout,omitzero"`
+	ExperimentID    string                    `json:"experimentId"`
+	MetricIds       []string                  `json:"metricIds"`
+	VariationIds    []string                  `json:"variationIds"`
+	BaselineRow     float64                   `json:"baselineRow"`
+	DifferenceType  DashboardDifferenceType1  `json:"differenceType"`
+	ColumnsFilter   []DashboardColumnsFilter1 `json:"columnsFilter"`
+	SliceTagsFilter []string                  `json:"sliceTagsFilter"`
+	MetricTagFilter []string                  `json:"metricTagFilter"`
+	SortBy          *DashboardSortBy1         `json:"sortBy"`
+	SortDirection   *DashboardSortDirection1  `json:"sortDirection"`
 }
 
 func (b BlockExperimentMetric) MarshalJSON() ([]byte, error) {
@@ -4007,7 +4020,7 @@ func (b *BlockExperimentMetric) GetSnapshotID() string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentMetric) GetLayout() *Layout4 {
+func (b *BlockExperimentMetric) GetLayout() *DashboardLayout4 {
 	if b == nil {
 		return nil
 	}
@@ -4049,9 +4062,9 @@ func (b *BlockExperimentMetric) GetDifferenceType() DashboardDifferenceType1 {
 	return b.DifferenceType
 }
 
-func (b *BlockExperimentMetric) GetColumnsFilter() []ColumnsFilter1 {
+func (b *BlockExperimentMetric) GetColumnsFilter() []DashboardColumnsFilter1 {
 	if b == nil {
-		return []ColumnsFilter1{}
+		return []DashboardColumnsFilter1{}
 	}
 	return b.ColumnsFilter
 }
@@ -4077,14 +4090,14 @@ func (b *BlockExperimentMetric) GetSortBy() *DashboardSortBy1 {
 	return b.SortBy
 }
 
-func (b *BlockExperimentMetric) GetSortDirection() *SortDirection1 {
+func (b *BlockExperimentMetric) GetSortDirection() *DashboardSortDirection1 {
 	if b == nil {
 		return nil
 	}
 	return b.SortDirection
 }
 
-type Layout3 struct {
+type DashboardLayout3 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -4092,70 +4105,70 @@ type Layout3 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout3) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout3) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout3) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout3) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout3) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout3) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout3) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout3) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout3) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout3) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout3) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout3) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout3) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout3) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout3
-// #endregion class-body-layout3
+// #region class-body-dashboardlayout3
+// #endregion class-body-dashboardlayout3
 
 type BlockExperimentMetadata struct {
 	Organization string `json:"organization"`
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_               string   `const:"experiment-metadata" json:"type"`
-	Title               string   `json:"title"`
-	Description         string   `json:"description"`
-	SnapshotID          *string  `json:"snapshotId,omitzero"`
-	Layout              *Layout3 `json:"layout,omitzero"`
-	ExperimentID        string   `json:"experimentId"`
-	ShowDescription     bool     `json:"showDescription"`
-	ShowHypothesis      bool     `json:"showHypothesis"`
-	ShowVariationImages bool     `json:"showVariationImages"`
-	VariationIds        []string `json:"variationIds,omitzero"`
+	type_               string            `const:"experiment-metadata" json:"type"`
+	Title               string            `json:"title"`
+	Description         string            `json:"description"`
+	SnapshotID          *string           `json:"snapshotId,omitzero"`
+	Layout              *DashboardLayout3 `json:"layout,omitzero"`
+	ExperimentID        string            `json:"experimentId"`
+	ShowDescription     bool              `json:"showDescription"`
+	ShowHypothesis      bool              `json:"showHypothesis"`
+	ShowVariationImages bool              `json:"showVariationImages"`
+	VariationIds        []string          `json:"variationIds,omitzero"`
 }
 
 func (b BlockExperimentMetadata) MarshalJSON() ([]byte, error) {
@@ -4215,7 +4228,7 @@ func (b *BlockExperimentMetadata) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockExperimentMetadata) GetLayout() *Layout3 {
+func (b *BlockExperimentMetadata) GetLayout() *DashboardLayout3 {
 	if b == nil {
 		return nil
 	}
@@ -4257,7 +4270,7 @@ func (b *BlockExperimentMetadata) GetVariationIds() []string {
 	return b.VariationIds
 }
 
-type Layout2 struct {
+type DashboardLayout2 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -4265,66 +4278,66 @@ type Layout2 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout2) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout2) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout2) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout2) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout2) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout2) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout2) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout2) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout2) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout2) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout2) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout2) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout2
-// #endregion class-body-layout2
+// #region class-body-dashboardlayout2
+// #endregion class-body-dashboardlayout2
 
 type BlockMarkdown struct {
 	Organization string `json:"organization"`
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_       string   `const:"markdown" json:"type"`
-	Title       string   `json:"title"`
-	Description string   `json:"description"`
-	SnapshotID  *string  `json:"snapshotId,omitzero"`
-	Layout      *Layout2 `json:"layout,omitzero"`
-	Content     string   `json:"content"`
+	type_       string            `const:"markdown" json:"type"`
+	Title       string            `json:"title"`
+	Description string            `json:"description"`
+	SnapshotID  *string           `json:"snapshotId,omitzero"`
+	Layout      *DashboardLayout2 `json:"layout,omitzero"`
+	Content     string            `json:"content"`
 }
 
 func (b BlockMarkdown) MarshalJSON() ([]byte, error) {
@@ -4384,7 +4397,7 @@ func (b *BlockMarkdown) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockMarkdown) GetLayout() *Layout2 {
+func (b *BlockMarkdown) GetLayout() *DashboardLayout2 {
 	if b == nil {
 		return nil
 	}
@@ -4398,7 +4411,7 @@ func (b *BlockMarkdown) GetContent() string {
 	return b.Content
 }
 
-type Layout1 struct {
+type DashboardLayout1 struct {
 	X      int64 `json:"x"`
 	Y      int64 `json:"y"`
 	W      int64 `json:"w"`
@@ -4406,69 +4419,69 @@ type Layout1 struct {
 	Static *bool `json:"static,omitzero"`
 }
 
-func (l Layout1) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+func (d DashboardLayout1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
 }
 
-func (l *Layout1) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+func (d *DashboardLayout1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (l *Layout1) GetX() int64 {
-	if l == nil {
+func (d *DashboardLayout1) GetX() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.X
+	return d.X
 }
 
-func (l *Layout1) GetY() int64 {
-	if l == nil {
+func (d *DashboardLayout1) GetY() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.Y
+	return d.Y
 }
 
-func (l *Layout1) GetW() int64 {
-	if l == nil {
+func (d *DashboardLayout1) GetW() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.W
+	return d.W
 }
 
-func (l *Layout1) GetH() int64 {
-	if l == nil {
+func (d *DashboardLayout1) GetH() int64 {
+	if d == nil {
 		return 0
 	}
-	return l.H
+	return d.H
 }
 
-func (l *Layout1) GetStatic() *bool {
-	if l == nil {
+func (d *DashboardLayout1) GetStatic() *bool {
+	if d == nil {
 		return nil
 	}
-	return l.Static
+	return d.Static
 }
 
-// #region class-body-layout1
-// #endregion class-body-layout1
+// #region class-body-dashboardlayout1
+// #endregion class-body-dashboardlayout1
 
-type VisualizationType string
+type DashboardVisualizationType string
 
 const (
-	VisualizationTypeHistogram  VisualizationType = "histogram"
-	VisualizationTypeBigNumber  VisualizationType = "bigNumber"
-	VisualizationTypeTimeseries VisualizationType = "timeseries"
+	DashboardVisualizationTypeHistogram  DashboardVisualizationType = "histogram"
+	DashboardVisualizationTypeBigNumber  DashboardVisualizationType = "bigNumber"
+	DashboardVisualizationTypeTimeseries DashboardVisualizationType = "timeseries"
 )
 
-func (e VisualizationType) ToPointer() *VisualizationType {
+func (e DashboardVisualizationType) ToPointer() *DashboardVisualizationType {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *VisualizationType) IsExact() bool {
+func (e *DashboardVisualizationType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "histogram", "bigNumber", "timeseries":
@@ -4676,22 +4689,22 @@ func (b *BlockComparison1) GetPreviousTimeFrame() *BlockPreviousTimeFrame1 {
 // #region class-body-blockcomparison1
 // #endregion class-body-blockcomparison1
 
-type PopulationType string
+type DashboardPopulationType string
 
 const (
-	PopulationTypeMetric        PopulationType = "metric"
-	PopulationTypeFactTable     PopulationType = "factTable"
-	PopulationTypeExposureQuery PopulationType = "exposureQuery"
-	PopulationTypePopulation    PopulationType = "population"
-	PopulationTypeSegment       PopulationType = "segment"
+	DashboardPopulationTypeMetric        DashboardPopulationType = "metric"
+	DashboardPopulationTypeFactTable     DashboardPopulationType = "factTable"
+	DashboardPopulationTypeExposureQuery DashboardPopulationType = "exposureQuery"
+	DashboardPopulationTypePopulation    DashboardPopulationType = "population"
+	DashboardPopulationTypeSegment       DashboardPopulationType = "segment"
 )
 
-func (e PopulationType) ToPointer() *PopulationType {
+func (e DashboardPopulationType) ToPointer() *DashboardPopulationType {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PopulationType) IsExact() bool {
+func (e *DashboardPopulationType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "metric", "factTable", "exposureQuery", "population", "segment":
@@ -4702,14 +4715,14 @@ func (e *PopulationType) IsExact() bool {
 }
 
 type DashboardAnalysisSettings struct {
-	UserIDType                   string         `json:"userIdType"`
-	LookbackDays                 float64        `json:"lookbackDays"`
-	PopulationType               PopulationType `json:"populationType"`
-	PopulationID                 *string        `json:"populationId"`
-	AdditionalNumeratorFilters   []string       `json:"additionalNumeratorFilters,omitzero"`
-	AdditionalDenominatorFilters []string       `json:"additionalDenominatorFilters,omitzero"`
-	StartDate                    string         `json:"startDate"`
-	EndDate                      string         `json:"endDate"`
+	UserIDType                   string                  `json:"userIdType"`
+	LookbackDays                 float64                 `json:"lookbackDays"`
+	PopulationType               DashboardPopulationType `json:"populationType"`
+	PopulationID                 *string                 `json:"populationId"`
+	AdditionalNumeratorFilters   []string                `json:"additionalNumeratorFilters,omitzero"`
+	AdditionalDenominatorFilters []string                `json:"additionalDenominatorFilters,omitzero"`
+	StartDate                    string                  `json:"startDate"`
+	EndDate                      string                  `json:"endDate"`
 }
 
 func (d DashboardAnalysisSettings) MarshalJSON() ([]byte, error) {
@@ -4737,9 +4750,9 @@ func (d *DashboardAnalysisSettings) GetLookbackDays() float64 {
 	return d.LookbackDays
 }
 
-func (d *DashboardAnalysisSettings) GetPopulationType() PopulationType {
+func (d *DashboardAnalysisSettings) GetPopulationType() DashboardPopulationType {
 	if d == nil {
-		return PopulationType("")
+		return DashboardPopulationType("")
 	}
 	return d.PopulationType
 }
@@ -4784,18 +4797,18 @@ type BlockMetricExplorer struct {
 	ID           string `json:"id"`
 	UID          string `json:"uid"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                      string                    `const:"metric-explorer" json:"type"`
-	Title                      string                    `json:"title"`
-	Description                string                    `json:"description"`
-	SnapshotID                 *string                   `json:"snapshotId,omitzero"`
-	Layout                     *Layout1                  `json:"layout,omitzero"`
-	FactMetricID               string                    `json:"factMetricId"`
-	VisualizationType          VisualizationType         `json:"visualizationType"`
-	ValueType                  DashboardValueType        `json:"valueType"`
-	MetricAnalysisID           string                    `json:"metricAnalysisId"`
-	Comparison                 *BlockComparison1         `json:"comparison,omitzero"`
-	ComparisonMetricAnalysisID *string                   `json:"comparisonMetricAnalysisId,omitzero"`
-	AnalysisSettings           DashboardAnalysisSettings `json:"analysisSettings"`
+	type_                      string                     `const:"metric-explorer" json:"type"`
+	Title                      string                     `json:"title"`
+	Description                string                     `json:"description"`
+	SnapshotID                 *string                    `json:"snapshotId,omitzero"`
+	Layout                     *DashboardLayout1          `json:"layout,omitzero"`
+	FactMetricID               string                     `json:"factMetricId"`
+	VisualizationType          DashboardVisualizationType `json:"visualizationType"`
+	ValueType                  DashboardValueType         `json:"valueType"`
+	MetricAnalysisID           string                     `json:"metricAnalysisId"`
+	Comparison                 *BlockComparison1          `json:"comparison,omitzero"`
+	ComparisonMetricAnalysisID *string                    `json:"comparisonMetricAnalysisId,omitzero"`
+	AnalysisSettings           DashboardAnalysisSettings  `json:"analysisSettings"`
 }
 
 func (b BlockMetricExplorer) MarshalJSON() ([]byte, error) {
@@ -4855,7 +4868,7 @@ func (b *BlockMetricExplorer) GetSnapshotID() *string {
 	return b.SnapshotID
 }
 
-func (b *BlockMetricExplorer) GetLayout() *Layout1 {
+func (b *BlockMetricExplorer) GetLayout() *DashboardLayout1 {
 	if b == nil {
 		return nil
 	}
@@ -4869,9 +4882,9 @@ func (b *BlockMetricExplorer) GetFactMetricID() string {
 	return b.FactMetricID
 }
 
-func (b *BlockMetricExplorer) GetVisualizationType() VisualizationType {
+func (b *BlockMetricExplorer) GetVisualizationType() DashboardVisualizationType {
 	if b == nil {
-		return VisualizationType("")
+		return DashboardVisualizationType("")
 	}
 	return b.VisualizationType
 }
@@ -5381,30 +5394,32 @@ func (u Block) MarshalJSON() ([]byte, error) {
 }
 
 type Dashboard struct {
-	ID                string              `json:"id"`
-	UID               string              `json:"uid"`
-	Organization      string              `json:"organization"`
-	ExperimentID      *string             `json:"experimentId,omitzero"`
-	IsDefault         bool                `json:"isDefault"`
-	IsDeleted         bool                `json:"isDeleted"`
-	UserID            string              `json:"userId"`
-	EditLevel         EditLevel           `json:"editLevel"`
-	ShareLevel        DashboardShareLevel `json:"shareLevel"`
-	EnableAutoUpdates bool                `json:"enableAutoUpdates"`
-	UpdateSchedule    *UpdateSchedule     `json:"updateSchedule,omitzero"`
-	Title             string              `json:"title"`
-	GlobalControls    *GlobalControls     `json:"globalControls,omitzero"`
-	Comparison        *Comparison         `json:"comparison,omitzero"`
-	Grid              *Grid               `json:"grid,omitzero"`
-	Projects          []string            `json:"projects,omitzero"`
-	NextUpdate        *time.Time          `json:"nextUpdate,omitzero"`
-	LastUpdated       *time.Time          `json:"lastUpdated,omitzero"`
-	DateCreated       time.Time           `json:"dateCreated"`
-	DateUpdated       time.Time           `json:"dateUpdated"`
-	Blocks            []Block             `json:"blocks"`
-	// The userId of the owner (or raw owner name/email for legacy records)
+	ID                string                   `json:"id"`
+	UID               string                   `json:"uid"`
+	Organization      string                   `json:"organization"`
+	ExperimentID      *string                  `json:"experimentId,omitzero"`
+	IsDefault         bool                     `json:"isDefault"`
+	IsDeleted         bool                     `json:"isDeleted"`
+	IsDraft           *bool                    `json:"isDraft,omitzero"`
+	PublishedVersion  *int64                   `json:"publishedVersion,omitzero"`
+	UserID            string                   `json:"userId"`
+	EditLevel         EditLevel                `json:"editLevel"`
+	ShareLevel        DashboardShareLevel      `json:"shareLevel"`
+	EnableAutoUpdates bool                     `json:"enableAutoUpdates"`
+	UpdateSchedule    *UpdateSchedule          `json:"updateSchedule,omitzero"`
+	Title             string                   `json:"title"`
+	GlobalControls    *DashboardGlobalControls `json:"globalControls,omitzero"`
+	Comparison        *DashboardComparison     `json:"comparison,omitzero"`
+	Grid              *Grid                    `json:"grid,omitzero"`
+	Projects          []string                 `json:"projects,omitzero"`
+	NextUpdate        *time.Time               `json:"nextUpdate,omitzero"`
+	LastUpdated       *time.Time               `json:"lastUpdated,omitzero"`
+	DateCreated       time.Time                `json:"dateCreated"`
+	DateUpdated       time.Time                `json:"dateUpdated"`
+	Blocks            []Block                  `json:"blocks"`
+	// The userId of the owner (or raw owner name/email for legacy records). An owner set by email comes back here as its userId; compare against `ownerEmail` instead.
 	Owner string `json:"owner"`
-	// The email address of the owner, when the owner can be resolved to a known user.
+	// The email address of the owner, when the owner can be resolved to a known user. Matches an `owner` that was sent as an email address.
 	OwnerEmail *string `json:"ownerEmail,omitzero"`
 }
 
@@ -5459,6 +5474,20 @@ func (d *Dashboard) GetIsDeleted() bool {
 		return false
 	}
 	return d.IsDeleted
+}
+
+func (d *Dashboard) GetIsDraft() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.IsDraft
+}
+
+func (d *Dashboard) GetPublishedVersion() *int64 {
+	if d == nil {
+		return nil
+	}
+	return d.PublishedVersion
 }
 
 func (d *Dashboard) GetUserID() string {
@@ -5517,14 +5546,14 @@ func (d *Dashboard) GetTitle() string {
 	return d.Title
 }
 
-func (d *Dashboard) GetGlobalControls() *GlobalControls {
+func (d *Dashboard) GetGlobalControls() *DashboardGlobalControls {
 	if d == nil {
 		return nil
 	}
 	return d.GlobalControls
 }
 
-func (d *Dashboard) GetComparison() *Comparison {
+func (d *Dashboard) GetComparison() *DashboardComparison {
 	if d == nil {
 		return nil
 	}

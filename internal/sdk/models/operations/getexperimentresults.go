@@ -3,8 +3,8 @@
 package operations
 
 import (
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type GetExperimentResultsRequest struct {
@@ -39,7 +39,20 @@ func (g *GetExperimentResultsRequest) GetDimension() *string {
 // GetExperimentResultsResponseBody - Successful response
 type GetExperimentResultsResponseBody struct {
 	Experiment components.ExperimentWithEnhancedStatus `json:"experiment"`
-	Result     components.ExperimentResults1           `json:"result"`
+	// Interesting findings about these results that are worth a look, most important first. At most 10 are returned, so less important findings may be left out. An empty list means there is nothing to surface.
+	Advisories []components.Advisory         `json:"advisories,omitzero"`
+	Result     components.ExperimentResults1 `json:"result"`
+}
+
+func (g GetExperimentResultsResponseBody) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetExperimentResultsResponseBody) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetExperimentResultsResponseBody) GetExperiment() components.ExperimentWithEnhancedStatus {
@@ -47,6 +60,13 @@ func (g *GetExperimentResultsResponseBody) GetExperiment() components.Experiment
 		return components.ExperimentWithEnhancedStatus{}
 	}
 	return g.Experiment
+}
+
+func (g *GetExperimentResultsResponseBody) GetAdvisories() []components.Advisory {
+	if g == nil {
+		return nil
+	}
+	return g.Advisories
 }
 
 func (g *GetExperimentResultsResponseBody) GetResult() components.ExperimentResults1 {

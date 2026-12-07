@@ -43,8 +43,6 @@ growthbook fact-metrics create [flags]
       --quantile-settings string                Controls the settings for quantile metrics (mandatory if metricType is "quantile")
       --regression-adjustment-settings string   Controls the regression adjustment (CUPED) settings for the metric
       --replaces stringArray                    Ids of older metrics (legacy or fact) that this metric supersedes, for example the legacy metric it was migrated from. Cannot include this metric's own id. Informational only - GrowthBook uses it to link the old and new definitions in the UI and to keep showing results from a snapshot that was created before an experiment switched to this metric. This field can only be set through the API.
-      --risk-threshold-danger float             No longer used. Accepted and ignored.
-      --risk-threshold-success float            No longer used. Accepted and ignored.
       --tags stringArray                        Tags for filtering and grouping. Use these instead of encoding groups in names.
       --target-mde float                        The percentage change that you want to reliably detect before ending an experiment, as a proportion (e.g. put 0.1 for 10%). This is used to estimate the "Days Left" for running experiments.
   -w, --window-settings string                  Controls the conversion window for the metric

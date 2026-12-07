@@ -1055,27 +1055,14 @@ actions:
     remove: true
   - target: $..[?(@.name=="skipSchemaValidation")].schema
     update: { type: boolean }
-  # Empty-object request bodies marked required force a meaningless --body-param '{}'
-  # on the CLI (the generated doc examples themselves fail without it). Mark them
-  # optional; express's json parser defaults an absent body to {} so the server's
-  # z.object({}) still validates. Retire when the back-end marks these bodies
-  # optional at source (tracked in a repo issue).
-  - target: $..[?(@.operationId=="postFeatureRevisionDiscard")].requestBody
-    update: { required: false }
-  - target: $..[?(@.operationId=="postFeatureRevisionDiscardV2")].requestBody
-    update: { required: false }
-  - target: $..[?(@.operationId=="postFeatureRevisionRecallReviewV2")].requestBody
-    update: { required: false }
-  - target: $..[?(@.operationId=="postFeatureRevisionUndoReviewV2")].requestBody
-    update: { required: false }
-  - target: $..[?(@.operationId=="postFeatureRevisionReopenV2")].requestBody
-    update: { required: false }
-  - target: $..[?(@.operationId=="deleteFeatureRevisionLogEntryV2")].requestBody
-    update: { required: false }
-  - target: $..[?(@.operationId=="postConfigRevisionRecallReview")].requestBody
-    update: { required: false }
-  - target: $..[?(@.operationId=="postConfigRevisionReopen")].requestBody
-    update: { required: false }
+  # Empty-object request bodies only add a meaningless --body/--body-param '{}'. The
+  # back-end dropped them from every other revision group in 5.0.0; drop these to match.
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionRecallReview")].requestBody
+    remove: true
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionReopen")].requestBody
+    remove: true
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionUndoReview")].requestBody
+    remove: true
   # 5. Drop the deprecated `ignoreWarnings` / `skipSchemaValidation` QUERY params.
   #
   # The back-end moved both into the request body (growthbook#6397) and kept the
@@ -1178,6 +1165,65 @@ actions:
     update: { x-speakeasy-name-override: refresh }
   - target: $..[?(@.operationId=="postQueryCancel")]
     update: { x-speakeasy-name-override: cancel }
+  - target: $..[?(@.operationId=="postDataSource")]
+    update: { x-speakeasy-name-override: create }
+  # dashboards drafts — the group already says "dashboard".
+  - target: $..[?(@.operationId=="getDashboardDraft")]
+    update: { x-speakeasy-name-override: get-draft }
+  - target: $..[?(@.operationId=="updateDashboardDraft")]
+    update: { x-speakeasy-name-override: update-draft }
+  - target: $..[?(@.operationId=="addDashboardDraftBlock")]
+    update: { x-speakeasy-name-override: add-draft-block }
+  - target: $..[?(@.operationId=="replaceDashboardDraftBlock")]
+    update: { x-speakeasy-name-override: replace-draft-block }
+  - target: $..[?(@.operationId=="removeDashboardDraftBlock")]
+    update: { x-speakeasy-name-override: remove-draft-block }
+  - target: $..[?(@.operationId=="publishDashboardDraft")]
+    update: { x-speakeasy-name-override: publish-draft }
+  # SDK-connection-revisions — config-revisions verbs; webhooks follow feature-revisions' add/update/delete-rule.
+  # Without the two list overrides, getSdkConnectionRevisions and getSdkConnectionRevision both become `get`.
+  - target: $..[?(@.operationId=="listSdkConnectionRevisions")]
+    update: { x-speakeasy-name-override: list }
+  - target: $..[?(@.operationId=="getSdkConnectionRevisions")]
+    update: { x-speakeasy-name-override: list-for-sdk-connection }
+  - target: $..[?(@.operationId=="getSdkConnectionRevision")]
+    update: { x-speakeasy-name-override: get }
+  - target: $..[?(@.operationId=="postSdkConnectionRevision")]
+    update: { x-speakeasy-name-override: create }
+  - target: $..[?(@.operationId=="getSdkConnectionRevisionLatest")]
+    update: { x-speakeasy-name-override: latest }
+  - target: $..[?(@.operationId=="getSdkConnectionRevisionMergeStatus")]
+    update: { x-speakeasy-name-override: merge-status }
+  - target: $..[?(@.operationId=="putSdkConnectionRevisionSettings")]
+    update: { x-speakeasy-name-override: set-settings }
+  - target: $..[?(@.operationId=="putSdkConnectionRevisionArchive")]
+    update: { x-speakeasy-name-override: archive }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionWebhook")]
+    update: { x-speakeasy-name-override: add-webhook }
+  - target: $..[?(@.operationId=="putSdkConnectionRevisionWebhook")]
+    update: { x-speakeasy-name-override: update-webhook }
+  - target: $..[?(@.operationId=="deleteSdkConnectionRevisionWebhook")]
+    update: { x-speakeasy-name-override: delete-webhook }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionRequestReview")]
+    update: { x-speakeasy-name-override: request-review }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionSubmitReview")]
+    update: { x-speakeasy-name-override: submit-review }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionRecallReview")]
+    update: { x-speakeasy-name-override: recall-review }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionUndoReview")]
+    update: { x-speakeasy-name-override: undo-review }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionReopen")]
+    update: { x-speakeasy-name-override: reopen }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionSchedulePublish")]
+    update: { x-speakeasy-name-override: schedule-publish }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionRebase")]
+    update: { x-speakeasy-name-override: rebase }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionPublish")]
+    update: { x-speakeasy-name-override: publish }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionDiscard")]
+    update: { x-speakeasy-name-override: discard }
+  - target: $..[?(@.operationId=="postSdkConnectionRevisionRevert")]
+    update: { x-speakeasy-name-override: revert }
   # 7. Rename the `dryRun` BODY field's flag to --validate-only.
   #
   # `--dry-run` is one of our root persistent flags: preview the request and
@@ -1195,3 +1241,11 @@ actions:
   - target: $.paths["/v1/releases/publish-revisions"].post.requestBody.content["application/json"].schema.properties.dryRun
     update:
       x-speakeasy-name-override: validateOnly
+  # 8. Drop request fields the server ignores (5.0.0 major).
+  #
+  # The spec marks them "Accepted and ignored" (riskThreshold*, winRisk, loseRisk) or
+  # "Deprecated and ignored" (bypassApproval on experiment start/update and revision publish).
+  - target: $..[?(@.description=="No longer used. Accepted and ignored.")]
+    remove: true
+  - target: $..[?(@.description=="Deprecated and ignored. Approval is bypassed automatically when the caller has Bypass draft approvals access for this resource or when the organization enables the REST API approval bypass. Otherwise, the revision must be approved before it can be published.")]
+    remove: true

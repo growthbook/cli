@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/optionalnullable"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
@@ -645,8 +645,10 @@ func (p *PostDataSourceExplorationDateRangeRequest) GetEndDate() optionalnullabl
 type PostDataSourceExplorationShowAsRequest string
 
 const (
-	PostDataSourceExplorationShowAsRequestTotal   PostDataSourceExplorationShowAsRequest = "total"
-	PostDataSourceExplorationShowAsRequestPerUnit PostDataSourceExplorationShowAsRequest = "per_unit"
+	PostDataSourceExplorationShowAsRequestTotal               PostDataSourceExplorationShowAsRequest = "total"
+	PostDataSourceExplorationShowAsRequestPerUnit             PostDataSourceExplorationShowAsRequest = "per_unit"
+	PostDataSourceExplorationShowAsRequestPercentOfPopulation PostDataSourceExplorationShowAsRequest = "percent_of_population"
+	PostDataSourceExplorationShowAsRequestPerPopulationMember PostDataSourceExplorationShowAsRequest = "per_population_member"
 )
 
 func (e PostDataSourceExplorationShowAsRequest) ToPointer() *PostDataSourceExplorationShowAsRequest {
@@ -661,6 +663,10 @@ func (e *PostDataSourceExplorationShowAsRequest) UnmarshalJSON(data []byte) erro
 	case "total":
 		fallthrough
 	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
 		*e = PostDataSourceExplorationShowAsRequest(v)
 		return nil
 	default:
@@ -673,6 +679,8 @@ type PostDataSourceExplorationChartSettingsRequest struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostDataSourceExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -694,6 +702,13 @@ func (p *PostDataSourceExplorationChartSettingsRequest) GetAnchorYAxisToZero() *
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostDataSourceExplorationChartSettingsRequest) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type PostDataSourceExplorationColumnTypesRequest string
@@ -2098,8 +2113,10 @@ func (p *PostDataSourceExplorationDateRangeResponse) GetEndDate() optionalnullab
 type PostDataSourceExplorationShowAsResponse string
 
 const (
-	PostDataSourceExplorationShowAsResponseTotal   PostDataSourceExplorationShowAsResponse = "total"
-	PostDataSourceExplorationShowAsResponsePerUnit PostDataSourceExplorationShowAsResponse = "per_unit"
+	PostDataSourceExplorationShowAsResponseTotal               PostDataSourceExplorationShowAsResponse = "total"
+	PostDataSourceExplorationShowAsResponsePerUnit             PostDataSourceExplorationShowAsResponse = "per_unit"
+	PostDataSourceExplorationShowAsResponsePercentOfPopulation PostDataSourceExplorationShowAsResponse = "percent_of_population"
+	PostDataSourceExplorationShowAsResponsePerPopulationMember PostDataSourceExplorationShowAsResponse = "per_population_member"
 )
 
 func (e PostDataSourceExplorationShowAsResponse) ToPointer() *PostDataSourceExplorationShowAsResponse {
@@ -2110,7 +2127,7 @@ func (e PostDataSourceExplorationShowAsResponse) ToPointer() *PostDataSourceExpl
 func (e *PostDataSourceExplorationShowAsResponse) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "total", "per_unit":
+		case "total", "per_unit", "percent_of_population", "per_population_member":
 			return true
 		}
 	}
@@ -2122,6 +2139,8 @@ type PostDataSourceExplorationChartSettingsResponse struct {
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
 	// Line charts only: whether the y-axis starts at 0. Defaults to true.
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
 }
 
 func (p *PostDataSourceExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2143,6 +2162,13 @@ func (p *PostDataSourceExplorationChartSettingsResponse) GetAnchorYAxisToZero() 
 		return nil
 	}
 	return p.AnchorYAxisToZero
+}
+
+func (p *PostDataSourceExplorationChartSettingsResponse) GetSeparateValueCharts() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.SeparateValueCharts
 }
 
 type PostDataSourceExplorationColumnTypesResponse string

@@ -20,7 +20,6 @@ growthbook feature-revisions publish [flags]
 
 ```
       --body string                        Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -b, --bypass-approval                    Deprecated and ignored. Approval is bypassed automatically when the caller has Bypass draft approvals access for this resource or when the organization enables the REST API approval bypass. Otherwise, the revision must be approved before it can be published.
   -c, --comment string                     Note recorded in the audit log for this publish. Also becomes the draft's comment if the draft has none; otherwise the existing draft comment is kept.
   -h, --help                               help for publish
       --id string                          [required]

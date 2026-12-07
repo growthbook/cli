@@ -5,15 +5,13 @@ package operations
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type PostExperimentStartRequestBody struct {
 	// If true, skips validating the experiment satisfies all pre-launch checklist items. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
 	SkipChecklist *bool `json:"skipChecklist,omitzero"`
-	// Deprecated and ignored. Approval is bypassed automatically when the caller has Bypass draft approvals access for this resource or when the organization enables the REST API approval bypass. Otherwise, the revision must be approved before it can be published.
-	BypassApproval *bool `json:"bypassApproval,omitzero"`
 	// Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, and references affected by an archive. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
 	IgnoreWarnings *bool `json:"ignoreWarnings,omitzero"`
 }
@@ -23,13 +21,6 @@ func (p *PostExperimentStartRequestBody) GetSkipChecklist() *bool {
 		return nil
 	}
 	return p.SkipChecklist
-}
-
-func (p *PostExperimentStartRequestBody) GetBypassApproval() *bool {
-	if p == nil {
-		return nil
-	}
-	return p.BypassApproval
 }
 
 func (p *PostExperimentStartRequestBody) GetIgnoreWarnings() *bool {

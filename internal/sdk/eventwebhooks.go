@@ -6,12 +6,12 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/sdk/models/sdkerrors"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/config"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/hooks"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/sdk/models/sdkerrors"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/config"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/hooks"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"net/http"
 	"net/url"
 )
@@ -176,7 +176,7 @@ func (s *EventWebhooks) ListEventWebhooks(ctx context.Context, opts ...operation
 }
 
 // Create an event webhook
-// The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time.
+// The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time. A `datadog` webhook must use `POST` and send its API key in a `DD-API-KEY` header; see [Send changes to Datadog](https://docs.growthbook.io/integrations/datadog#send-changes-to-datadog).
 func (s *EventWebhooks) Create(ctx context.Context, request operations.PostEventWebhookRequest, opts ...operations.Option) (*operations.PostEventWebhookResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

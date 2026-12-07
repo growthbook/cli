@@ -6,12 +6,12 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"github.com/growthbook/cli/v4/internal/sdk/models/components"
-	"github.com/growthbook/cli/v4/internal/sdk/models/operations"
-	"github.com/growthbook/cli/v4/internal/sdk/models/sdkerrors"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/config"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/hooks"
-	"github.com/growthbook/cli/v4/internal/sdk/sdkinternal/utils"
+	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/models/operations"
+	"github.com/growthbook/cli/v5/internal/sdk/models/sdkerrors"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/config"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/hooks"
+	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"github.com/spyzhov/ajson"
 	"net/http"
 	"net/url"
@@ -32,7 +32,7 @@ func newOrganizations(rootSDK *Growthbook, sdkConfig config.SDKConfiguration, ho
 	}
 }
 
-// ListOrganizations - Get all organizations (only for super admins on multi-org Enterprise Plan only)
+// ListOrganizations - Get all organizations (requires a super admin token on a multi-org Enterprise Plan)
 func (s *Organizations) ListOrganizations(ctx context.Context, request *operations.ListOrganizationsRequest, opts ...operations.Option) (*operations.ListOrganizationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -225,7 +225,7 @@ func (s *Organizations) ListOrganizations(ctx context.Context, request *operatio
 
 }
 
-// Create a single organization (only for super admins on multi-org Enterprise Plan only)
+// Create a single organization (requires a super admin token on a multi-org Enterprise Plan)
 func (s *Organizations) Create(ctx context.Context, request operations.PostOrganizationRequest, opts ...operations.Option) (*operations.PostOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -401,7 +401,7 @@ func (s *Organizations) Create(ctx context.Context, request operations.PostOrgan
 
 }
 
-// Update - Edit a single organization (only for super admins on multi-org Enterprise Plan only)
+// Update - Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)
 func (s *Organizations) Update(ctx context.Context, request operations.PutOrganizationRequest, opts ...operations.Option) (*operations.PutOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
