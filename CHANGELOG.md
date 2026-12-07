@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-07
+
 Upgrading from 4.x: a value after a boolean flag must now be attached with `=`. `--archived false`
 used to send `archived=true` without complaint, and now fails. Write `--archived=false`. Scripts
 that passed `--body '{}'` to the revision commands listed under "Removed" must drop it. The Go
