@@ -5,6 +5,7 @@ package components
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
@@ -68,20 +69,20 @@ func (e *WorkloadIdentityProvider) UnmarshalJSON(data []byte) error {
 
 type SnowflakeConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_     string  `const:"snowflake" json:"type"`
-	Account   string  `json:"account"`
-	AccessURL *string `json:"accessUrl,omitzero"`
-	Username  string  `json:"username"`
+	type_     string                                    `const:"snowflake" json:"type"`
+	Account   string                                    `json:"account"`
+	AccessURL optionalnullable.OptionalNullable[string] `json:"accessUrl,omitzero"`
+	Username  string                                    `json:"username"`
 	// For `password` auth
-	Password                 *string                   `json:"password,omitzero"`
-	Database                 string                    `json:"database"`
-	Schema                   string                    `json:"schema"`
-	Role                     *string                   `json:"role,omitzero"`
-	Warehouse                *string                   `json:"warehouse,omitzero"`
-	AuthMethod               *AuthMethod               `json:"authMethod,omitzero"`
-	PrivateKey               *string                   `json:"privateKey,omitzero"`
-	PrivateKeyPassword       *string                   `json:"privateKeyPassword,omitzero"`
-	WorkloadIdentityProvider *WorkloadIdentityProvider `json:"workloadIdentityProvider,omitzero"`
+	Password                 optionalnullable.OptionalNullable[string]                   `json:"password,omitzero"`
+	Database                 string                                                      `json:"database"`
+	Schema                   string                                                      `json:"schema"`
+	Role                     optionalnullable.OptionalNullable[string]                   `json:"role,omitzero"`
+	Warehouse                optionalnullable.OptionalNullable[string]                   `json:"warehouse,omitzero"`
+	AuthMethod               optionalnullable.OptionalNullable[AuthMethod]               `json:"authMethod,omitzero"`
+	PrivateKey               optionalnullable.OptionalNullable[string]                   `json:"privateKey,omitzero"`
+	PrivateKeyPassword       optionalnullable.OptionalNullable[string]                   `json:"privateKeyPassword,omitzero"`
+	WorkloadIdentityProvider optionalnullable.OptionalNullable[WorkloadIdentityProvider] `json:"workloadIdentityProvider,omitzero"`
 }
 
 func (s SnowflakeConnection) MarshalJSON() ([]byte, error) {
@@ -106,7 +107,7 @@ func (s *SnowflakeConnection) GetAccount() string {
 	return s.Account
 }
 
-func (s *SnowflakeConnection) GetAccessURL() *string {
+func (s *SnowflakeConnection) GetAccessURL() optionalnullable.OptionalNullable[string] {
 	if s == nil {
 		return nil
 	}
@@ -120,7 +121,7 @@ func (s *SnowflakeConnection) GetUsername() string {
 	return s.Username
 }
 
-func (s *SnowflakeConnection) GetPassword() *string {
+func (s *SnowflakeConnection) GetPassword() optionalnullable.OptionalNullable[string] {
 	if s == nil {
 		return nil
 	}
@@ -141,42 +142,42 @@ func (s *SnowflakeConnection) GetSchema() string {
 	return s.Schema
 }
 
-func (s *SnowflakeConnection) GetRole() *string {
+func (s *SnowflakeConnection) GetRole() optionalnullable.OptionalNullable[string] {
 	if s == nil {
 		return nil
 	}
 	return s.Role
 }
 
-func (s *SnowflakeConnection) GetWarehouse() *string {
+func (s *SnowflakeConnection) GetWarehouse() optionalnullable.OptionalNullable[string] {
 	if s == nil {
 		return nil
 	}
 	return s.Warehouse
 }
 
-func (s *SnowflakeConnection) GetAuthMethod() *AuthMethod {
+func (s *SnowflakeConnection) GetAuthMethod() optionalnullable.OptionalNullable[AuthMethod] {
 	if s == nil {
 		return nil
 	}
 	return s.AuthMethod
 }
 
-func (s *SnowflakeConnection) GetPrivateKey() *string {
+func (s *SnowflakeConnection) GetPrivateKey() optionalnullable.OptionalNullable[string] {
 	if s == nil {
 		return nil
 	}
 	return s.PrivateKey
 }
 
-func (s *SnowflakeConnection) GetPrivateKeyPassword() *string {
+func (s *SnowflakeConnection) GetPrivateKeyPassword() optionalnullable.OptionalNullable[string] {
 	if s == nil {
 		return nil
 	}
 	return s.PrivateKeyPassword
 }
 
-func (s *SnowflakeConnection) GetWorkloadIdentityProvider() *WorkloadIdentityProvider {
+func (s *SnowflakeConnection) GetWorkloadIdentityProvider() optionalnullable.OptionalNullable[WorkloadIdentityProvider] {
 	if s == nil {
 		return nil
 	}

@@ -3,22 +3,23 @@
 package components
 
 import (
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
 type VerticaConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_         string  `const:"vertica" json:"type"`
-	Host          string  `json:"host"`
-	Port          int64   `json:"port"`
-	Database      string  `json:"database"`
-	User          string  `json:"user"`
-	Password      string  `json:"password"`
-	DefaultSchema *string `json:"defaultSchema,omitzero"`
-	Ssl           *bool   `json:"ssl,omitzero"`
-	CaCert        *string `json:"caCert,omitzero"`
-	ClientCert    *string `json:"clientCert,omitzero"`
-	ClientKey     *string `json:"clientKey,omitzero"`
+	type_         string                                    `const:"vertica" json:"type"`
+	Host          string                                    `json:"host"`
+	Port          int64                                     `json:"port"`
+	Database      string                                    `json:"database"`
+	User          string                                    `json:"user"`
+	Password      string                                    `json:"password"`
+	DefaultSchema optionalnullable.OptionalNullable[string] `json:"defaultSchema,omitzero"`
+	Ssl           optionalnullable.OptionalNullable[bool]   `json:"ssl,omitzero"`
+	CaCert        optionalnullable.OptionalNullable[string] `json:"caCert,omitzero"`
+	ClientCert    optionalnullable.OptionalNullable[string] `json:"clientCert,omitzero"`
+	ClientKey     optionalnullable.OptionalNullable[string] `json:"clientKey,omitzero"`
 }
 
 func (v VerticaConnection) MarshalJSON() ([]byte, error) {
@@ -71,35 +72,35 @@ func (v *VerticaConnection) GetPassword() string {
 	return v.Password
 }
 
-func (v *VerticaConnection) GetDefaultSchema() *string {
+func (v *VerticaConnection) GetDefaultSchema() optionalnullable.OptionalNullable[string] {
 	if v == nil {
 		return nil
 	}
 	return v.DefaultSchema
 }
 
-func (v *VerticaConnection) GetSsl() *bool {
+func (v *VerticaConnection) GetSsl() optionalnullable.OptionalNullable[bool] {
 	if v == nil {
 		return nil
 	}
 	return v.Ssl
 }
 
-func (v *VerticaConnection) GetCaCert() *string {
+func (v *VerticaConnection) GetCaCert() optionalnullable.OptionalNullable[string] {
 	if v == nil {
 		return nil
 	}
 	return v.CaCert
 }
 
-func (v *VerticaConnection) GetClientCert() *string {
+func (v *VerticaConnection) GetClientCert() optionalnullable.OptionalNullable[string] {
 	if v == nil {
 		return nil
 	}
 	return v.ClientCert
 }
 
-func (v *VerticaConnection) GetClientKey() *string {
+func (v *VerticaConnection) GetClientKey() optionalnullable.OptionalNullable[string] {
 	if v == nil {
 		return nil
 	}

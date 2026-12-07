@@ -5,10 +5,10 @@ package components
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
-// BigQueryConnectionAuthType - `auto` uses the server's own credentials: self-hosted only
 type BigQueryConnectionAuthType string
 
 const (
@@ -39,14 +39,14 @@ type BigQueryConnection struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"bigquery" json:"type"`
 	// `auto` uses the server's own credentials: self-hosted only
-	AuthType       *BigQueryConnectionAuthType `json:"authType,omitzero"`
-	ProjectID      *string                     `json:"projectId,omitzero"`
-	ClientEmail    *string                     `json:"clientEmail,omitzero"`
-	PrivateKey     *string                     `json:"privateKey,omitzero"`
-	APIEndpoint    *string                     `json:"apiEndpoint,omitzero"`
-	Reservation    *string                     `json:"reservation,omitzero"`
-	DefaultProject string                      `json:"defaultProject"`
-	DefaultDataset string                      `json:"defaultDataset"`
+	AuthType       optionalnullable.OptionalNullable[BigQueryConnectionAuthType] `json:"authType,omitzero"`
+	ProjectID      optionalnullable.OptionalNullable[string]                     `json:"projectId,omitzero"`
+	ClientEmail    optionalnullable.OptionalNullable[string]                     `json:"clientEmail,omitzero"`
+	PrivateKey     optionalnullable.OptionalNullable[string]                     `json:"privateKey,omitzero"`
+	APIEndpoint    optionalnullable.OptionalNullable[string]                     `json:"apiEndpoint,omitzero"`
+	Reservation    optionalnullable.OptionalNullable[string]                     `json:"reservation,omitzero"`
+	DefaultProject string                                                        `json:"defaultProject"`
+	DefaultDataset string                                                        `json:"defaultDataset"`
 }
 
 func (b BigQueryConnection) MarshalJSON() ([]byte, error) {
@@ -64,42 +64,42 @@ func (b *BigQueryConnection) GetType() string {
 	return "bigquery"
 }
 
-func (b *BigQueryConnection) GetAuthType() *BigQueryConnectionAuthType {
+func (b *BigQueryConnection) GetAuthType() optionalnullable.OptionalNullable[BigQueryConnectionAuthType] {
 	if b == nil {
 		return nil
 	}
 	return b.AuthType
 }
 
-func (b *BigQueryConnection) GetProjectID() *string {
+func (b *BigQueryConnection) GetProjectID() optionalnullable.OptionalNullable[string] {
 	if b == nil {
 		return nil
 	}
 	return b.ProjectID
 }
 
-func (b *BigQueryConnection) GetClientEmail() *string {
+func (b *BigQueryConnection) GetClientEmail() optionalnullable.OptionalNullable[string] {
 	if b == nil {
 		return nil
 	}
 	return b.ClientEmail
 }
 
-func (b *BigQueryConnection) GetPrivateKey() *string {
+func (b *BigQueryConnection) GetPrivateKey() optionalnullable.OptionalNullable[string] {
 	if b == nil {
 		return nil
 	}
 	return b.PrivateKey
 }
 
-func (b *BigQueryConnection) GetAPIEndpoint() *string {
+func (b *BigQueryConnection) GetAPIEndpoint() optionalnullable.OptionalNullable[string] {
 	if b == nil {
 		return nil
 	}
 	return b.APIEndpoint
 }
 
-func (b *BigQueryConnection) GetReservation() *string {
+func (b *BigQueryConnection) GetReservation() optionalnullable.OptionalNullable[string] {
 	if b == nil {
 		return nil
 	}

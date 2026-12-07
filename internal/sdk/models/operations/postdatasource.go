@@ -11,26 +11,26 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
-type ConnectionType string
+type PostDataSourceConnectionType string
 
 const (
-	ConnectionTypePostgres                            ConnectionType = "postgres"
-	ConnectionTypeRedshift                            ConnectionType = "redshift"
-	ConnectionTypeVertica                             ConnectionType = "vertica"
-	ConnectionTypeMysql                               ConnectionType = "mysql"
-	ConnectionTypeMssql                               ConnectionType = "mssql"
-	ConnectionTypeSnowflake                           ConnectionType = "snowflake"
-	ConnectionTypeBigquery                            ConnectionType = "bigquery"
-	ConnectionTypeAthena                              ConnectionType = "athena"
-	ConnectionTypePresto                              ConnectionType = "presto"
-	ConnectionTypeDatabricks                          ConnectionType = "databricks"
-	ConnectionTypeClickhouse                          ConnectionType = "clickhouse"
-	ConnectionTypeMixpanel                            ConnectionType = "mixpanel"
-	ConnectionTypeAdobeExperiencePlatformQueryService ConnectionType = "adobe_experience_platform_query_service"
+	PostDataSourceConnectionTypePostgres                            PostDataSourceConnectionType = "postgres"
+	PostDataSourceConnectionTypeRedshift                            PostDataSourceConnectionType = "redshift"
+	PostDataSourceConnectionTypeVertica                             PostDataSourceConnectionType = "vertica"
+	PostDataSourceConnectionTypeMysql                               PostDataSourceConnectionType = "mysql"
+	PostDataSourceConnectionTypeMssql                               PostDataSourceConnectionType = "mssql"
+	PostDataSourceConnectionTypeSnowflake                           PostDataSourceConnectionType = "snowflake"
+	PostDataSourceConnectionTypeBigquery                            PostDataSourceConnectionType = "bigquery"
+	PostDataSourceConnectionTypeAthena                              PostDataSourceConnectionType = "athena"
+	PostDataSourceConnectionTypePresto                              PostDataSourceConnectionType = "presto"
+	PostDataSourceConnectionTypeDatabricks                          PostDataSourceConnectionType = "databricks"
+	PostDataSourceConnectionTypeClickhouse                          PostDataSourceConnectionType = "clickhouse"
+	PostDataSourceConnectionTypeMixpanel                            PostDataSourceConnectionType = "mixpanel"
+	PostDataSourceConnectionTypeAdobeExperiencePlatformQueryService PostDataSourceConnectionType = "adobe_experience_platform_query_service"
 )
 
-// Connection - Credentials are stored encrypted and never returned
-type Connection struct {
+// PostDataSourceConnection - Credentials are stored encrypted and never returned
+type PostDataSourceConnection struct {
 	PostgresConnection                            *components.PostgresConnection                            `queryParam:"inline" union:"member"`
 	RedshiftConnection                            *components.RedshiftConnection                            `queryParam:"inline" union:"member"`
 	VerticaConnection                             *components.VerticaConnection                             `queryParam:"inline" union:"member"`
@@ -45,127 +45,127 @@ type Connection struct {
 	MixpanelConnection                            *components.MixpanelConnection                            `queryParam:"inline" union:"member"`
 	AdobeExperiencePlatformQueryServiceConnection *components.AdobeExperiencePlatformQueryServiceConnection `queryParam:"inline" union:"member"`
 
-	Type ConnectionType
+	Type PostDataSourceConnectionType
 }
 
-func CreateConnectionPostgres(postgres components.PostgresConnection) Connection {
-	typ := ConnectionTypePostgres
+func CreatePostDataSourceConnectionPostgres(postgres components.PostgresConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypePostgres
 
-	return Connection{
+	return PostDataSourceConnection{
 		PostgresConnection: &postgres,
 		Type:               typ,
 	}
 }
 
-func CreateConnectionRedshift(redshift components.RedshiftConnection) Connection {
-	typ := ConnectionTypeRedshift
+func CreatePostDataSourceConnectionRedshift(redshift components.RedshiftConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeRedshift
 
-	return Connection{
+	return PostDataSourceConnection{
 		RedshiftConnection: &redshift,
 		Type:               typ,
 	}
 }
 
-func CreateConnectionVertica(vertica components.VerticaConnection) Connection {
-	typ := ConnectionTypeVertica
+func CreatePostDataSourceConnectionVertica(vertica components.VerticaConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeVertica
 
-	return Connection{
+	return PostDataSourceConnection{
 		VerticaConnection: &vertica,
 		Type:              typ,
 	}
 }
 
-func CreateConnectionMysql(mysql components.MysqlConnection) Connection {
-	typ := ConnectionTypeMysql
+func CreatePostDataSourceConnectionMysql(mysql components.MysqlConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeMysql
 
-	return Connection{
+	return PostDataSourceConnection{
 		MysqlConnection: &mysql,
 		Type:            typ,
 	}
 }
 
-func CreateConnectionMssql(mssql components.MssqlConnection) Connection {
-	typ := ConnectionTypeMssql
+func CreatePostDataSourceConnectionMssql(mssql components.MssqlConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeMssql
 
-	return Connection{
+	return PostDataSourceConnection{
 		MssqlConnection: &mssql,
 		Type:            typ,
 	}
 }
 
-func CreateConnectionSnowflake(snowflake components.SnowflakeConnection) Connection {
-	typ := ConnectionTypeSnowflake
+func CreatePostDataSourceConnectionSnowflake(snowflake components.SnowflakeConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeSnowflake
 
-	return Connection{
+	return PostDataSourceConnection{
 		SnowflakeConnection: &snowflake,
 		Type:                typ,
 	}
 }
 
-func CreateConnectionBigquery(bigquery components.BigQueryConnection) Connection {
-	typ := ConnectionTypeBigquery
+func CreatePostDataSourceConnectionBigquery(bigquery components.BigQueryConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeBigquery
 
-	return Connection{
+	return PostDataSourceConnection{
 		BigQueryConnection: &bigquery,
 		Type:               typ,
 	}
 }
 
-func CreateConnectionAthena(athena components.AthenaConnection) Connection {
-	typ := ConnectionTypeAthena
+func CreatePostDataSourceConnectionAthena(athena components.AthenaConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeAthena
 
-	return Connection{
+	return PostDataSourceConnection{
 		AthenaConnection: &athena,
 		Type:             typ,
 	}
 }
 
-func CreateConnectionPresto(presto components.PrestoConnection) Connection {
-	typ := ConnectionTypePresto
+func CreatePostDataSourceConnectionPresto(presto components.PrestoConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypePresto
 
-	return Connection{
+	return PostDataSourceConnection{
 		PrestoConnection: &presto,
 		Type:             typ,
 	}
 }
 
-func CreateConnectionDatabricks(databricks components.DatabricksConnection) Connection {
-	typ := ConnectionTypeDatabricks
+func CreatePostDataSourceConnectionDatabricks(databricks components.DatabricksConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeDatabricks
 
-	return Connection{
+	return PostDataSourceConnection{
 		DatabricksConnection: &databricks,
 		Type:                 typ,
 	}
 }
 
-func CreateConnectionClickhouse(clickhouse components.ClickHouseConnection) Connection {
-	typ := ConnectionTypeClickhouse
+func CreatePostDataSourceConnectionClickhouse(clickhouse components.ClickHouseConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeClickhouse
 
-	return Connection{
+	return PostDataSourceConnection{
 		ClickHouseConnection: &clickhouse,
 		Type:                 typ,
 	}
 }
 
-func CreateConnectionMixpanel(mixpanel components.MixpanelConnection) Connection {
-	typ := ConnectionTypeMixpanel
+func CreatePostDataSourceConnectionMixpanel(mixpanel components.MixpanelConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeMixpanel
 
-	return Connection{
+	return PostDataSourceConnection{
 		MixpanelConnection: &mixpanel,
 		Type:               typ,
 	}
 }
 
-func CreateConnectionAdobeExperiencePlatformQueryService(adobeExperiencePlatformQueryService components.AdobeExperiencePlatformQueryServiceConnection) Connection {
-	typ := ConnectionTypeAdobeExperiencePlatformQueryService
+func CreatePostDataSourceConnectionAdobeExperiencePlatformQueryService(adobeExperiencePlatformQueryService components.AdobeExperiencePlatformQueryServiceConnection) PostDataSourceConnection {
+	typ := PostDataSourceConnectionTypeAdobeExperiencePlatformQueryService
 
-	return Connection{
+	return PostDataSourceConnection{
 		AdobeExperiencePlatformQueryServiceConnection: &adobeExperiencePlatformQueryService,
 		Type: typ,
 	}
 }
 
-func (u *Connection) UnmarshalJSON(data []byte) error {
+func (u *PostDataSourceConnection) UnmarshalJSON(data []byte) error {
 
 	type discriminator struct {
 		Type string `json:"type"`
@@ -180,126 +180,126 @@ func (u *Connection) UnmarshalJSON(data []byte) error {
 	case "postgres":
 		postgresConnection := new(components.PostgresConnection)
 		if err := utils.UnmarshalJSON(data, &postgresConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == postgres) type components.PostgresConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == postgres) type components.PostgresConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.PostgresConnection = postgresConnection
-		u.Type = ConnectionTypePostgres
+		u.Type = PostDataSourceConnectionTypePostgres
 		return nil
 	case "redshift":
 		redshiftConnection := new(components.RedshiftConnection)
 		if err := utils.UnmarshalJSON(data, &redshiftConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == redshift) type components.RedshiftConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == redshift) type components.RedshiftConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.RedshiftConnection = redshiftConnection
-		u.Type = ConnectionTypeRedshift
+		u.Type = PostDataSourceConnectionTypeRedshift
 		return nil
 	case "vertica":
 		verticaConnection := new(components.VerticaConnection)
 		if err := utils.UnmarshalJSON(data, &verticaConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == vertica) type components.VerticaConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == vertica) type components.VerticaConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.VerticaConnection = verticaConnection
-		u.Type = ConnectionTypeVertica
+		u.Type = PostDataSourceConnectionTypeVertica
 		return nil
 	case "mysql":
 		mysqlConnection := new(components.MysqlConnection)
 		if err := utils.UnmarshalJSON(data, &mysqlConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mysql) type components.MysqlConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mysql) type components.MysqlConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.MysqlConnection = mysqlConnection
-		u.Type = ConnectionTypeMysql
+		u.Type = PostDataSourceConnectionTypeMysql
 		return nil
 	case "mssql":
 		mssqlConnection := new(components.MssqlConnection)
 		if err := utils.UnmarshalJSON(data, &mssqlConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mssql) type components.MssqlConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mssql) type components.MssqlConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.MssqlConnection = mssqlConnection
-		u.Type = ConnectionTypeMssql
+		u.Type = PostDataSourceConnectionTypeMssql
 		return nil
 	case "snowflake":
 		snowflakeConnection := new(components.SnowflakeConnection)
 		if err := utils.UnmarshalJSON(data, &snowflakeConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == snowflake) type components.SnowflakeConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == snowflake) type components.SnowflakeConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.SnowflakeConnection = snowflakeConnection
-		u.Type = ConnectionTypeSnowflake
+		u.Type = PostDataSourceConnectionTypeSnowflake
 		return nil
 	case "bigquery":
 		bigQueryConnection := new(components.BigQueryConnection)
 		if err := utils.UnmarshalJSON(data, &bigQueryConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == bigquery) type components.BigQueryConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == bigquery) type components.BigQueryConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.BigQueryConnection = bigQueryConnection
-		u.Type = ConnectionTypeBigquery
+		u.Type = PostDataSourceConnectionTypeBigquery
 		return nil
 	case "athena":
 		athenaConnection := new(components.AthenaConnection)
 		if err := utils.UnmarshalJSON(data, &athenaConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == athena) type components.AthenaConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == athena) type components.AthenaConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.AthenaConnection = athenaConnection
-		u.Type = ConnectionTypeAthena
+		u.Type = PostDataSourceConnectionTypeAthena
 		return nil
 	case "presto":
 		prestoConnection := new(components.PrestoConnection)
 		if err := utils.UnmarshalJSON(data, &prestoConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == presto) type components.PrestoConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == presto) type components.PrestoConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.PrestoConnection = prestoConnection
-		u.Type = ConnectionTypePresto
+		u.Type = PostDataSourceConnectionTypePresto
 		return nil
 	case "databricks":
 		databricksConnection := new(components.DatabricksConnection)
 		if err := utils.UnmarshalJSON(data, &databricksConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == databricks) type components.DatabricksConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == databricks) type components.DatabricksConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.DatabricksConnection = databricksConnection
-		u.Type = ConnectionTypeDatabricks
+		u.Type = PostDataSourceConnectionTypeDatabricks
 		return nil
 	case "clickhouse":
 		clickHouseConnection := new(components.ClickHouseConnection)
 		if err := utils.UnmarshalJSON(data, &clickHouseConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clickhouse) type components.ClickHouseConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clickhouse) type components.ClickHouseConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.ClickHouseConnection = clickHouseConnection
-		u.Type = ConnectionTypeClickhouse
+		u.Type = PostDataSourceConnectionTypeClickhouse
 		return nil
 	case "mixpanel":
 		mixpanelConnection := new(components.MixpanelConnection)
 		if err := utils.UnmarshalJSON(data, &mixpanelConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mixpanel) type components.MixpanelConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mixpanel) type components.MixpanelConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.MixpanelConnection = mixpanelConnection
-		u.Type = ConnectionTypeMixpanel
+		u.Type = PostDataSourceConnectionTypeMixpanel
 		return nil
 	case "adobe_experience_platform_query_service":
 		adobeExperiencePlatformQueryServiceConnection := new(components.AdobeExperiencePlatformQueryServiceConnection)
 		if err := utils.UnmarshalJSON(data, &adobeExperiencePlatformQueryServiceConnection, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == adobe_experience_platform_query_service) type components.AdobeExperiencePlatformQueryServiceConnection within Connection: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == adobe_experience_platform_query_service) type components.AdobeExperiencePlatformQueryServiceConnection within PostDataSourceConnection: %w", string(data), err)
 		}
 
 		u.AdobeExperiencePlatformQueryServiceConnection = adobeExperiencePlatformQueryServiceConnection
-		u.Type = ConnectionTypeAdobeExperiencePlatformQueryService
+		u.Type = PostDataSourceConnectionTypeAdobeExperiencePlatformQueryService
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Connection", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PostDataSourceConnection", string(data))
 }
 
-func (u Connection) MarshalJSON() ([]byte, error) {
+func (u PostDataSourceConnection) MarshalJSON() ([]byte, error) {
 	if u.PostgresConnection != nil {
 		return utils.MarshalJSON(u.PostgresConnection, "", true)
 	}
@@ -352,7 +352,7 @@ func (u Connection) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.AdobeExperiencePlatformQueryServiceConnection, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type Connection: all fields are null")
+	return nil, errors.New("could not marshal union type PostDataSourceConnection: all fields are null")
 }
 
 // PostDataSourceEventTracker - `eventForwarder` is only accepted unchanged
@@ -791,7 +791,7 @@ type PostDataSourceRequest struct {
 	Description *string  `json:"description,omitzero"`
 	ProjectIds  []string `json:"projectIds,omitzero"`
 	// Credentials are stored encrypted and never returned
-	Connection Connection `json:"connection"`
+	Connection PostDataSourceConnection `json:"connection"`
 	// `eventForwarder` is only accepted unchanged
 	EventTracker *PostDataSourceEventTracker `json:"eventTracker,omitzero"`
 	// Replaces the list. An entry matching an existing id keeps its description if left out; send `""` to clear it.
@@ -839,9 +839,9 @@ func (p *PostDataSourceRequest) GetProjectIds() []string {
 	return p.ProjectIds
 }
 
-func (p *PostDataSourceRequest) GetConnection() Connection {
+func (p *PostDataSourceRequest) GetConnection() PostDataSourceConnection {
 	if p == nil {
-		return Connection{}
+		return PostDataSourceConnection{}
 	}
 	return p.Connection
 }

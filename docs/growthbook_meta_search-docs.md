@@ -21,7 +21,7 @@ growthbook meta search-docs [flags]
 ```
   -h, --help        help for search-docs
   -l, --limit int   Defaults to 8
-      --q string    [required]
+      --q string    [required] (alias: --query)
 ```
 
 ### Options inherited from parent commands

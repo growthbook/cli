@@ -58,6 +58,10 @@ go install github.com/growthbook/cli/v5/cmd/growthbook@latest
   `add-draft-block`, `replace-draft-block`, `remove-draft-block` and `publish-draft`.
 - **`data-sources create`**, and **`meta search-docs`** (search text in `--query` or `--q`),
   **`meta get-docs-page`** and **`meta list-confirmations`**.
+- **`data-sources update --connection`** changes a data source's connection, in the same shape as
+  `create`, and the server tests it before saving. An empty secret keeps the stored one, but only
+  through the JSON form, since an empty value counts as a missing flag:
+  `-c '{"type": "postgres", …, "password": ""}'`.
 - **`SDK-connections create|update`** gain `--allow-cross-origin-redirects`,
   `--allow-custom-js`, `--traces-enabled`, `--ignore-warnings` and `--skip-hooks`; `update` also
   gains `--archived` and `--bypass-approval`, and `list` gains `--archived`.

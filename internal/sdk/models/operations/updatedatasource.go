@@ -4,11 +4,356 @@ package operations
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"github.com/growthbook/cli/v5/internal/sdk/models/components"
 	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
+
+type UpdateDataSourceConnectionType string
+
+const (
+	UpdateDataSourceConnectionTypePostgres                            UpdateDataSourceConnectionType = "postgres"
+	UpdateDataSourceConnectionTypeRedshift                            UpdateDataSourceConnectionType = "redshift"
+	UpdateDataSourceConnectionTypeVertica                             UpdateDataSourceConnectionType = "vertica"
+	UpdateDataSourceConnectionTypeMysql                               UpdateDataSourceConnectionType = "mysql"
+	UpdateDataSourceConnectionTypeMssql                               UpdateDataSourceConnectionType = "mssql"
+	UpdateDataSourceConnectionTypeSnowflake                           UpdateDataSourceConnectionType = "snowflake"
+	UpdateDataSourceConnectionTypeBigquery                            UpdateDataSourceConnectionType = "bigquery"
+	UpdateDataSourceConnectionTypeAthena                              UpdateDataSourceConnectionType = "athena"
+	UpdateDataSourceConnectionTypePresto                              UpdateDataSourceConnectionType = "presto"
+	UpdateDataSourceConnectionTypeDatabricks                          UpdateDataSourceConnectionType = "databricks"
+	UpdateDataSourceConnectionTypeClickhouse                          UpdateDataSourceConnectionType = "clickhouse"
+	UpdateDataSourceConnectionTypeMixpanel                            UpdateDataSourceConnectionType = "mixpanel"
+	UpdateDataSourceConnectionTypeAdobeExperiencePlatformQueryService UpdateDataSourceConnectionType = "adobe_experience_platform_query_service"
+)
+
+// UpdateDataSourceConnection - Same shape as on create; `type` must match. Optional fields left out keep their stored values and an empty secret keeps the stored one, while `null` removes an optional field. However a new host, port or account drops the stored secrets. Tested before it's saved.
+type UpdateDataSourceConnection struct {
+	PostgresConnection                            *components.PostgresConnection                            `queryParam:"inline" union:"member"`
+	RedshiftConnection                            *components.RedshiftConnection                            `queryParam:"inline" union:"member"`
+	VerticaConnection                             *components.VerticaConnection                             `queryParam:"inline" union:"member"`
+	MysqlConnection                               *components.MysqlConnection                               `queryParam:"inline" union:"member"`
+	MssqlConnection                               *components.MssqlConnection                               `queryParam:"inline" union:"member"`
+	SnowflakeConnection                           *components.SnowflakeConnection                           `queryParam:"inline" union:"member"`
+	BigQueryConnection                            *components.BigQueryConnection                            `queryParam:"inline" union:"member"`
+	AthenaConnection                              *components.AthenaConnection                              `queryParam:"inline" union:"member"`
+	PrestoConnection                              *components.PrestoConnection                              `queryParam:"inline" union:"member"`
+	DatabricksConnection                          *components.DatabricksConnection                          `queryParam:"inline" union:"member"`
+	ClickHouseConnection                          *components.ClickHouseConnection                          `queryParam:"inline" union:"member"`
+	MixpanelConnection                            *components.MixpanelConnection                            `queryParam:"inline" union:"member"`
+	AdobeExperiencePlatformQueryServiceConnection *components.AdobeExperiencePlatformQueryServiceConnection `queryParam:"inline" union:"member"`
+
+	Type UpdateDataSourceConnectionType
+}
+
+func CreateUpdateDataSourceConnectionPostgres(postgres components.PostgresConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypePostgres
+
+	return UpdateDataSourceConnection{
+		PostgresConnection: &postgres,
+		Type:               typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionRedshift(redshift components.RedshiftConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeRedshift
+
+	return UpdateDataSourceConnection{
+		RedshiftConnection: &redshift,
+		Type:               typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionVertica(vertica components.VerticaConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeVertica
+
+	return UpdateDataSourceConnection{
+		VerticaConnection: &vertica,
+		Type:              typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionMysql(mysql components.MysqlConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeMysql
+
+	return UpdateDataSourceConnection{
+		MysqlConnection: &mysql,
+		Type:            typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionMssql(mssql components.MssqlConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeMssql
+
+	return UpdateDataSourceConnection{
+		MssqlConnection: &mssql,
+		Type:            typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionSnowflake(snowflake components.SnowflakeConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeSnowflake
+
+	return UpdateDataSourceConnection{
+		SnowflakeConnection: &snowflake,
+		Type:                typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionBigquery(bigquery components.BigQueryConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeBigquery
+
+	return UpdateDataSourceConnection{
+		BigQueryConnection: &bigquery,
+		Type:               typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionAthena(athena components.AthenaConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeAthena
+
+	return UpdateDataSourceConnection{
+		AthenaConnection: &athena,
+		Type:             typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionPresto(presto components.PrestoConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypePresto
+
+	return UpdateDataSourceConnection{
+		PrestoConnection: &presto,
+		Type:             typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionDatabricks(databricks components.DatabricksConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeDatabricks
+
+	return UpdateDataSourceConnection{
+		DatabricksConnection: &databricks,
+		Type:                 typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionClickhouse(clickhouse components.ClickHouseConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeClickhouse
+
+	return UpdateDataSourceConnection{
+		ClickHouseConnection: &clickhouse,
+		Type:                 typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionMixpanel(mixpanel components.MixpanelConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeMixpanel
+
+	return UpdateDataSourceConnection{
+		MixpanelConnection: &mixpanel,
+		Type:               typ,
+	}
+}
+
+func CreateUpdateDataSourceConnectionAdobeExperiencePlatformQueryService(adobeExperiencePlatformQueryService components.AdobeExperiencePlatformQueryServiceConnection) UpdateDataSourceConnection {
+	typ := UpdateDataSourceConnectionTypeAdobeExperiencePlatformQueryService
+
+	return UpdateDataSourceConnection{
+		AdobeExperiencePlatformQueryServiceConnection: &adobeExperiencePlatformQueryService,
+		Type: typ,
+	}
+}
+
+func (u *UpdateDataSourceConnection) UnmarshalJSON(data []byte) error {
+
+	type discriminator struct {
+		Type string `json:"type"`
+	}
+
+	dis := new(discriminator)
+	if err := json.Unmarshal(data, &dis); err != nil {
+		return fmt.Errorf("could not unmarshal discriminator: %w", err)
+	}
+
+	switch dis.Type {
+	case "postgres":
+		postgresConnection := new(components.PostgresConnection)
+		if err := utils.UnmarshalJSON(data, &postgresConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == postgres) type components.PostgresConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.PostgresConnection = postgresConnection
+		u.Type = UpdateDataSourceConnectionTypePostgres
+		return nil
+	case "redshift":
+		redshiftConnection := new(components.RedshiftConnection)
+		if err := utils.UnmarshalJSON(data, &redshiftConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == redshift) type components.RedshiftConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.RedshiftConnection = redshiftConnection
+		u.Type = UpdateDataSourceConnectionTypeRedshift
+		return nil
+	case "vertica":
+		verticaConnection := new(components.VerticaConnection)
+		if err := utils.UnmarshalJSON(data, &verticaConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == vertica) type components.VerticaConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.VerticaConnection = verticaConnection
+		u.Type = UpdateDataSourceConnectionTypeVertica
+		return nil
+	case "mysql":
+		mysqlConnection := new(components.MysqlConnection)
+		if err := utils.UnmarshalJSON(data, &mysqlConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mysql) type components.MysqlConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.MysqlConnection = mysqlConnection
+		u.Type = UpdateDataSourceConnectionTypeMysql
+		return nil
+	case "mssql":
+		mssqlConnection := new(components.MssqlConnection)
+		if err := utils.UnmarshalJSON(data, &mssqlConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mssql) type components.MssqlConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.MssqlConnection = mssqlConnection
+		u.Type = UpdateDataSourceConnectionTypeMssql
+		return nil
+	case "snowflake":
+		snowflakeConnection := new(components.SnowflakeConnection)
+		if err := utils.UnmarshalJSON(data, &snowflakeConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == snowflake) type components.SnowflakeConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.SnowflakeConnection = snowflakeConnection
+		u.Type = UpdateDataSourceConnectionTypeSnowflake
+		return nil
+	case "bigquery":
+		bigQueryConnection := new(components.BigQueryConnection)
+		if err := utils.UnmarshalJSON(data, &bigQueryConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == bigquery) type components.BigQueryConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.BigQueryConnection = bigQueryConnection
+		u.Type = UpdateDataSourceConnectionTypeBigquery
+		return nil
+	case "athena":
+		athenaConnection := new(components.AthenaConnection)
+		if err := utils.UnmarshalJSON(data, &athenaConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == athena) type components.AthenaConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.AthenaConnection = athenaConnection
+		u.Type = UpdateDataSourceConnectionTypeAthena
+		return nil
+	case "presto":
+		prestoConnection := new(components.PrestoConnection)
+		if err := utils.UnmarshalJSON(data, &prestoConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == presto) type components.PrestoConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.PrestoConnection = prestoConnection
+		u.Type = UpdateDataSourceConnectionTypePresto
+		return nil
+	case "databricks":
+		databricksConnection := new(components.DatabricksConnection)
+		if err := utils.UnmarshalJSON(data, &databricksConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == databricks) type components.DatabricksConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.DatabricksConnection = databricksConnection
+		u.Type = UpdateDataSourceConnectionTypeDatabricks
+		return nil
+	case "clickhouse":
+		clickHouseConnection := new(components.ClickHouseConnection)
+		if err := utils.UnmarshalJSON(data, &clickHouseConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clickhouse) type components.ClickHouseConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.ClickHouseConnection = clickHouseConnection
+		u.Type = UpdateDataSourceConnectionTypeClickhouse
+		return nil
+	case "mixpanel":
+		mixpanelConnection := new(components.MixpanelConnection)
+		if err := utils.UnmarshalJSON(data, &mixpanelConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mixpanel) type components.MixpanelConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.MixpanelConnection = mixpanelConnection
+		u.Type = UpdateDataSourceConnectionTypeMixpanel
+		return nil
+	case "adobe_experience_platform_query_service":
+		adobeExperiencePlatformQueryServiceConnection := new(components.AdobeExperiencePlatformQueryServiceConnection)
+		if err := utils.UnmarshalJSON(data, &adobeExperiencePlatformQueryServiceConnection, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == adobe_experience_platform_query_service) type components.AdobeExperiencePlatformQueryServiceConnection within UpdateDataSourceConnection: %w", string(data), err)
+		}
+
+		u.AdobeExperiencePlatformQueryServiceConnection = adobeExperiencePlatformQueryServiceConnection
+		u.Type = UpdateDataSourceConnectionTypeAdobeExperiencePlatformQueryService
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdateDataSourceConnection", string(data))
+}
+
+func (u UpdateDataSourceConnection) MarshalJSON() ([]byte, error) {
+	if u.PostgresConnection != nil {
+		return utils.MarshalJSON(u.PostgresConnection, "", true)
+	}
+
+	if u.RedshiftConnection != nil {
+		return utils.MarshalJSON(u.RedshiftConnection, "", true)
+	}
+
+	if u.VerticaConnection != nil {
+		return utils.MarshalJSON(u.VerticaConnection, "", true)
+	}
+
+	if u.MysqlConnection != nil {
+		return utils.MarshalJSON(u.MysqlConnection, "", true)
+	}
+
+	if u.MssqlConnection != nil {
+		return utils.MarshalJSON(u.MssqlConnection, "", true)
+	}
+
+	if u.SnowflakeConnection != nil {
+		return utils.MarshalJSON(u.SnowflakeConnection, "", true)
+	}
+
+	if u.BigQueryConnection != nil {
+		return utils.MarshalJSON(u.BigQueryConnection, "", true)
+	}
+
+	if u.AthenaConnection != nil {
+		return utils.MarshalJSON(u.AthenaConnection, "", true)
+	}
+
+	if u.PrestoConnection != nil {
+		return utils.MarshalJSON(u.PrestoConnection, "", true)
+	}
+
+	if u.DatabricksConnection != nil {
+		return utils.MarshalJSON(u.DatabricksConnection, "", true)
+	}
+
+	if u.ClickHouseConnection != nil {
+		return utils.MarshalJSON(u.ClickHouseConnection, "", true)
+	}
+
+	if u.MixpanelConnection != nil {
+		return utils.MarshalJSON(u.MixpanelConnection, "", true)
+	}
+
+	if u.AdobeExperiencePlatformQueryServiceConnection != nil {
+		return utils.MarshalJSON(u.AdobeExperiencePlatformQueryServiceConnection, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UpdateDataSourceConnection: all fields are null")
+}
 
 // UpdateDataSourceEventTracker - `eventForwarder` is only accepted unchanged
 type UpdateDataSourceEventTracker string
@@ -445,6 +790,8 @@ type UpdateDataSourceRequestBody struct {
 	Name        *string  `json:"name,omitzero"`
 	Description *string  `json:"description,omitzero"`
 	ProjectIds  []string `json:"projectIds,omitzero"`
+	// Same shape as on create; `type` must match. Optional fields left out keep their stored values and an empty secret keeps the stored one, while `null` removes an optional field. However a new host, port or account drops the stored secrets. Tested before it's saved.
+	Connection *UpdateDataSourceConnection `json:"connection,omitzero"`
 	// `eventForwarder` is only accepted unchanged
 	EventTracker *UpdateDataSourceEventTracker `json:"eventTracker,omitzero"`
 	// Replaces the list. An entry matching an existing id keeps its description if left out; send `""` to clear it.
@@ -490,6 +837,104 @@ func (u *UpdateDataSourceRequestBody) GetProjectIds() []string {
 		return nil
 	}
 	return u.ProjectIds
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnection() *UpdateDataSourceConnection {
+	if u == nil {
+		return nil
+	}
+	return u.Connection
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionPostgres() *components.PostgresConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.PostgresConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionRedshift() *components.RedshiftConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.RedshiftConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionVertica() *components.VerticaConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.VerticaConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionMysql() *components.MysqlConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.MysqlConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionMssql() *components.MssqlConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.MssqlConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionSnowflake() *components.SnowflakeConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.SnowflakeConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionBigquery() *components.BigQueryConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.BigQueryConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionAthena() *components.AthenaConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.AthenaConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionPresto() *components.PrestoConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.PrestoConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionDatabricks() *components.DatabricksConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.DatabricksConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionClickhouse() *components.ClickHouseConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.ClickHouseConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionMixpanel() *components.MixpanelConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.MixpanelConnection
+	}
+	return nil
+}
+
+func (u *UpdateDataSourceRequestBody) GetConnectionAdobeExperiencePlatformQueryService() *components.AdobeExperiencePlatformQueryServiceConnection {
+	if v := u.GetConnection(); v != nil {
+		return v.AdobeExperiencePlatformQueryServiceConnection
+	}
+	return nil
 }
 
 func (u *UpdateDataSourceRequestBody) GetEventTracker() *UpdateDataSourceEventTracker {
