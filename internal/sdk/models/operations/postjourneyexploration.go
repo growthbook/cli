@@ -674,6 +674,33 @@ func (e *PostJourneyExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// PostJourneyExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostJourneyExplorationBigNumberStyleRequest string
+
+const (
+	PostJourneyExplorationBigNumberStyleRequestCards PostJourneyExplorationBigNumberStyleRequest = "cards"
+	PostJourneyExplorationBigNumberStyleRequestTiles PostJourneyExplorationBigNumberStyleRequest = "tiles"
+)
+
+func (e PostJourneyExplorationBigNumberStyleRequest) ToPointer() *PostJourneyExplorationBigNumberStyleRequest {
+	return &e
+}
+func (e *PostJourneyExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = PostJourneyExplorationBigNumberStyleRequest(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostJourneyExplorationBigNumberStyleRequest: %v", v)
+	}
+}
+
 type PostJourneyExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -681,6 +708,8 @@ type PostJourneyExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostJourneyExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostJourneyExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -709,6 +738,13 @@ func (p *PostJourneyExplorationChartSettingsRequest) GetSeparateValueCharts() *b
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostJourneyExplorationChartSettingsRequest) GetBigNumberStyle() *PostJourneyExplorationBigNumberStyleRequest {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type StepGroupRequest struct {
@@ -2140,6 +2176,29 @@ func (e *PostJourneyExplorationShowAsResponse) IsExact() bool {
 	return false
 }
 
+// PostJourneyExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostJourneyExplorationBigNumberStyleResponse string
+
+const (
+	PostJourneyExplorationBigNumberStyleResponseCards PostJourneyExplorationBigNumberStyleResponse = "cards"
+	PostJourneyExplorationBigNumberStyleResponseTiles PostJourneyExplorationBigNumberStyleResponse = "tiles"
+)
+
+func (e PostJourneyExplorationBigNumberStyleResponse) ToPointer() *PostJourneyExplorationBigNumberStyleResponse {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PostJourneyExplorationBigNumberStyleResponse) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type PostJourneyExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2147,6 +2206,8 @@ type PostJourneyExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostJourneyExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostJourneyExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2175,6 +2236,13 @@ func (p *PostJourneyExplorationChartSettingsResponse) GetSeparateValueCharts() *
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostJourneyExplorationChartSettingsResponse) GetBigNumberStyle() *PostJourneyExplorationBigNumberStyleResponse {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type StepGroupResponse struct {

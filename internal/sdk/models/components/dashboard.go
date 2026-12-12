@@ -11,6 +11,132 @@ import (
 	"time"
 )
 
+type DashboardDimensionMetricSlice struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string                 `const:"slice" json:"dimensionType"`
+	Slices        []DashboardSliceMetric `json:"slices"`
+}
+
+func (d DashboardDimensionMetricSlice) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionMetricSlice) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionMetricSlice) GetDimensionType() string {
+	return "slice"
+}
+
+func (d *DashboardDimensionMetricSlice) GetSlices() []DashboardSliceMetric {
+	if d == nil {
+		return []DashboardSliceMetric{}
+	}
+	return d.Slices
+}
+
+type DashboardDimensionMetricStatic struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string   `const:"static" json:"dimensionType"`
+	Column        string   `json:"column"`
+	Values        []string `json:"values"`
+}
+
+func (d DashboardDimensionMetricStatic) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionMetricStatic) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionMetricStatic) GetDimensionType() string {
+	return "static"
+}
+
+func (d *DashboardDimensionMetricStatic) GetColumn() string {
+	if d == nil {
+		return ""
+	}
+	return d.Column
+}
+
+func (d *DashboardDimensionMetricStatic) GetValues() []string {
+	if d == nil {
+		return []string{}
+	}
+	return d.Values
+}
+
+type DashboardDimensionMetricDynamic struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string  `const:"dynamic" json:"dimensionType"`
+	Column        *string `json:"column"`
+	MaxValues     float64 `json:"maxValues"`
+}
+
+func (d DashboardDimensionMetricDynamic) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardDimensionMetricDynamic) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardDimensionMetricDynamic) GetDimensionType() string {
+	return "dynamic"
+}
+
+func (d *DashboardDimensionMetricDynamic) GetColumn() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Column
+}
+
+func (d *DashboardDimensionMetricDynamic) GetMaxValues() float64 {
+	if d == nil {
+		return 0.0
+	}
+	return d.MaxValues
+}
+
+type BlockDateGranularityMetric string
+
+const (
+	BlockDateGranularityMetricAuto  BlockDateGranularityMetric = "auto"
+	BlockDateGranularityMetricHour  BlockDateGranularityMetric = "hour"
+	BlockDateGranularityMetricDay   BlockDateGranularityMetric = "day"
+	BlockDateGranularityMetricWeek  BlockDateGranularityMetric = "week"
+	BlockDateGranularityMetricMonth BlockDateGranularityMetric = "month"
+	BlockDateGranularityMetricYear  BlockDateGranularityMetric = "year"
+)
+
+func (e BlockDateGranularityMetric) ToPointer() *BlockDateGranularityMetric {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *BlockDateGranularityMetric) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "auto", "hour", "day", "week", "month", "year":
+			return true
+		}
+	}
+	return false
+}
+
 type DashboardDimensionMetricDate struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	dimensionType   string                     `const:"date" json:"dimensionType"`
@@ -368,6 +494,29 @@ func (e *DashboardShowAsMetric1) IsExact() bool {
 	return false
 }
 
+// DashboardBigNumberStyleMetric - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBigNumberStyleMetric string
+
+const (
+	DashboardBigNumberStyleMetricCards DashboardBigNumberStyleMetric = "cards"
+	DashboardBigNumberStyleMetricTiles DashboardBigNumberStyleMetric = "tiles"
+)
+
+func (e DashboardBigNumberStyleMetric) ToPointer() *DashboardBigNumberStyleMetric {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DashboardBigNumberStyleMetric) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type DashboardChartSettingsMetric struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -375,6 +524,8 @@ type DashboardChartSettingsMetric struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBigNumberStyleMetric `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardChartSettingsMetric) MarshalJSON() ([]byte, error) {
@@ -414,6 +565,13 @@ func (d *DashboardChartSettingsMetric) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardChartSettingsMetric) GetBigNumberStyle() *DashboardBigNumberStyleMetric {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardRowFilterOperatorMetric string

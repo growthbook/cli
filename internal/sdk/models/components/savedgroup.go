@@ -70,6 +70,77 @@ func (c *CurrentUpload) GetNumeric() bool {
 	return c.Numeric
 }
 
+type Upload struct {
+	Version     int64     `json:"version"`
+	DateCreated time.Time `json:"dateCreated"`
+	// Whether the group's attribute is a number. Loaders store number IDs in their shortest form, String(Number(id)).
+	Numeric bool `json:"numeric"`
+}
+
+func (u Upload) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *Upload) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *Upload) GetVersion() int64 {
+	if u == nil {
+		return 0
+	}
+	return u.Version
+}
+
+func (u *Upload) GetDateCreated() time.Time {
+	if u == nil {
+		return time.Time{}
+	}
+	return u.DateCreated
+}
+
+func (u *Upload) GetNumeric() bool {
+	if u == nil {
+		return false
+	}
+	return u.Numeric
+}
+
+type EnvironmentOverrides struct {
+	// The upload this environment uses, or null for no IDs (the group matches nobody there).
+	UploadVersion *int64 `json:"uploadVersion"`
+	// The upload this environment uses, or null for no IDs. Loaders serving this environment load this version. Included by the saved group endpoints, not in webhook events.
+	Upload optionalnullable.OptionalNullable[Upload] `json:"upload,omitzero"`
+}
+
+func (e EnvironmentOverrides) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvironmentOverrides) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvironmentOverrides) GetUploadVersion() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.UploadVersion
+}
+
+func (e *EnvironmentOverrides) GetUpload() optionalnullable.OptionalNullable[Upload] {
+	if e == nil {
+		return nil
+	}
+	return e.Upload
+}
+
 type SavedGroup struct {
 	ID          string         `json:"id"`
 	Type        SavedGroupType `json:"type"`
@@ -92,8 +163,10 @@ type SavedGroup struct {
 	UseEmptyListGroup *bool    `json:"useEmptyListGroup,omitzero"`
 	// When type = 'remote', the version of the upload the group uses. Absent when it uses none.
 	CurrentUploadVersion *int64 `json:"currentUploadVersion,omitzero"`
-	// When type = 'remote', the upload whose IDs the group uses, or null if it has none. Loaders load this version.
+	// When type = 'remote', the upload whose IDs the group uses, or null if it has none. Loaders load this version unless their environment has an override.
 	CurrentUpload optionalnullable.OptionalNullable[CurrentUpload] `json:"currentUpload,omitzero"`
+	// When type = 'remote', what each environment uses instead of `currentUpload`, keyed by environment ID. Environments not listed use `currentUpload`.
+	EnvironmentOverrides map[string]EnvironmentOverrides `json:"environmentOverrides,omitzero"`
 }
 
 func (s SavedGroup) MarshalJSON() ([]byte, error) {
@@ -217,4 +290,11 @@ func (s *SavedGroup) GetCurrentUpload() optionalnullable.OptionalNullable[Curren
 		return nil
 	}
 	return s.CurrentUpload
+}
+
+func (s *SavedGroup) GetEnvironmentOverrides() map[string]EnvironmentOverrides {
+	if s == nil {
+		return nil
+	}
+	return s.EnvironmentOverrides
 }

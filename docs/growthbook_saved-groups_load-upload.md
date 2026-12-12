@@ -20,6 +20,7 @@ growthbook saved-groups load-upload [flags]
 
 ```
       --body string                   Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -e, --environment string            The environment ID the store serves, set in the loader's config. Omitted when the loader isn't set to an environment.
   -h, --help                          help for load-upload
   -i, --id string                     The id of the remote saved group [required]
       --status string                 JSON value (variants: loading: object, loaded: { rowCount: integer }, invalid: { invalidLineCount: integer, errors: string[] }, failed: { error: string })

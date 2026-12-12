@@ -674,6 +674,33 @@ func (e *PostFunnelExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// PostFunnelExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostFunnelExplorationBigNumberStyleRequest string
+
+const (
+	PostFunnelExplorationBigNumberStyleRequestCards PostFunnelExplorationBigNumberStyleRequest = "cards"
+	PostFunnelExplorationBigNumberStyleRequestTiles PostFunnelExplorationBigNumberStyleRequest = "tiles"
+)
+
+func (e PostFunnelExplorationBigNumberStyleRequest) ToPointer() *PostFunnelExplorationBigNumberStyleRequest {
+	return &e
+}
+func (e *PostFunnelExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = PostFunnelExplorationBigNumberStyleRequest(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostFunnelExplorationBigNumberStyleRequest: %v", v)
+	}
+}
+
 type PostFunnelExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -681,6 +708,8 @@ type PostFunnelExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostFunnelExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostFunnelExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -709,6 +738,13 @@ func (p *PostFunnelExplorationChartSettingsRequest) GetSeparateValueCharts() *bo
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostFunnelExplorationChartSettingsRequest) GetBigNumberStyle() *PostFunnelExplorationBigNumberStyleRequest {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostFunnelExplorationStepOperatorRequest string
@@ -2133,6 +2169,29 @@ func (e *PostFunnelExplorationShowAsResponse) IsExact() bool {
 	return false
 }
 
+// PostFunnelExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostFunnelExplorationBigNumberStyleResponse string
+
+const (
+	PostFunnelExplorationBigNumberStyleResponseCards PostFunnelExplorationBigNumberStyleResponse = "cards"
+	PostFunnelExplorationBigNumberStyleResponseTiles PostFunnelExplorationBigNumberStyleResponse = "tiles"
+)
+
+func (e PostFunnelExplorationBigNumberStyleResponse) ToPointer() *PostFunnelExplorationBigNumberStyleResponse {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PostFunnelExplorationBigNumberStyleResponse) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type PostFunnelExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2140,6 +2199,8 @@ type PostFunnelExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostFunnelExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostFunnelExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2168,6 +2229,13 @@ func (p *PostFunnelExplorationChartSettingsResponse) GetSeparateValueCharts() *b
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostFunnelExplorationChartSettingsResponse) GetBigNumberStyle() *PostFunnelExplorationBigNumberStyleResponse {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type ExplorationStepOperator string

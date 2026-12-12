@@ -33,6 +33,25 @@ func (e *HoldoutStage) IsExact() bool {
 	return false
 }
 
+type HoldoutTrafficSplit struct {
+	VariationID string  `json:"variationId"`
+	Weight      float64 `json:"weight"`
+}
+
+func (h *HoldoutTrafficSplit) GetVariationID() string {
+	if h == nil {
+		return ""
+	}
+	return h.VariationID
+}
+
+func (h *HoldoutTrafficSplit) GetWeight() float64 {
+	if h == nil {
+		return 0.0
+	}
+	return h.Weight
+}
+
 type HoldoutMatch string
 
 const (
@@ -348,6 +367,14 @@ type Holdout struct {
 	HoldoutSize float64 `json:"holdoutSize"`
 	// Attribute used to assign users to the Holdout.
 	HashAttribute string `json:"hashAttribute"`
+	// Seed for the hash function. Defaults to the tracking key.
+	Seed string `json:"seed"`
+	// Hash algorithm version for bucketing.
+	HashVersion float64 `json:"hashVersion"`
+	// Proportion of traffic included in the Holdout experiment: the holdout group plus the equally sized comparison group, so 2× `holdoutSize`.
+	Coverage float64 `json:"coverage"`
+	// Per-variation weights, in the same order as `variations`. The first variation is the holdout group.
+	TrafficSplit []HoldoutTrafficSplit `json:"trafficSplit"`
 	// Targeting condition as a JSON string.
 	TargetingCondition  string                       `json:"targetingCondition"`
 	SavedGroupTargeting []HoldoutSavedGroupTargeting `json:"savedGroupTargeting,omitzero"`
@@ -498,6 +525,34 @@ func (h *Holdout) GetHashAttribute() string {
 		return ""
 	}
 	return h.HashAttribute
+}
+
+func (h *Holdout) GetSeed() string {
+	if h == nil {
+		return ""
+	}
+	return h.Seed
+}
+
+func (h *Holdout) GetHashVersion() float64 {
+	if h == nil {
+		return 0.0
+	}
+	return h.HashVersion
+}
+
+func (h *Holdout) GetCoverage() float64 {
+	if h == nil {
+		return 0.0
+	}
+	return h.Coverage
+}
+
+func (h *Holdout) GetTrafficSplit() []HoldoutTrafficSplit {
+	if h == nil {
+		return []HoldoutTrafficSplit{}
+	}
+	return h.TrafficSplit
 }
 
 func (h *Holdout) GetTargetingCondition() string {

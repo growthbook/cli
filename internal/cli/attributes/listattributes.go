@@ -16,6 +16,7 @@ import (
 
 var listAttributesCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "project-id", Shorthand: "p", FieldPath: "ProjectID", Kind: flagutil.FlagKindString, Optional: true, Description: "Filter to attributes available in this project — includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project."},
+	{FlagName: "include-archived", Shorthand: "i", FieldPath: "IncludeArchived", Kind: flagutil.FlagKindBool, Optional: true, Description: "Whether to include archived attributes. Defaults to `false`."},
 }
 
 // initListAttributesCmd initializes the list-attributes command.

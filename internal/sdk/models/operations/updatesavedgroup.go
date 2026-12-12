@@ -7,6 +7,17 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type EnvironmentOverrides struct {
+	UploadVersion *int64 `json:"uploadVersion"`
+}
+
+func (e *EnvironmentOverrides) GetUploadVersion() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.UploadVersion
+}
+
 type UpdateSavedGroupRequestBody struct {
 	// Short display name (e.g. `Internal employees`). Put details in `description`.
 	Name *string `json:"name,omitzero"`
@@ -21,6 +32,8 @@ type UpdateSavedGroupRequestBody struct {
 	Projects []string `json:"projects,omitzero"`
 	// When type = 'remote', the upload whose IDs the group uses. Must be a valid upload of this group.
 	CurrentUploadVersion *int64 `json:"currentUploadVersion,omitzero"`
+	// When type = 'remote', changes the upload some environments use. Each key is an environment ID: `{ uploadVersion: 13 }` uses that upload there, `{ uploadVersion: null }` loads no IDs there, and `null` goes back to the default upload. Environments not listed keep their current upload.
+	EnvironmentOverrides map[string]*EnvironmentOverrides `json:"environmentOverrides,omitzero"`
 	// Set to true to update the live Saved Group without approval. The caller must have Bypass draft approvals access in every current and destination Project. This field has no effect when approval is not required.
 	BypassApproval *bool `json:"bypassApproval,omitzero"`
 }
@@ -83,6 +96,13 @@ func (u *UpdateSavedGroupRequestBody) GetCurrentUploadVersion() *int64 {
 		return nil
 	}
 	return u.CurrentUploadVersion
+}
+
+func (u *UpdateSavedGroupRequestBody) GetEnvironmentOverrides() map[string]*EnvironmentOverrides {
+	if u == nil {
+		return nil
+	}
+	return u.EnvironmentOverrides
 }
 
 func (u *UpdateSavedGroupRequestBody) GetBypassApproval() *bool {

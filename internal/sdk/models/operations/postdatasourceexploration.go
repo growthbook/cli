@@ -674,6 +674,33 @@ func (e *PostDataSourceExplorationShowAsRequest) UnmarshalJSON(data []byte) erro
 	}
 }
 
+// PostDataSourceExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostDataSourceExplorationBigNumberStyleRequest string
+
+const (
+	PostDataSourceExplorationBigNumberStyleRequestCards PostDataSourceExplorationBigNumberStyleRequest = "cards"
+	PostDataSourceExplorationBigNumberStyleRequestTiles PostDataSourceExplorationBigNumberStyleRequest = "tiles"
+)
+
+func (e PostDataSourceExplorationBigNumberStyleRequest) ToPointer() *PostDataSourceExplorationBigNumberStyleRequest {
+	return &e
+}
+func (e *PostDataSourceExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = PostDataSourceExplorationBigNumberStyleRequest(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostDataSourceExplorationBigNumberStyleRequest: %v", v)
+	}
+}
+
 type PostDataSourceExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -681,6 +708,8 @@ type PostDataSourceExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostDataSourceExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostDataSourceExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -709,6 +738,13 @@ func (p *PostDataSourceExplorationChartSettingsRequest) GetSeparateValueCharts()
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostDataSourceExplorationChartSettingsRequest) GetBigNumberStyle() *PostDataSourceExplorationBigNumberStyleRequest {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostDataSourceExplorationColumnTypesRequest string
@@ -2134,6 +2170,29 @@ func (e *PostDataSourceExplorationShowAsResponse) IsExact() bool {
 	return false
 }
 
+// PostDataSourceExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostDataSourceExplorationBigNumberStyleResponse string
+
+const (
+	PostDataSourceExplorationBigNumberStyleResponseCards PostDataSourceExplorationBigNumberStyleResponse = "cards"
+	PostDataSourceExplorationBigNumberStyleResponseTiles PostDataSourceExplorationBigNumberStyleResponse = "tiles"
+)
+
+func (e PostDataSourceExplorationBigNumberStyleResponse) ToPointer() *PostDataSourceExplorationBigNumberStyleResponse {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PostDataSourceExplorationBigNumberStyleResponse) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type PostDataSourceExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2141,6 +2200,8 @@ type PostDataSourceExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostDataSourceExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostDataSourceExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2169,6 +2230,13 @@ func (p *PostDataSourceExplorationChartSettingsResponse) GetSeparateValueCharts(
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostDataSourceExplorationChartSettingsResponse) GetBigNumberStyle() *PostDataSourceExplorationBigNumberStyleResponse {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostDataSourceExplorationColumnTypesResponse string

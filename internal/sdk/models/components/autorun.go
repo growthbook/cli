@@ -13,9 +13,10 @@ import (
 type AutoRunSource string
 
 const (
-	AutoRunSourceCliWizard  AutoRunSource = "cli-wizard"
-	AutoRunSourceSkill      AutoRunSource = "skill"
-	AutoRunSourceEppoImport AutoRunSource = "eppo-import"
+	AutoRunSourceCliWizard        AutoRunSource = "cli-wizard"
+	AutoRunSourceSkill            AutoRunSource = "skill"
+	AutoRunSourceEppoImport       AutoRunSource = "eppo-import"
+	AutoRunSourceOptimizelyImport AutoRunSource = "optimizely-import"
 )
 
 func (e AutoRunSource) ToPointer() *AutoRunSource {
@@ -26,7 +27,7 @@ func (e AutoRunSource) ToPointer() *AutoRunSource {
 func (e *AutoRunSource) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "cli-wizard", "skill", "eppo-import":
+		case "cli-wizard", "skill", "eppo-import", "optimizely-import":
 			return true
 		}
 	}

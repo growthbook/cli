@@ -11,6 +11,547 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type UpdateDashboardBlockPreviousTimeFrame2 struct {
+	Predefined    UpdateDashboardBlockPreviousTimeFramePredefined2                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                                            `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardBlockPreviousTimeFrameLookbackUnit2] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                                             `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                                             `json:"endDate,omitzero"`
+}
+
+func (u UpdateDashboardBlockPreviousTimeFrame2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardBlockPreviousTimeFrame2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardBlockPreviousTimeFrame2) GetPredefined() UpdateDashboardBlockPreviousTimeFramePredefined2 {
+	if u == nil {
+		return UpdateDashboardBlockPreviousTimeFramePredefined2("")
+	}
+	return u.Predefined
+}
+
+func (u *UpdateDashboardBlockPreviousTimeFrame2) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackValue
+}
+
+func (u *UpdateDashboardBlockPreviousTimeFrame2) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardBlockPreviousTimeFrameLookbackUnit2] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackUnit
+}
+
+func (u *UpdateDashboardBlockPreviousTimeFrame2) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.StartDate
+}
+
+func (u *UpdateDashboardBlockPreviousTimeFrame2) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.EndDate
+}
+
+// #region class-body-updatedashboardblockprevioustimeframe2
+// #endregion class-body-updatedashboardblockprevioustimeframe2
+
+type UpdateDashboardBlockComparison2 struct {
+	Enabled           bool                                    `json:"enabled"`
+	Mode              *UpdateDashboardBlockMode2              `json:"mode,omitzero"`
+	PreviousTimeFrame *UpdateDashboardBlockPreviousTimeFrame2 `json:"previousTimeFrame,omitzero"`
+}
+
+func (u UpdateDashboardBlockComparison2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardBlockComparison2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardBlockComparison2) GetEnabled() bool {
+	if u == nil {
+		return false
+	}
+	return u.Enabled
+}
+
+func (u *UpdateDashboardBlockComparison2) GetMode() *UpdateDashboardBlockMode2 {
+	if u == nil {
+		return nil
+	}
+	return u.Mode
+}
+
+func (u *UpdateDashboardBlockComparison2) GetPreviousTimeFrame() *UpdateDashboardBlockPreviousTimeFrame2 {
+	if u == nil {
+		return nil
+	}
+	return u.PreviousTimeFrame
+}
+
+// #region class-body-updatedashboardblockcomparison2
+// #endregion class-body-updatedashboardblockcomparison2
+
+type UpdateDashboardGlobalControlSettings3 struct {
+	DateRange              *bool `json:"dateRange,omitzero"`
+	Projects               *bool `json:"projects,omitzero"`
+	ExperimentSearchString *bool `json:"experimentSearchString,omitzero"`
+}
+
+func (u UpdateDashboardGlobalControlSettings3) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardGlobalControlSettings3) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardGlobalControlSettings3) GetDateRange() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.DateRange
+}
+
+func (u *UpdateDashboardGlobalControlSettings3) GetProjects() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Projects
+}
+
+func (u *UpdateDashboardGlobalControlSettings3) GetExperimentSearchString() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.ExperimentSearchString
+}
+
+// #region class-body-updatedashboardglobalcontrolsettings3
+// #endregion class-body-updatedashboardglobalcontrolsettings3
+
+type UpdateDashboardBlockExperimentsWinRate1 struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_                  string                                 `const:"experiments-win-rate" json:"type"`
+	Title                  string                                 `json:"title"`
+	Description            string                                 `json:"description"`
+	SnapshotID             *string                                `json:"snapshotId,omitzero"`
+	Layout                 *UpdateDashboardLayout6                `json:"layout,omitzero"`
+	DateRange              UpdateDashboardBlockDateRange2         `json:"dateRange"`
+	Projects               []string                               `json:"projects"`
+	ExperimentSearchString *string                                `json:"experimentSearchString,omitzero"`
+	Comparison             *UpdateDashboardBlockComparison2       `json:"comparison,omitzero"`
+	GlobalControlSettings  *UpdateDashboardGlobalControlSettings3 `json:"globalControlSettings,omitzero"`
+	ShowProjectBreakdown   bool                                   `json:"showProjectBreakdown"`
+	ID                     string                                 `json:"id"`
+	UID                    *string                                `json:"uid,omitzero"`
+	Organization           *string                                `json:"organization,omitzero"`
+}
+
+func (u UpdateDashboardBlockExperimentsWinRate1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetType() string {
+	return "experiments-win-rate"
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetTitle() string {
+	if u == nil {
+		return ""
+	}
+	return u.Title
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetDescription() string {
+	if u == nil {
+		return ""
+	}
+	return u.Description
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetSnapshotID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.SnapshotID
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetLayout() *UpdateDashboardLayout6 {
+	if u == nil {
+		return nil
+	}
+	return u.Layout
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetDateRange() UpdateDashboardBlockDateRange2 {
+	if u == nil {
+		return UpdateDashboardBlockDateRange2{}
+	}
+	return u.DateRange
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetProjects() []string {
+	if u == nil {
+		return []string{}
+	}
+	return u.Projects
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetExperimentSearchString() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ExperimentSearchString
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetComparison() *UpdateDashboardBlockComparison2 {
+	if u == nil {
+		return nil
+	}
+	return u.Comparison
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetGlobalControlSettings() *UpdateDashboardGlobalControlSettings3 {
+	if u == nil {
+		return nil
+	}
+	return u.GlobalControlSettings
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetShowProjectBreakdown() bool {
+	if u == nil {
+		return false
+	}
+	return u.ShowProjectBreakdown
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetUID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.UID
+}
+
+func (u *UpdateDashboardBlockExperimentsWinRate1) GetOrganization() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Organization
+}
+
+// #region class-body-updatedashboardblockexperimentswinrate1
+// #endregion class-body-updatedashboardblockexperimentswinrate1
+
+type UpdateDashboardLayout5 struct {
+	X      int64 `json:"x"`
+	Y      int64 `json:"y"`
+	W      int64 `json:"w"`
+	H      int64 `json:"h"`
+	Static *bool `json:"static,omitzero"`
+}
+
+func (u UpdateDashboardLayout5) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardLayout5) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardLayout5) GetX() int64 {
+	if u == nil {
+		return 0
+	}
+	return u.X
+}
+
+func (u *UpdateDashboardLayout5) GetY() int64 {
+	if u == nil {
+		return 0
+	}
+	return u.Y
+}
+
+func (u *UpdateDashboardLayout5) GetW() int64 {
+	if u == nil {
+		return 0
+	}
+	return u.W
+}
+
+func (u *UpdateDashboardLayout5) GetH() int64 {
+	if u == nil {
+		return 0
+	}
+	return u.H
+}
+
+func (u *UpdateDashboardLayout5) GetStatic() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Static
+}
+
+// #region class-body-updatedashboardlayout5
+// #endregion class-body-updatedashboardlayout5
+
+type UpdateDashboardBlockDateRangePredefined1 string
+
+const (
+	UpdateDashboardBlockDateRangePredefined1Today            UpdateDashboardBlockDateRangePredefined1 = "today"
+	UpdateDashboardBlockDateRangePredefined1Yesterday        UpdateDashboardBlockDateRangePredefined1 = "yesterday"
+	UpdateDashboardBlockDateRangePredefined1Last7Days        UpdateDashboardBlockDateRangePredefined1 = "last7Days"
+	UpdateDashboardBlockDateRangePredefined1Last30Days       UpdateDashboardBlockDateRangePredefined1 = "last30Days"
+	UpdateDashboardBlockDateRangePredefined1Last90Days       UpdateDashboardBlockDateRangePredefined1 = "last90Days"
+	UpdateDashboardBlockDateRangePredefined1Last12Months     UpdateDashboardBlockDateRangePredefined1 = "last12Months"
+	UpdateDashboardBlockDateRangePredefined1LastCalendarYear UpdateDashboardBlockDateRangePredefined1 = "lastCalendarYear"
+	UpdateDashboardBlockDateRangePredefined1CustomLookback   UpdateDashboardBlockDateRangePredefined1 = "customLookback"
+	UpdateDashboardBlockDateRangePredefined1CustomDateRange  UpdateDashboardBlockDateRangePredefined1 = "customDateRange"
+)
+
+func (e UpdateDashboardBlockDateRangePredefined1) ToPointer() *UpdateDashboardBlockDateRangePredefined1 {
+	return &e
+}
+func (e *UpdateDashboardBlockDateRangePredefined1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "today":
+		fallthrough
+	case "yesterday":
+		fallthrough
+	case "last7Days":
+		fallthrough
+	case "last30Days":
+		fallthrough
+	case "last90Days":
+		fallthrough
+	case "last12Months":
+		fallthrough
+	case "lastCalendarYear":
+		fallthrough
+	case "customLookback":
+		fallthrough
+	case "customDateRange":
+		*e = UpdateDashboardBlockDateRangePredefined1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBlockDateRangePredefined1: %v", v)
+	}
+}
+
+type UpdateDashboardBlockDateRangeLookbackUnit1 string
+
+const (
+	UpdateDashboardBlockDateRangeLookbackUnit1Hour  UpdateDashboardBlockDateRangeLookbackUnit1 = "hour"
+	UpdateDashboardBlockDateRangeLookbackUnit1Day   UpdateDashboardBlockDateRangeLookbackUnit1 = "day"
+	UpdateDashboardBlockDateRangeLookbackUnit1Week  UpdateDashboardBlockDateRangeLookbackUnit1 = "week"
+	UpdateDashboardBlockDateRangeLookbackUnit1Month UpdateDashboardBlockDateRangeLookbackUnit1 = "month"
+)
+
+func (e UpdateDashboardBlockDateRangeLookbackUnit1) ToPointer() *UpdateDashboardBlockDateRangeLookbackUnit1 {
+	return &e
+}
+func (e *UpdateDashboardBlockDateRangeLookbackUnit1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "hour":
+		fallthrough
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		*e = UpdateDashboardBlockDateRangeLookbackUnit1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBlockDateRangeLookbackUnit1: %v", v)
+	}
+}
+
+type UpdateDashboardBlockDateRange1 struct {
+	Predefined    UpdateDashboardBlockDateRangePredefined1                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                                    `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardBlockDateRangeLookbackUnit1] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                                     `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                                     `json:"endDate,omitzero"`
+}
+
+func (u UpdateDashboardBlockDateRange1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardBlockDateRange1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardBlockDateRange1) GetPredefined() UpdateDashboardBlockDateRangePredefined1 {
+	if u == nil {
+		return UpdateDashboardBlockDateRangePredefined1("")
+	}
+	return u.Predefined
+}
+
+func (u *UpdateDashboardBlockDateRange1) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackValue
+}
+
+func (u *UpdateDashboardBlockDateRange1) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardBlockDateRangeLookbackUnit1] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackUnit
+}
+
+func (u *UpdateDashboardBlockDateRange1) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.StartDate
+}
+
+func (u *UpdateDashboardBlockDateRange1) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.EndDate
+}
+
+// #region class-body-updatedashboardblockdaterange1
+// #endregion class-body-updatedashboardblockdaterange1
+
+type UpdateDashboardBlockMode1 string
+
+const (
+	UpdateDashboardBlockMode1PreviousPeriod               UpdateDashboardBlockMode1 = "previousPeriod"
+	UpdateDashboardBlockMode1PreviousPeriodMatchDayOfWeek UpdateDashboardBlockMode1 = "previousPeriodMatchDayOfWeek"
+	UpdateDashboardBlockMode1PreviousYear                 UpdateDashboardBlockMode1 = "previousYear"
+	UpdateDashboardBlockMode1PreviousYearMatchDayOfWeek   UpdateDashboardBlockMode1 = "previousYearMatchDayOfWeek"
+	UpdateDashboardBlockMode1Custom                       UpdateDashboardBlockMode1 = "custom"
+)
+
+func (e UpdateDashboardBlockMode1) ToPointer() *UpdateDashboardBlockMode1 {
+	return &e
+}
+func (e *UpdateDashboardBlockMode1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "previousPeriod":
+		fallthrough
+	case "previousPeriodMatchDayOfWeek":
+		fallthrough
+	case "previousYear":
+		fallthrough
+	case "previousYearMatchDayOfWeek":
+		fallthrough
+	case "custom":
+		*e = UpdateDashboardBlockMode1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBlockMode1: %v", v)
+	}
+}
+
+type UpdateDashboardBlockPreviousTimeFramePredefined1 string
+
+const (
+	UpdateDashboardBlockPreviousTimeFramePredefined1Today            UpdateDashboardBlockPreviousTimeFramePredefined1 = "today"
+	UpdateDashboardBlockPreviousTimeFramePredefined1Yesterday        UpdateDashboardBlockPreviousTimeFramePredefined1 = "yesterday"
+	UpdateDashboardBlockPreviousTimeFramePredefined1Last7Days        UpdateDashboardBlockPreviousTimeFramePredefined1 = "last7Days"
+	UpdateDashboardBlockPreviousTimeFramePredefined1Last30Days       UpdateDashboardBlockPreviousTimeFramePredefined1 = "last30Days"
+	UpdateDashboardBlockPreviousTimeFramePredefined1Last90Days       UpdateDashboardBlockPreviousTimeFramePredefined1 = "last90Days"
+	UpdateDashboardBlockPreviousTimeFramePredefined1Last12Months     UpdateDashboardBlockPreviousTimeFramePredefined1 = "last12Months"
+	UpdateDashboardBlockPreviousTimeFramePredefined1LastCalendarYear UpdateDashboardBlockPreviousTimeFramePredefined1 = "lastCalendarYear"
+	UpdateDashboardBlockPreviousTimeFramePredefined1CustomLookback   UpdateDashboardBlockPreviousTimeFramePredefined1 = "customLookback"
+	UpdateDashboardBlockPreviousTimeFramePredefined1CustomDateRange  UpdateDashboardBlockPreviousTimeFramePredefined1 = "customDateRange"
+)
+
+func (e UpdateDashboardBlockPreviousTimeFramePredefined1) ToPointer() *UpdateDashboardBlockPreviousTimeFramePredefined1 {
+	return &e
+}
+func (e *UpdateDashboardBlockPreviousTimeFramePredefined1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "today":
+		fallthrough
+	case "yesterday":
+		fallthrough
+	case "last7Days":
+		fallthrough
+	case "last30Days":
+		fallthrough
+	case "last90Days":
+		fallthrough
+	case "last12Months":
+		fallthrough
+	case "lastCalendarYear":
+		fallthrough
+	case "customLookback":
+		fallthrough
+	case "customDateRange":
+		*e = UpdateDashboardBlockPreviousTimeFramePredefined1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBlockPreviousTimeFramePredefined1: %v", v)
+	}
+}
+
 type UpdateDashboardBlockPreviousTimeFrameLookbackUnit1 string
 
 const (

@@ -13,9 +13,10 @@ import (
 type CreateAutoRunSource string
 
 const (
-	CreateAutoRunSourceCliWizard  CreateAutoRunSource = "cli-wizard"
-	CreateAutoRunSourceSkill      CreateAutoRunSource = "skill"
-	CreateAutoRunSourceEppoImport CreateAutoRunSource = "eppo-import"
+	CreateAutoRunSourceCliWizard        CreateAutoRunSource = "cli-wizard"
+	CreateAutoRunSourceSkill            CreateAutoRunSource = "skill"
+	CreateAutoRunSourceEppoImport       CreateAutoRunSource = "eppo-import"
+	CreateAutoRunSourceOptimizelyImport CreateAutoRunSource = "optimizely-import"
 )
 
 func (e CreateAutoRunSource) ToPointer() *CreateAutoRunSource {
@@ -32,6 +33,8 @@ func (e *CreateAutoRunSource) UnmarshalJSON(data []byte) error {
 	case "skill":
 		fallthrough
 	case "eppo-import":
+		fallthrough
+	case "optimizely-import":
 		*e = CreateAutoRunSource(v)
 		return nil
 	default:
