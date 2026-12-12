@@ -507,6 +507,8 @@ func (u LoadStatusUnion) MarshalJSON() ([]byte, error) {
 type Load struct {
 	// The data store's ID, such as `redis-us-east`, set in the loader's config. Loaders sharing a store (such as one Redis) use the same ID. Shown in the UI.
 	StoreID string `json:"storeId"`
+	// The environment ID the store serves, set in the loader's config. Omitted when the loader isn't set to an environment.
+	Environment *string `json:"environment,omitzero"`
 	// Loaders validate the file while loading it, so each store reports its own result.
 	Status      LoadStatusUnion `json:"status"`
 	DateUpdated time.Time       `json:"dateUpdated"`
@@ -528,6 +530,13 @@ func (l *Load) GetStoreID() string {
 		return ""
 	}
 	return l.StoreID
+}
+
+func (l *Load) GetEnvironment() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Environment
 }
 
 func (l *Load) GetStatus() LoadStatusUnion {
@@ -560,6 +569,34 @@ func (l *Load) GetDateUpdated() time.Time {
 	return l.DateUpdated
 }
 
+type SavedGroupUploadSource struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_             string `const:"warehouseImport" json:"type"`
+	WarehouseImportID string `json:"warehouseImportId"`
+}
+
+func (s SavedGroupUploadSource) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SavedGroupUploadSource) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *SavedGroupUploadSource) GetType() string {
+	return "warehouseImport"
+}
+
+func (s *SavedGroupUploadSource) GetWarehouseImportID() string {
+	if s == nil {
+		return ""
+	}
+	return s.WarehouseImportID
+}
+
 type SavedGroupUpload struct {
 	SavedGroupID string `json:"savedGroupId"`
 	Version      int64  `json:"version"`
@@ -576,6 +613,8 @@ type SavedGroupUpload struct {
 	Status SavedGroupUploadStatusUnion `json:"status"`
 	// Each data store's latest report on loading this upload
 	Loads []Load `json:"loads"`
+	// The warehouse import that created this version. Null for a CSV upload.
+	Source *SavedGroupUploadSource `json:"source"`
 }
 
 func (s SavedGroupUpload) MarshalJSON() ([]byte, error) {
@@ -662,4 +701,11 @@ func (s *SavedGroupUpload) GetLoads() []Load {
 		return []Load{}
 	}
 	return s.Loads
+}
+
+func (s *SavedGroupUpload) GetSource() *SavedGroupUploadSource {
+	if s == nil {
+		return nil
+	}
+	return s.Source
 }

@@ -11,6 +11,344 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type UpdateDashboardLookbackUnitFunnel1 string
+
+const (
+	UpdateDashboardLookbackUnitFunnel1Hour  UpdateDashboardLookbackUnitFunnel1 = "hour"
+	UpdateDashboardLookbackUnitFunnel1Day   UpdateDashboardLookbackUnitFunnel1 = "day"
+	UpdateDashboardLookbackUnitFunnel1Week  UpdateDashboardLookbackUnitFunnel1 = "week"
+	UpdateDashboardLookbackUnitFunnel1Month UpdateDashboardLookbackUnitFunnel1 = "month"
+)
+
+func (e UpdateDashboardLookbackUnitFunnel1) ToPointer() *UpdateDashboardLookbackUnitFunnel1 {
+	return &e
+}
+func (e *UpdateDashboardLookbackUnitFunnel1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "hour":
+		fallthrough
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		*e = UpdateDashboardLookbackUnitFunnel1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardLookbackUnitFunnel1: %v", v)
+	}
+}
+
+type UpdateDashboardDateRangeFunnel1 struct {
+	Predefined    UpdateDashboardPredefinedFunnel1                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                            `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardLookbackUnitFunnel1] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                             `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                             `json:"endDate,omitzero"`
+}
+
+func (u UpdateDashboardDateRangeFunnel1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardDateRangeFunnel1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardDateRangeFunnel1) GetPredefined() UpdateDashboardPredefinedFunnel1 {
+	if u == nil {
+		return UpdateDashboardPredefinedFunnel1("")
+	}
+	return u.Predefined
+}
+
+func (u *UpdateDashboardDateRangeFunnel1) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackValue
+}
+
+func (u *UpdateDashboardDateRangeFunnel1) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardLookbackUnitFunnel1] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackUnit
+}
+
+func (u *UpdateDashboardDateRangeFunnel1) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.StartDate
+}
+
+func (u *UpdateDashboardDateRangeFunnel1) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.EndDate
+}
+
+// #region class-body-updatedashboarddaterangefunnel1
+// #endregion class-body-updatedashboarddaterangefunnel1
+
+// UpdateDashboardShowAsFunnel1 - Deprecated: use `showAs` on each metric value.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+type UpdateDashboardShowAsFunnel1 string
+
+const (
+	UpdateDashboardShowAsFunnel1Total               UpdateDashboardShowAsFunnel1 = "total"
+	UpdateDashboardShowAsFunnel1PerUnit             UpdateDashboardShowAsFunnel1 = "per_unit"
+	UpdateDashboardShowAsFunnel1PercentOfPopulation UpdateDashboardShowAsFunnel1 = "percent_of_population"
+	UpdateDashboardShowAsFunnel1PerPopulationMember UpdateDashboardShowAsFunnel1 = "per_population_member"
+)
+
+func (e UpdateDashboardShowAsFunnel1) ToPointer() *UpdateDashboardShowAsFunnel1 {
+	return &e
+}
+func (e *UpdateDashboardShowAsFunnel1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "total":
+		fallthrough
+	case "per_unit":
+		fallthrough
+	case "percent_of_population":
+		fallthrough
+	case "per_population_member":
+		*e = UpdateDashboardShowAsFunnel1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardShowAsFunnel1: %v", v)
+	}
+}
+
+// UpdateDashboardBigNumberStyleFunnel1 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleFunnel1 string
+
+const (
+	UpdateDashboardBigNumberStyleFunnel1Cards UpdateDashboardBigNumberStyleFunnel1 = "cards"
+	UpdateDashboardBigNumberStyleFunnel1Tiles UpdateDashboardBigNumberStyleFunnel1 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleFunnel1) ToPointer() *UpdateDashboardBigNumberStyleFunnel1 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleFunnel1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleFunnel1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleFunnel1: %v", v)
+	}
+}
+
+type UpdateDashboardChartSettingsFunnel1 struct {
+	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
+	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
+	// Line charts only: whether the y-axis starts at 0. Defaults to true.
+	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
+	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
+	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleFunnel1 `json:"bigNumberStyle,omitzero"`
+}
+
+func (u UpdateDashboardChartSettingsFunnel1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardChartSettingsFunnel1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardChartSettingsFunnel1) GetCategoryAxisLabel() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CategoryAxisLabel
+}
+
+func (u *UpdateDashboardChartSettingsFunnel1) GetValueAxisLabel() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ValueAxisLabel
+}
+
+func (u *UpdateDashboardChartSettingsFunnel1) GetAnchorYAxisToZero() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.AnchorYAxisToZero
+}
+
+func (u *UpdateDashboardChartSettingsFunnel1) GetSeparateValueCharts() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsFunnel1) GetBigNumberStyle() *UpdateDashboardBigNumberStyleFunnel1 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
+}
+
+// #region class-body-updatedashboardchartsettingsfunnel1
+// #endregion class-body-updatedashboardchartsettingsfunnel1
+
+type UpdateDashboardStepOperator1 string
+
+const (
+	UpdateDashboardStepOperator1Equal             UpdateDashboardStepOperator1 = "="
+	UpdateDashboardStepOperator1NotEqual          UpdateDashboardStepOperator1 = "!="
+	UpdateDashboardStepOperator1LessThan          UpdateDashboardStepOperator1 = "<"
+	UpdateDashboardStepOperator1LessThanEqual     UpdateDashboardStepOperator1 = "<="
+	UpdateDashboardStepOperator1GreaterThan       UpdateDashboardStepOperator1 = ">"
+	UpdateDashboardStepOperator1GreaterThanEqual  UpdateDashboardStepOperator1 = ">="
+	UpdateDashboardStepOperator1Between           UpdateDashboardStepOperator1 = "between"
+	UpdateDashboardStepOperator1NotBetween        UpdateDashboardStepOperator1 = "not_between"
+	UpdateDashboardStepOperator1In                UpdateDashboardStepOperator1 = "in"
+	UpdateDashboardStepOperator1NotIn             UpdateDashboardStepOperator1 = "not_in"
+	UpdateDashboardStepOperator1Contains          UpdateDashboardStepOperator1 = "contains"
+	UpdateDashboardStepOperator1NotContains       UpdateDashboardStepOperator1 = "not_contains"
+	UpdateDashboardStepOperator1MatchesPattern    UpdateDashboardStepOperator1 = "matches_pattern"
+	UpdateDashboardStepOperator1NotMatchesPattern UpdateDashboardStepOperator1 = "not_matches_pattern"
+	UpdateDashboardStepOperator1StartsWith        UpdateDashboardStepOperator1 = "starts_with"
+	UpdateDashboardStepOperator1EndsWith          UpdateDashboardStepOperator1 = "ends_with"
+	UpdateDashboardStepOperator1IsNull            UpdateDashboardStepOperator1 = "is_null"
+	UpdateDashboardStepOperator1NotNull           UpdateDashboardStepOperator1 = "not_null"
+	UpdateDashboardStepOperator1IsTrue            UpdateDashboardStepOperator1 = "is_true"
+	UpdateDashboardStepOperator1IsFalse           UpdateDashboardStepOperator1 = "is_false"
+	UpdateDashboardStepOperator1SQLExpr           UpdateDashboardStepOperator1 = "sql_expr"
+	UpdateDashboardStepOperator1SavedFilter       UpdateDashboardStepOperator1 = "saved_filter"
+)
+
+func (e UpdateDashboardStepOperator1) ToPointer() *UpdateDashboardStepOperator1 {
+	return &e
+}
+func (e *UpdateDashboardStepOperator1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "=":
+		fallthrough
+	case "!=":
+		fallthrough
+	case "<":
+		fallthrough
+	case "<=":
+		fallthrough
+	case ">":
+		fallthrough
+	case ">=":
+		fallthrough
+	case "between":
+		fallthrough
+	case "not_between":
+		fallthrough
+	case "in":
+		fallthrough
+	case "not_in":
+		fallthrough
+	case "contains":
+		fallthrough
+	case "not_contains":
+		fallthrough
+	case "matches_pattern":
+		fallthrough
+	case "not_matches_pattern":
+		fallthrough
+	case "starts_with":
+		fallthrough
+	case "ends_with":
+		fallthrough
+	case "is_null":
+		fallthrough
+	case "not_null":
+		fallthrough
+	case "is_true":
+		fallthrough
+	case "is_false":
+		fallthrough
+	case "sql_expr":
+		fallthrough
+	case "saved_filter":
+		*e = UpdateDashboardStepOperator1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardStepOperator1: %v", v)
+	}
+}
+
+type UpdateDashboardRowFilterFunnel1 struct {
+	Operator UpdateDashboardStepOperator1 `json:"operator"`
+	Column   *string                      `json:"column,omitzero"`
+	Values   []string                     `json:"values,omitzero"`
+}
+
+func (u UpdateDashboardRowFilterFunnel1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardRowFilterFunnel1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardRowFilterFunnel1) GetOperator() UpdateDashboardStepOperator1 {
+	if u == nil {
+		return UpdateDashboardStepOperator1("")
+	}
+	return u.Operator
+}
+
+func (u *UpdateDashboardRowFilterFunnel1) GetColumn() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Column
+}
+
+func (u *UpdateDashboardRowFilterFunnel1) GetValues() []string {
+	if u == nil {
+		return nil
+	}
+	return u.Values
+}
+
+// #region class-body-updatedashboardrowfilterfunnel1
+// #endregion class-body-updatedashboardrowfilterfunnel1
+
 type UpdateDashboardUnit1 string
 
 const (
@@ -1413,6 +1751,33 @@ func (e *UpdateDashboardShowAsDataSource1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleDataSource1 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleDataSource1 string
+
+const (
+	UpdateDashboardBigNumberStyleDataSource1Cards UpdateDashboardBigNumberStyleDataSource1 = "cards"
+	UpdateDashboardBigNumberStyleDataSource1Tiles UpdateDashboardBigNumberStyleDataSource1 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleDataSource1) ToPointer() *UpdateDashboardBigNumberStyleDataSource1 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleDataSource1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleDataSource1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleDataSource1: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsDataSource1 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -1420,6 +1785,8 @@ type UpdateDashboardChartSettingsDataSource1 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleDataSource1 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsDataSource1) MarshalJSON() ([]byte, error) {
@@ -1459,6 +1826,13 @@ func (u *UpdateDashboardChartSettingsDataSource1) GetSeparateValueCharts() *bool
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsDataSource1) GetBigNumberStyle() *UpdateDashboardBigNumberStyleDataSource1 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingsdatasource1
@@ -2972,6 +3346,33 @@ func (e *UpdateDashboardShowAsFactTable1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleFactTable1 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleFactTable1 string
+
+const (
+	UpdateDashboardBigNumberStyleFactTable1Cards UpdateDashboardBigNumberStyleFactTable1 = "cards"
+	UpdateDashboardBigNumberStyleFactTable1Tiles UpdateDashboardBigNumberStyleFactTable1 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleFactTable1) ToPointer() *UpdateDashboardBigNumberStyleFactTable1 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleFactTable1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleFactTable1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleFactTable1: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsFactTable1 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2979,6 +3380,8 @@ type UpdateDashboardChartSettingsFactTable1 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleFactTable1 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsFactTable1) MarshalJSON() ([]byte, error) {
@@ -3018,6 +3421,13 @@ func (u *UpdateDashboardChartSettingsFactTable1) GetSeparateValueCharts() *bool 
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsFactTable1) GetBigNumberStyle() *UpdateDashboardBigNumberStyleFactTable1 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingsfacttable1
@@ -4472,6 +4882,33 @@ func (e *UpdateDashboardShowAsMetric1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleMetric1 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleMetric1 string
+
+const (
+	UpdateDashboardBigNumberStyleMetric1Cards UpdateDashboardBigNumberStyleMetric1 = "cards"
+	UpdateDashboardBigNumberStyleMetric1Tiles UpdateDashboardBigNumberStyleMetric1 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleMetric1) ToPointer() *UpdateDashboardBigNumberStyleMetric1 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleMetric1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleMetric1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleMetric1: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsMetric1 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -4479,6 +4916,8 @@ type UpdateDashboardChartSettingsMetric1 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleMetric1 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsMetric1) MarshalJSON() ([]byte, error) {
@@ -4518,6 +4957,13 @@ func (u *UpdateDashboardChartSettingsMetric1) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsMetric1) GetBigNumberStyle() *UpdateDashboardBigNumberStyleMetric1 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingsmetric1
@@ -7451,546 +7897,5 @@ func (e *UpdateDashboardBlockPreviousTimeFrameLookbackUnit2) UnmarshalJSON(data 
 		return nil
 	default:
 		return fmt.Errorf("invalid value for UpdateDashboardBlockPreviousTimeFrameLookbackUnit2: %v", v)
-	}
-}
-
-type UpdateDashboardBlockPreviousTimeFrame2 struct {
-	Predefined    UpdateDashboardBlockPreviousTimeFramePredefined2                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                                            `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardBlockPreviousTimeFrameLookbackUnit2] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                                             `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                                             `json:"endDate,omitzero"`
-}
-
-func (u UpdateDashboardBlockPreviousTimeFrame2) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardBlockPreviousTimeFrame2) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardBlockPreviousTimeFrame2) GetPredefined() UpdateDashboardBlockPreviousTimeFramePredefined2 {
-	if u == nil {
-		return UpdateDashboardBlockPreviousTimeFramePredefined2("")
-	}
-	return u.Predefined
-}
-
-func (u *UpdateDashboardBlockPreviousTimeFrame2) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if u == nil {
-		return nil
-	}
-	return u.LookbackValue
-}
-
-func (u *UpdateDashboardBlockPreviousTimeFrame2) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardBlockPreviousTimeFrameLookbackUnit2] {
-	if u == nil {
-		return nil
-	}
-	return u.LookbackUnit
-}
-
-func (u *UpdateDashboardBlockPreviousTimeFrame2) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if u == nil {
-		return nil
-	}
-	return u.StartDate
-}
-
-func (u *UpdateDashboardBlockPreviousTimeFrame2) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if u == nil {
-		return nil
-	}
-	return u.EndDate
-}
-
-// #region class-body-updatedashboardblockprevioustimeframe2
-// #endregion class-body-updatedashboardblockprevioustimeframe2
-
-type UpdateDashboardBlockComparison2 struct {
-	Enabled           bool                                    `json:"enabled"`
-	Mode              *UpdateDashboardBlockMode2              `json:"mode,omitzero"`
-	PreviousTimeFrame *UpdateDashboardBlockPreviousTimeFrame2 `json:"previousTimeFrame,omitzero"`
-}
-
-func (u UpdateDashboardBlockComparison2) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardBlockComparison2) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardBlockComparison2) GetEnabled() bool {
-	if u == nil {
-		return false
-	}
-	return u.Enabled
-}
-
-func (u *UpdateDashboardBlockComparison2) GetMode() *UpdateDashboardBlockMode2 {
-	if u == nil {
-		return nil
-	}
-	return u.Mode
-}
-
-func (u *UpdateDashboardBlockComparison2) GetPreviousTimeFrame() *UpdateDashboardBlockPreviousTimeFrame2 {
-	if u == nil {
-		return nil
-	}
-	return u.PreviousTimeFrame
-}
-
-// #region class-body-updatedashboardblockcomparison2
-// #endregion class-body-updatedashboardblockcomparison2
-
-type UpdateDashboardGlobalControlSettings3 struct {
-	DateRange              *bool `json:"dateRange,omitzero"`
-	Projects               *bool `json:"projects,omitzero"`
-	ExperimentSearchString *bool `json:"experimentSearchString,omitzero"`
-}
-
-func (u UpdateDashboardGlobalControlSettings3) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardGlobalControlSettings3) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardGlobalControlSettings3) GetDateRange() *bool {
-	if u == nil {
-		return nil
-	}
-	return u.DateRange
-}
-
-func (u *UpdateDashboardGlobalControlSettings3) GetProjects() *bool {
-	if u == nil {
-		return nil
-	}
-	return u.Projects
-}
-
-func (u *UpdateDashboardGlobalControlSettings3) GetExperimentSearchString() *bool {
-	if u == nil {
-		return nil
-	}
-	return u.ExperimentSearchString
-}
-
-// #region class-body-updatedashboardglobalcontrolsettings3
-// #endregion class-body-updatedashboardglobalcontrolsettings3
-
-type UpdateDashboardBlockExperimentsWinRate1 struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                  string                                 `const:"experiments-win-rate" json:"type"`
-	Title                  string                                 `json:"title"`
-	Description            string                                 `json:"description"`
-	SnapshotID             *string                                `json:"snapshotId,omitzero"`
-	Layout                 *UpdateDashboardLayout6                `json:"layout,omitzero"`
-	DateRange              UpdateDashboardBlockDateRange2         `json:"dateRange"`
-	Projects               []string                               `json:"projects"`
-	ExperimentSearchString *string                                `json:"experimentSearchString,omitzero"`
-	Comparison             *UpdateDashboardBlockComparison2       `json:"comparison,omitzero"`
-	GlobalControlSettings  *UpdateDashboardGlobalControlSettings3 `json:"globalControlSettings,omitzero"`
-	ShowProjectBreakdown   bool                                   `json:"showProjectBreakdown"`
-	ID                     string                                 `json:"id"`
-	UID                    *string                                `json:"uid,omitzero"`
-	Organization           *string                                `json:"organization,omitzero"`
-}
-
-func (u UpdateDashboardBlockExperimentsWinRate1) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetType() string {
-	return "experiments-win-rate"
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetTitle() string {
-	if u == nil {
-		return ""
-	}
-	return u.Title
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetDescription() string {
-	if u == nil {
-		return ""
-	}
-	return u.Description
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetSnapshotID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.SnapshotID
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetLayout() *UpdateDashboardLayout6 {
-	if u == nil {
-		return nil
-	}
-	return u.Layout
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetDateRange() UpdateDashboardBlockDateRange2 {
-	if u == nil {
-		return UpdateDashboardBlockDateRange2{}
-	}
-	return u.DateRange
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetProjects() []string {
-	if u == nil {
-		return []string{}
-	}
-	return u.Projects
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetExperimentSearchString() *string {
-	if u == nil {
-		return nil
-	}
-	return u.ExperimentSearchString
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetComparison() *UpdateDashboardBlockComparison2 {
-	if u == nil {
-		return nil
-	}
-	return u.Comparison
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetGlobalControlSettings() *UpdateDashboardGlobalControlSettings3 {
-	if u == nil {
-		return nil
-	}
-	return u.GlobalControlSettings
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetShowProjectBreakdown() bool {
-	if u == nil {
-		return false
-	}
-	return u.ShowProjectBreakdown
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetID() string {
-	if u == nil {
-		return ""
-	}
-	return u.ID
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetUID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.UID
-}
-
-func (u *UpdateDashboardBlockExperimentsWinRate1) GetOrganization() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Organization
-}
-
-// #region class-body-updatedashboardblockexperimentswinrate1
-// #endregion class-body-updatedashboardblockexperimentswinrate1
-
-type UpdateDashboardLayout5 struct {
-	X      int64 `json:"x"`
-	Y      int64 `json:"y"`
-	W      int64 `json:"w"`
-	H      int64 `json:"h"`
-	Static *bool `json:"static,omitzero"`
-}
-
-func (u UpdateDashboardLayout5) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardLayout5) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardLayout5) GetX() int64 {
-	if u == nil {
-		return 0
-	}
-	return u.X
-}
-
-func (u *UpdateDashboardLayout5) GetY() int64 {
-	if u == nil {
-		return 0
-	}
-	return u.Y
-}
-
-func (u *UpdateDashboardLayout5) GetW() int64 {
-	if u == nil {
-		return 0
-	}
-	return u.W
-}
-
-func (u *UpdateDashboardLayout5) GetH() int64 {
-	if u == nil {
-		return 0
-	}
-	return u.H
-}
-
-func (u *UpdateDashboardLayout5) GetStatic() *bool {
-	if u == nil {
-		return nil
-	}
-	return u.Static
-}
-
-// #region class-body-updatedashboardlayout5
-// #endregion class-body-updatedashboardlayout5
-
-type UpdateDashboardBlockDateRangePredefined1 string
-
-const (
-	UpdateDashboardBlockDateRangePredefined1Today            UpdateDashboardBlockDateRangePredefined1 = "today"
-	UpdateDashboardBlockDateRangePredefined1Yesterday        UpdateDashboardBlockDateRangePredefined1 = "yesterday"
-	UpdateDashboardBlockDateRangePredefined1Last7Days        UpdateDashboardBlockDateRangePredefined1 = "last7Days"
-	UpdateDashboardBlockDateRangePredefined1Last30Days       UpdateDashboardBlockDateRangePredefined1 = "last30Days"
-	UpdateDashboardBlockDateRangePredefined1Last90Days       UpdateDashboardBlockDateRangePredefined1 = "last90Days"
-	UpdateDashboardBlockDateRangePredefined1Last12Months     UpdateDashboardBlockDateRangePredefined1 = "last12Months"
-	UpdateDashboardBlockDateRangePredefined1LastCalendarYear UpdateDashboardBlockDateRangePredefined1 = "lastCalendarYear"
-	UpdateDashboardBlockDateRangePredefined1CustomLookback   UpdateDashboardBlockDateRangePredefined1 = "customLookback"
-	UpdateDashboardBlockDateRangePredefined1CustomDateRange  UpdateDashboardBlockDateRangePredefined1 = "customDateRange"
-)
-
-func (e UpdateDashboardBlockDateRangePredefined1) ToPointer() *UpdateDashboardBlockDateRangePredefined1 {
-	return &e
-}
-func (e *UpdateDashboardBlockDateRangePredefined1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "today":
-		fallthrough
-	case "yesterday":
-		fallthrough
-	case "last7Days":
-		fallthrough
-	case "last30Days":
-		fallthrough
-	case "last90Days":
-		fallthrough
-	case "last12Months":
-		fallthrough
-	case "lastCalendarYear":
-		fallthrough
-	case "customLookback":
-		fallthrough
-	case "customDateRange":
-		*e = UpdateDashboardBlockDateRangePredefined1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardBlockDateRangePredefined1: %v", v)
-	}
-}
-
-type UpdateDashboardBlockDateRangeLookbackUnit1 string
-
-const (
-	UpdateDashboardBlockDateRangeLookbackUnit1Hour  UpdateDashboardBlockDateRangeLookbackUnit1 = "hour"
-	UpdateDashboardBlockDateRangeLookbackUnit1Day   UpdateDashboardBlockDateRangeLookbackUnit1 = "day"
-	UpdateDashboardBlockDateRangeLookbackUnit1Week  UpdateDashboardBlockDateRangeLookbackUnit1 = "week"
-	UpdateDashboardBlockDateRangeLookbackUnit1Month UpdateDashboardBlockDateRangeLookbackUnit1 = "month"
-)
-
-func (e UpdateDashboardBlockDateRangeLookbackUnit1) ToPointer() *UpdateDashboardBlockDateRangeLookbackUnit1 {
-	return &e
-}
-func (e *UpdateDashboardBlockDateRangeLookbackUnit1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "hour":
-		fallthrough
-	case "day":
-		fallthrough
-	case "week":
-		fallthrough
-	case "month":
-		*e = UpdateDashboardBlockDateRangeLookbackUnit1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardBlockDateRangeLookbackUnit1: %v", v)
-	}
-}
-
-type UpdateDashboardBlockDateRange1 struct {
-	Predefined    UpdateDashboardBlockDateRangePredefined1                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                                    `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardBlockDateRangeLookbackUnit1] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                                     `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                                     `json:"endDate,omitzero"`
-}
-
-func (u UpdateDashboardBlockDateRange1) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardBlockDateRange1) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardBlockDateRange1) GetPredefined() UpdateDashboardBlockDateRangePredefined1 {
-	if u == nil {
-		return UpdateDashboardBlockDateRangePredefined1("")
-	}
-	return u.Predefined
-}
-
-func (u *UpdateDashboardBlockDateRange1) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if u == nil {
-		return nil
-	}
-	return u.LookbackValue
-}
-
-func (u *UpdateDashboardBlockDateRange1) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardBlockDateRangeLookbackUnit1] {
-	if u == nil {
-		return nil
-	}
-	return u.LookbackUnit
-}
-
-func (u *UpdateDashboardBlockDateRange1) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if u == nil {
-		return nil
-	}
-	return u.StartDate
-}
-
-func (u *UpdateDashboardBlockDateRange1) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if u == nil {
-		return nil
-	}
-	return u.EndDate
-}
-
-// #region class-body-updatedashboardblockdaterange1
-// #endregion class-body-updatedashboardblockdaterange1
-
-type UpdateDashboardBlockMode1 string
-
-const (
-	UpdateDashboardBlockMode1PreviousPeriod               UpdateDashboardBlockMode1 = "previousPeriod"
-	UpdateDashboardBlockMode1PreviousPeriodMatchDayOfWeek UpdateDashboardBlockMode1 = "previousPeriodMatchDayOfWeek"
-	UpdateDashboardBlockMode1PreviousYear                 UpdateDashboardBlockMode1 = "previousYear"
-	UpdateDashboardBlockMode1PreviousYearMatchDayOfWeek   UpdateDashboardBlockMode1 = "previousYearMatchDayOfWeek"
-	UpdateDashboardBlockMode1Custom                       UpdateDashboardBlockMode1 = "custom"
-)
-
-func (e UpdateDashboardBlockMode1) ToPointer() *UpdateDashboardBlockMode1 {
-	return &e
-}
-func (e *UpdateDashboardBlockMode1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "previousPeriod":
-		fallthrough
-	case "previousPeriodMatchDayOfWeek":
-		fallthrough
-	case "previousYear":
-		fallthrough
-	case "previousYearMatchDayOfWeek":
-		fallthrough
-	case "custom":
-		*e = UpdateDashboardBlockMode1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardBlockMode1: %v", v)
-	}
-}
-
-type UpdateDashboardBlockPreviousTimeFramePredefined1 string
-
-const (
-	UpdateDashboardBlockPreviousTimeFramePredefined1Today            UpdateDashboardBlockPreviousTimeFramePredefined1 = "today"
-	UpdateDashboardBlockPreviousTimeFramePredefined1Yesterday        UpdateDashboardBlockPreviousTimeFramePredefined1 = "yesterday"
-	UpdateDashboardBlockPreviousTimeFramePredefined1Last7Days        UpdateDashboardBlockPreviousTimeFramePredefined1 = "last7Days"
-	UpdateDashboardBlockPreviousTimeFramePredefined1Last30Days       UpdateDashboardBlockPreviousTimeFramePredefined1 = "last30Days"
-	UpdateDashboardBlockPreviousTimeFramePredefined1Last90Days       UpdateDashboardBlockPreviousTimeFramePredefined1 = "last90Days"
-	UpdateDashboardBlockPreviousTimeFramePredefined1Last12Months     UpdateDashboardBlockPreviousTimeFramePredefined1 = "last12Months"
-	UpdateDashboardBlockPreviousTimeFramePredefined1LastCalendarYear UpdateDashboardBlockPreviousTimeFramePredefined1 = "lastCalendarYear"
-	UpdateDashboardBlockPreviousTimeFramePredefined1CustomLookback   UpdateDashboardBlockPreviousTimeFramePredefined1 = "customLookback"
-	UpdateDashboardBlockPreviousTimeFramePredefined1CustomDateRange  UpdateDashboardBlockPreviousTimeFramePredefined1 = "customDateRange"
-)
-
-func (e UpdateDashboardBlockPreviousTimeFramePredefined1) ToPointer() *UpdateDashboardBlockPreviousTimeFramePredefined1 {
-	return &e
-}
-func (e *UpdateDashboardBlockPreviousTimeFramePredefined1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "today":
-		fallthrough
-	case "yesterday":
-		fallthrough
-	case "last7Days":
-		fallthrough
-	case "last30Days":
-		fallthrough
-	case "last90Days":
-		fallthrough
-	case "last12Months":
-		fallthrough
-	case "lastCalendarYear":
-		fallthrough
-	case "customLookback":
-		fallthrough
-	case "customDateRange":
-		*e = UpdateDashboardBlockPreviousTimeFramePredefined1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardBlockPreviousTimeFramePredefined1: %v", v)
 	}
 }

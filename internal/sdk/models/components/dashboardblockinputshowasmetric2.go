@@ -977,6 +977,33 @@ func (e *DashboardBlockInputShowAsSQL) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// DashboardBlockInputBigNumberStyleSQL - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBlockInputBigNumberStyleSQL string
+
+const (
+	DashboardBlockInputBigNumberStyleSQLCards DashboardBlockInputBigNumberStyleSQL = "cards"
+	DashboardBlockInputBigNumberStyleSQLTiles DashboardBlockInputBigNumberStyleSQL = "tiles"
+)
+
+func (e DashboardBlockInputBigNumberStyleSQL) ToPointer() *DashboardBlockInputBigNumberStyleSQL {
+	return &e
+}
+func (e *DashboardBlockInputBigNumberStyleSQL) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = DashboardBlockInputBigNumberStyleSQL(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for DashboardBlockInputBigNumberStyleSQL: %v", v)
+	}
+}
+
 type DashboardBlockInputChartSettingsSQL struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -984,6 +1011,8 @@ type DashboardBlockInputChartSettingsSQL struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBlockInputBigNumberStyleSQL `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardBlockInputChartSettingsSQL) MarshalJSON() ([]byte, error) {
@@ -1023,6 +1052,13 @@ func (d *DashboardBlockInputChartSettingsSQL) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardBlockInputChartSettingsSQL) GetBigNumberStyle() *DashboardBlockInputBigNumberStyleSQL {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardBlockInputColumnTypesSQL string
@@ -2473,6 +2509,33 @@ func (e *DashboardBlockInputShowAsFunnel) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// DashboardBlockInputBigNumberStyleFunnel - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBlockInputBigNumberStyleFunnel string
+
+const (
+	DashboardBlockInputBigNumberStyleFunnelCards DashboardBlockInputBigNumberStyleFunnel = "cards"
+	DashboardBlockInputBigNumberStyleFunnelTiles DashboardBlockInputBigNumberStyleFunnel = "tiles"
+)
+
+func (e DashboardBlockInputBigNumberStyleFunnel) ToPointer() *DashboardBlockInputBigNumberStyleFunnel {
+	return &e
+}
+func (e *DashboardBlockInputBigNumberStyleFunnel) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = DashboardBlockInputBigNumberStyleFunnel(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for DashboardBlockInputBigNumberStyleFunnel: %v", v)
+	}
+}
+
 type DashboardBlockInputChartSettingsFunnel struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2480,6 +2543,8 @@ type DashboardBlockInputChartSettingsFunnel struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBlockInputBigNumberStyleFunnel `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardBlockInputChartSettingsFunnel) MarshalJSON() ([]byte, error) {
@@ -2519,6 +2584,13 @@ func (d *DashboardBlockInputChartSettingsFunnel) GetSeparateValueCharts() *bool 
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardBlockInputChartSettingsFunnel) GetBigNumberStyle() *DashboardBlockInputBigNumberStyleFunnel {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardBlockInputStepOperator string
@@ -3987,6 +4059,33 @@ func (e *DashboardBlockInputShowAsDataSource) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// DashboardBlockInputBigNumberStyleDataSource - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBlockInputBigNumberStyleDataSource string
+
+const (
+	DashboardBlockInputBigNumberStyleDataSourceCards DashboardBlockInputBigNumberStyleDataSource = "cards"
+	DashboardBlockInputBigNumberStyleDataSourceTiles DashboardBlockInputBigNumberStyleDataSource = "tiles"
+)
+
+func (e DashboardBlockInputBigNumberStyleDataSource) ToPointer() *DashboardBlockInputBigNumberStyleDataSource {
+	return &e
+}
+func (e *DashboardBlockInputBigNumberStyleDataSource) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = DashboardBlockInputBigNumberStyleDataSource(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for DashboardBlockInputBigNumberStyleDataSource: %v", v)
+	}
+}
+
 type DashboardBlockInputChartSettingsDataSource struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -3994,6 +4093,8 @@ type DashboardBlockInputChartSettingsDataSource struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBlockInputBigNumberStyleDataSource `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardBlockInputChartSettingsDataSource) MarshalJSON() ([]byte, error) {
@@ -4033,6 +4134,13 @@ func (d *DashboardBlockInputChartSettingsDataSource) GetSeparateValueCharts() *b
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardBlockInputChartSettingsDataSource) GetBigNumberStyle() *DashboardBlockInputBigNumberStyleDataSource {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardBlockInputColumnTypesDataSource string
@@ -5483,6 +5591,33 @@ func (e *DashboardBlockInputShowAsFactTable) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// DashboardBlockInputBigNumberStyleFactTable - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBlockInputBigNumberStyleFactTable string
+
+const (
+	DashboardBlockInputBigNumberStyleFactTableCards DashboardBlockInputBigNumberStyleFactTable = "cards"
+	DashboardBlockInputBigNumberStyleFactTableTiles DashboardBlockInputBigNumberStyleFactTable = "tiles"
+)
+
+func (e DashboardBlockInputBigNumberStyleFactTable) ToPointer() *DashboardBlockInputBigNumberStyleFactTable {
+	return &e
+}
+func (e *DashboardBlockInputBigNumberStyleFactTable) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = DashboardBlockInputBigNumberStyleFactTable(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for DashboardBlockInputBigNumberStyleFactTable: %v", v)
+	}
+}
+
 type DashboardBlockInputChartSettingsFactTable struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -5490,6 +5625,8 @@ type DashboardBlockInputChartSettingsFactTable struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBlockInputBigNumberStyleFactTable `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardBlockInputChartSettingsFactTable) MarshalJSON() ([]byte, error) {
@@ -5529,6 +5666,13 @@ func (d *DashboardBlockInputChartSettingsFactTable) GetSeparateValueCharts() *bo
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardBlockInputChartSettingsFactTable) GetBigNumberStyle() *DashboardBlockInputBigNumberStyleFactTable {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardBlockInputRowFilterOperatorFactTable string
@@ -6920,6 +7064,33 @@ func (e *DashboardBlockInputShowAsMetric1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// DashboardBlockInputBigNumberStyleMetric - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBlockInputBigNumberStyleMetric string
+
+const (
+	DashboardBlockInputBigNumberStyleMetricCards DashboardBlockInputBigNumberStyleMetric = "cards"
+	DashboardBlockInputBigNumberStyleMetricTiles DashboardBlockInputBigNumberStyleMetric = "tiles"
+)
+
+func (e DashboardBlockInputBigNumberStyleMetric) ToPointer() *DashboardBlockInputBigNumberStyleMetric {
+	return &e
+}
+func (e *DashboardBlockInputBigNumberStyleMetric) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = DashboardBlockInputBigNumberStyleMetric(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for DashboardBlockInputBigNumberStyleMetric: %v", v)
+	}
+}
+
 type DashboardBlockInputChartSettingsMetric struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -6927,6 +7098,8 @@ type DashboardBlockInputChartSettingsMetric struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBlockInputBigNumberStyleMetric `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardBlockInputChartSettingsMetric) MarshalJSON() ([]byte, error) {
@@ -6966,6 +7139,13 @@ func (d *DashboardBlockInputChartSettingsMetric) GetSeparateValueCharts() *bool 
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardBlockInputChartSettingsMetric) GetBigNumberStyle() *DashboardBlockInputBigNumberStyleMetric {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardBlockInputRowFilterOperatorMetric string
@@ -7124,338 +7304,3 @@ func (e *DashboardBlockInputShowAsMetric2) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("invalid value for DashboardBlockInputShowAsMetric2: %v", v)
 	}
 }
-
-type DashboardBlockInputValueMetric struct {
-	Name       string                               `json:"name"`
-	RowFilters []DashboardBlockInputRowFilterMetric `json:"rowFilters"`
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_           string  `const:"metric" json:"type"`
-	MetricID        string  `json:"metricId"`
-	Unit            *string `json:"unit"`
-	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
-	ShowAs *DashboardBlockInputShowAsMetric2 `json:"showAs,omitzero"`
-}
-
-func (d DashboardBlockInputValueMetric) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardBlockInputValueMetric) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardBlockInputValueMetric) GetName() string {
-	if d == nil {
-		return ""
-	}
-	return d.Name
-}
-
-func (d *DashboardBlockInputValueMetric) GetRowFilters() []DashboardBlockInputRowFilterMetric {
-	if d == nil {
-		return []DashboardBlockInputRowFilterMetric{}
-	}
-	return d.RowFilters
-}
-
-func (d *DashboardBlockInputValueMetric) GetType() string {
-	return "metric"
-}
-
-func (d *DashboardBlockInputValueMetric) GetMetricID() string {
-	if d == nil {
-		return ""
-	}
-	return d.MetricID
-}
-
-func (d *DashboardBlockInputValueMetric) GetUnit() *string {
-	if d == nil {
-		return nil
-	}
-	return d.Unit
-}
-
-func (d *DashboardBlockInputValueMetric) GetDenominatorUnit() *string {
-	if d == nil {
-		return nil
-	}
-	return d.DenominatorUnit
-}
-
-func (d *DashboardBlockInputValueMetric) GetShowAs() *DashboardBlockInputShowAsMetric2 {
-	if d == nil {
-		return nil
-	}
-	return d.ShowAs
-}
-
-type DashboardBlockInputDatasetMetric struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_      string                           `const:"metric" json:"type"`
-	Values     []DashboardBlockInputValueMetric `json:"values"`
-	Population *ExplorationPopulation           `json:"population,omitzero"`
-}
-
-func (d DashboardBlockInputDatasetMetric) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardBlockInputDatasetMetric) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardBlockInputDatasetMetric) GetType() string {
-	return "metric"
-}
-
-func (d *DashboardBlockInputDatasetMetric) GetValues() []DashboardBlockInputValueMetric {
-	if d == nil {
-		return []DashboardBlockInputValueMetric{}
-	}
-	return d.Values
-}
-
-func (d *DashboardBlockInputDatasetMetric) GetPopulation() *ExplorationPopulation {
-	if d == nil {
-		return nil
-	}
-	return d.Population
-}
-
-type DashboardBlockInputConfigMetric struct {
-	// ID of the datasource to query
-	Datasource string                                    `json:"datasource"`
-	Dimensions []DashboardBlockInputDimensionMetricUnion `json:"dimensions"`
-	ChartType  DashboardBlockInputChartTypeMetric        `json:"chartType"`
-	DateRange  DashboardBlockInputDateRangeMetric        `json:"dateRange"`
-	// Deprecated: use `showAs` on each metric value.
-	//
-	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	ShowAs        *DashboardBlockInputShowAsMetric1       `json:"showAs,omitzero"`
-	ChartSettings *DashboardBlockInputChartSettingsMetric `json:"chartSettings,omitzero"`
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_   string                           `const:"metric" json:"type"`
-	Dataset DashboardBlockInputDatasetMetric `json:"dataset"`
-}
-
-func (d DashboardBlockInputConfigMetric) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardBlockInputConfigMetric) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardBlockInputConfigMetric) GetDatasource() string {
-	if d == nil {
-		return ""
-	}
-	return d.Datasource
-}
-
-func (d *DashboardBlockInputConfigMetric) GetDimensions() []DashboardBlockInputDimensionMetricUnion {
-	if d == nil {
-		return []DashboardBlockInputDimensionMetricUnion{}
-	}
-	return d.Dimensions
-}
-
-func (d *DashboardBlockInputConfigMetric) GetChartType() DashboardBlockInputChartTypeMetric {
-	if d == nil {
-		return DashboardBlockInputChartTypeMetric("")
-	}
-	return d.ChartType
-}
-
-func (d *DashboardBlockInputConfigMetric) GetDateRange() DashboardBlockInputDateRangeMetric {
-	if d == nil {
-		return DashboardBlockInputDateRangeMetric{}
-	}
-	return d.DateRange
-}
-
-func (d *DashboardBlockInputConfigMetric) GetShowAs() *DashboardBlockInputShowAsMetric1 {
-	if d == nil {
-		return nil
-	}
-	return d.ShowAs
-}
-
-func (d *DashboardBlockInputConfigMetric) GetChartSettings() *DashboardBlockInputChartSettingsMetric {
-	if d == nil {
-		return nil
-	}
-	return d.ChartSettings
-}
-
-func (d *DashboardBlockInputConfigMetric) GetType() string {
-	return "metric"
-}
-
-func (d *DashboardBlockInputConfigMetric) GetDataset() DashboardBlockInputDatasetMetric {
-	if d == nil {
-		return DashboardBlockInputDatasetMetric{}
-	}
-	return d.Dataset
-}
-
-type DashboardBlockInputMetricExploration struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_                        string                                     `const:"metric-exploration" json:"type"`
-	Title                        string                                     `json:"title"`
-	Description                  string                                     `json:"description"`
-	SnapshotID                   *string                                    `json:"snapshotId,omitzero"`
-	Layout                       *DashboardBlockInputLayout13               `json:"layout,omitzero"`
-	Comparison                   *DashboardBlockInputComparison5            `json:"comparison,omitzero"`
-	ComparisonExplorerAnalysisID *string                                    `json:"comparisonExplorerAnalysisId,omitzero"`
-	GlobalControlSettings        *DashboardBlockInputGlobalControlSettings5 `json:"globalControlSettings,omitzero"`
-	Config                       DashboardBlockInputConfigMetric            `json:"config"`
-	// The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.
-	ExplorerAnalysisID *string `json:"explorerAnalysisId,omitzero"`
-}
-
-func (d DashboardBlockInputMetricExploration) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardBlockInputMetricExploration) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardBlockInputMetricExploration) GetType() string {
-	return "metric-exploration"
-}
-
-func (d *DashboardBlockInputMetricExploration) GetTitle() string {
-	if d == nil {
-		return ""
-	}
-	return d.Title
-}
-
-func (d *DashboardBlockInputMetricExploration) GetDescription() string {
-	if d == nil {
-		return ""
-	}
-	return d.Description
-}
-
-func (d *DashboardBlockInputMetricExploration) GetSnapshotID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.SnapshotID
-}
-
-func (d *DashboardBlockInputMetricExploration) GetLayout() *DashboardBlockInputLayout13 {
-	if d == nil {
-		return nil
-	}
-	return d.Layout
-}
-
-func (d *DashboardBlockInputMetricExploration) GetComparison() *DashboardBlockInputComparison5 {
-	if d == nil {
-		return nil
-	}
-	return d.Comparison
-}
-
-func (d *DashboardBlockInputMetricExploration) GetComparisonExplorerAnalysisID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.ComparisonExplorerAnalysisID
-}
-
-func (d *DashboardBlockInputMetricExploration) GetGlobalControlSettings() *DashboardBlockInputGlobalControlSettings5 {
-	if d == nil {
-		return nil
-	}
-	return d.GlobalControlSettings
-}
-
-func (d *DashboardBlockInputMetricExploration) GetConfig() DashboardBlockInputConfigMetric {
-	if d == nil {
-		return DashboardBlockInputConfigMetric{}
-	}
-	return d.Config
-}
-
-func (d *DashboardBlockInputMetricExploration) GetExplorerAnalysisID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.ExplorerAnalysisID
-}
-
-type DashboardBlockInputLayout12 struct {
-	X      int64 `json:"x"`
-	Y      int64 `json:"y"`
-	W      int64 `json:"w"`
-	H      int64 `json:"h"`
-	Static *bool `json:"static,omitzero"`
-}
-
-func (d DashboardBlockInputLayout12) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardBlockInputLayout12) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardBlockInputLayout12) GetX() int64 {
-	if d == nil {
-		return 0
-	}
-	return d.X
-}
-
-func (d *DashboardBlockInputLayout12) GetY() int64 {
-	if d == nil {
-		return 0
-	}
-	return d.Y
-}
-
-func (d *DashboardBlockInputLayout12) GetW() int64 {
-	if d == nil {
-		return 0
-	}
-	return d.W
-}
-
-func (d *DashboardBlockInputLayout12) GetH() int64 {
-	if d == nil {
-		return 0
-	}
-	return d.H
-}
-
-func (d *DashboardBlockInputLayout12) GetStatic() *bool {
-	if d == nil {
-		return nil
-	}
-	return d.Static
-}
-
-// #region class-body-dashboardblockinputlayout12
-// #endregion class-body-dashboardblockinputlayout12

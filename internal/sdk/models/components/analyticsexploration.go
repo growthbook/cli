@@ -1058,6 +1058,29 @@ func (e *AnalyticsExplorationShowAs6) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle6 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle6 string
+
+const (
+	AnalyticsExplorationBigNumberStyle6Cards AnalyticsExplorationBigNumberStyle6 = "cards"
+	AnalyticsExplorationBigNumberStyle6Tiles AnalyticsExplorationBigNumberStyle6 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle6) ToPointer() *AnalyticsExplorationBigNumberStyle6 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle6) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings6 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -1065,6 +1088,8 @@ type AnalyticsExplorationChartSettings6 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle6 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings6) MarshalJSON() ([]byte, error) {
@@ -1104,6 +1129,13 @@ func (a *AnalyticsExplorationChartSettings6) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings6) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle6 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings6
@@ -2087,6 +2119,29 @@ func (e *AnalyticsExplorationShowAs5) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle5 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle5 string
+
+const (
+	AnalyticsExplorationBigNumberStyle5Cards AnalyticsExplorationBigNumberStyle5 = "cards"
+	AnalyticsExplorationBigNumberStyle5Tiles AnalyticsExplorationBigNumberStyle5 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle5) ToPointer() *AnalyticsExplorationBigNumberStyle5 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle5) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings5 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2094,6 +2149,8 @@ type AnalyticsExplorationChartSettings5 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle5 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings5) MarshalJSON() ([]byte, error) {
@@ -2133,6 +2190,13 @@ func (a *AnalyticsExplorationChartSettings5) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings5) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle5 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings5
@@ -3094,6 +3158,29 @@ func (e *AnalyticsExplorationShowAs4) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle4 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle4 string
+
+const (
+	AnalyticsExplorationBigNumberStyle4Cards AnalyticsExplorationBigNumberStyle4 = "cards"
+	AnalyticsExplorationBigNumberStyle4Tiles AnalyticsExplorationBigNumberStyle4 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle4) ToPointer() *AnalyticsExplorationBigNumberStyle4 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle4) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings4 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -3101,6 +3188,8 @@ type AnalyticsExplorationChartSettings4 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle4 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings4) MarshalJSON() ([]byte, error) {
@@ -3140,6 +3229,13 @@ func (a *AnalyticsExplorationChartSettings4) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings4) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle4 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings4
@@ -4087,6 +4183,29 @@ func (e *AnalyticsExplorationShowAs3) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle3 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle3 string
+
+const (
+	AnalyticsExplorationBigNumberStyle3Cards AnalyticsExplorationBigNumberStyle3 = "cards"
+	AnalyticsExplorationBigNumberStyle3Tiles AnalyticsExplorationBigNumberStyle3 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle3) ToPointer() *AnalyticsExplorationBigNumberStyle3 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle3) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings3 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -4094,6 +4213,8 @@ type AnalyticsExplorationChartSettings3 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle3 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings3) MarshalJSON() ([]byte, error) {
@@ -4133,6 +4254,13 @@ func (a *AnalyticsExplorationChartSettings3) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings3) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle3 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings3
@@ -5080,6 +5208,29 @@ func (e *AnalyticsExplorationShowAs2) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle2 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle2 string
+
+const (
+	AnalyticsExplorationBigNumberStyle2Cards AnalyticsExplorationBigNumberStyle2 = "cards"
+	AnalyticsExplorationBigNumberStyle2Tiles AnalyticsExplorationBigNumberStyle2 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle2) ToPointer() *AnalyticsExplorationBigNumberStyle2 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle2) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings2 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -5087,6 +5238,8 @@ type AnalyticsExplorationChartSettings2 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle2 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings2) MarshalJSON() ([]byte, error) {
@@ -5126,6 +5279,13 @@ func (a *AnalyticsExplorationChartSettings2) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings2) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle2 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings2
@@ -6024,6 +6184,29 @@ func (e *AnalyticsExplorationShowAs1) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle1 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle1 string
+
+const (
+	AnalyticsExplorationBigNumberStyle1Cards AnalyticsExplorationBigNumberStyle1 = "cards"
+	AnalyticsExplorationBigNumberStyle1Tiles AnalyticsExplorationBigNumberStyle1 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle1) ToPointer() *AnalyticsExplorationBigNumberStyle1 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle1) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings1 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -6031,6 +6214,8 @@ type AnalyticsExplorationChartSettings1 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle1 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings1) MarshalJSON() ([]byte, error) {
@@ -6070,6 +6255,13 @@ func (a *AnalyticsExplorationChartSettings1) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings1) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle1 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings1

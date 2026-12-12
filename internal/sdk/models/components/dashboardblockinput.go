@@ -10,6 +10,341 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type DashboardBlockInputValueMetric struct {
+	Name       string                               `json:"name"`
+	RowFilters []DashboardBlockInputRowFilterMetric `json:"rowFilters"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_           string  `const:"metric" json:"type"`
+	MetricID        string  `json:"metricId"`
+	Unit            *string `json:"unit"`
+	DenominatorUnit *string `json:"denominatorUnit"`
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+	ShowAs *DashboardBlockInputShowAsMetric2 `json:"showAs,omitzero"`
+}
+
+func (d DashboardBlockInputValueMetric) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardBlockInputValueMetric) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardBlockInputValueMetric) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+func (d *DashboardBlockInputValueMetric) GetRowFilters() []DashboardBlockInputRowFilterMetric {
+	if d == nil {
+		return []DashboardBlockInputRowFilterMetric{}
+	}
+	return d.RowFilters
+}
+
+func (d *DashboardBlockInputValueMetric) GetType() string {
+	return "metric"
+}
+
+func (d *DashboardBlockInputValueMetric) GetMetricID() string {
+	if d == nil {
+		return ""
+	}
+	return d.MetricID
+}
+
+func (d *DashboardBlockInputValueMetric) GetUnit() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Unit
+}
+
+func (d *DashboardBlockInputValueMetric) GetDenominatorUnit() *string {
+	if d == nil {
+		return nil
+	}
+	return d.DenominatorUnit
+}
+
+func (d *DashboardBlockInputValueMetric) GetShowAs() *DashboardBlockInputShowAsMetric2 {
+	if d == nil {
+		return nil
+	}
+	return d.ShowAs
+}
+
+type DashboardBlockInputDatasetMetric struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_      string                           `const:"metric" json:"type"`
+	Values     []DashboardBlockInputValueMetric `json:"values"`
+	Population *ExplorationPopulation           `json:"population,omitzero"`
+}
+
+func (d DashboardBlockInputDatasetMetric) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardBlockInputDatasetMetric) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardBlockInputDatasetMetric) GetType() string {
+	return "metric"
+}
+
+func (d *DashboardBlockInputDatasetMetric) GetValues() []DashboardBlockInputValueMetric {
+	if d == nil {
+		return []DashboardBlockInputValueMetric{}
+	}
+	return d.Values
+}
+
+func (d *DashboardBlockInputDatasetMetric) GetPopulation() *ExplorationPopulation {
+	if d == nil {
+		return nil
+	}
+	return d.Population
+}
+
+type DashboardBlockInputConfigMetric struct {
+	// ID of the datasource to query
+	Datasource string                                    `json:"datasource"`
+	Dimensions []DashboardBlockInputDimensionMetricUnion `json:"dimensions"`
+	ChartType  DashboardBlockInputChartTypeMetric        `json:"chartType"`
+	DateRange  DashboardBlockInputDateRangeMetric        `json:"dateRange"`
+	// Deprecated: use `showAs` on each metric value.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	ShowAs        *DashboardBlockInputShowAsMetric1       `json:"showAs,omitzero"`
+	ChartSettings *DashboardBlockInputChartSettingsMetric `json:"chartSettings,omitzero"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_   string                           `const:"metric" json:"type"`
+	Dataset DashboardBlockInputDatasetMetric `json:"dataset"`
+}
+
+func (d DashboardBlockInputConfigMetric) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardBlockInputConfigMetric) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardBlockInputConfigMetric) GetDatasource() string {
+	if d == nil {
+		return ""
+	}
+	return d.Datasource
+}
+
+func (d *DashboardBlockInputConfigMetric) GetDimensions() []DashboardBlockInputDimensionMetricUnion {
+	if d == nil {
+		return []DashboardBlockInputDimensionMetricUnion{}
+	}
+	return d.Dimensions
+}
+
+func (d *DashboardBlockInputConfigMetric) GetChartType() DashboardBlockInputChartTypeMetric {
+	if d == nil {
+		return DashboardBlockInputChartTypeMetric("")
+	}
+	return d.ChartType
+}
+
+func (d *DashboardBlockInputConfigMetric) GetDateRange() DashboardBlockInputDateRangeMetric {
+	if d == nil {
+		return DashboardBlockInputDateRangeMetric{}
+	}
+	return d.DateRange
+}
+
+func (d *DashboardBlockInputConfigMetric) GetShowAs() *DashboardBlockInputShowAsMetric1 {
+	if d == nil {
+		return nil
+	}
+	return d.ShowAs
+}
+
+func (d *DashboardBlockInputConfigMetric) GetChartSettings() *DashboardBlockInputChartSettingsMetric {
+	if d == nil {
+		return nil
+	}
+	return d.ChartSettings
+}
+
+func (d *DashboardBlockInputConfigMetric) GetType() string {
+	return "metric"
+}
+
+func (d *DashboardBlockInputConfigMetric) GetDataset() DashboardBlockInputDatasetMetric {
+	if d == nil {
+		return DashboardBlockInputDatasetMetric{}
+	}
+	return d.Dataset
+}
+
+type DashboardBlockInputMetricExploration struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_                        string                                     `const:"metric-exploration" json:"type"`
+	Title                        string                                     `json:"title"`
+	Description                  string                                     `json:"description"`
+	SnapshotID                   *string                                    `json:"snapshotId,omitzero"`
+	Layout                       *DashboardBlockInputLayout13               `json:"layout,omitzero"`
+	Comparison                   *DashboardBlockInputComparison5            `json:"comparison,omitzero"`
+	ComparisonExplorerAnalysisID *string                                    `json:"comparisonExplorerAnalysisId,omitzero"`
+	GlobalControlSettings        *DashboardBlockInputGlobalControlSettings5 `json:"globalControlSettings,omitzero"`
+	Config                       DashboardBlockInputConfigMetric            `json:"config"`
+	// The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.
+	ExplorerAnalysisID *string `json:"explorerAnalysisId,omitzero"`
+}
+
+func (d DashboardBlockInputMetricExploration) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardBlockInputMetricExploration) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardBlockInputMetricExploration) GetType() string {
+	return "metric-exploration"
+}
+
+func (d *DashboardBlockInputMetricExploration) GetTitle() string {
+	if d == nil {
+		return ""
+	}
+	return d.Title
+}
+
+func (d *DashboardBlockInputMetricExploration) GetDescription() string {
+	if d == nil {
+		return ""
+	}
+	return d.Description
+}
+
+func (d *DashboardBlockInputMetricExploration) GetSnapshotID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.SnapshotID
+}
+
+func (d *DashboardBlockInputMetricExploration) GetLayout() *DashboardBlockInputLayout13 {
+	if d == nil {
+		return nil
+	}
+	return d.Layout
+}
+
+func (d *DashboardBlockInputMetricExploration) GetComparison() *DashboardBlockInputComparison5 {
+	if d == nil {
+		return nil
+	}
+	return d.Comparison
+}
+
+func (d *DashboardBlockInputMetricExploration) GetComparisonExplorerAnalysisID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ComparisonExplorerAnalysisID
+}
+
+func (d *DashboardBlockInputMetricExploration) GetGlobalControlSettings() *DashboardBlockInputGlobalControlSettings5 {
+	if d == nil {
+		return nil
+	}
+	return d.GlobalControlSettings
+}
+
+func (d *DashboardBlockInputMetricExploration) GetConfig() DashboardBlockInputConfigMetric {
+	if d == nil {
+		return DashboardBlockInputConfigMetric{}
+	}
+	return d.Config
+}
+
+func (d *DashboardBlockInputMetricExploration) GetExplorerAnalysisID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ExplorerAnalysisID
+}
+
+type DashboardBlockInputLayout12 struct {
+	X      int64 `json:"x"`
+	Y      int64 `json:"y"`
+	W      int64 `json:"w"`
+	H      int64 `json:"h"`
+	Static *bool `json:"static,omitzero"`
+}
+
+func (d DashboardBlockInputLayout12) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DashboardBlockInputLayout12) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DashboardBlockInputLayout12) GetX() int64 {
+	if d == nil {
+		return 0
+	}
+	return d.X
+}
+
+func (d *DashboardBlockInputLayout12) GetY() int64 {
+	if d == nil {
+		return 0
+	}
+	return d.Y
+}
+
+func (d *DashboardBlockInputLayout12) GetW() int64 {
+	if d == nil {
+		return 0
+	}
+	return d.W
+}
+
+func (d *DashboardBlockInputLayout12) GetH() int64 {
+	if d == nil {
+		return 0
+	}
+	return d.H
+}
+
+func (d *DashboardBlockInputLayout12) GetStatic() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.Static
+}
+
+// #region class-body-dashboardblockinputlayout12
+// #endregion class-body-dashboardblockinputlayout12
+
 type DashboardBlockInputVisualizationType string
 
 const (

@@ -17,9 +17,7 @@ import (
 var setUploadVersionCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "saved-group-id", Shorthand: "s", FieldPath: "SavedGroupID", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
 	{FlagName: "version-param", Shorthand: "v", FieldPath: "Version", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
-	{FlagName: "revision-title", FieldPath: "Body.RevisionTitle", Kind: flagutil.FlagKindString, Optional: true, Description: "Short draft title (e.g. `Enable for beta testers`). Only used when `version` is \"new\"; ignored for existing drafts."},
-	{FlagName: "revision-comment", FieldPath: "Body.RevisionComment", Kind: flagutil.FlagKindString, Optional: true, Description: "Markdown. What changed and why, for reviewers. Only used when `version` is \"new\"; ignored for existing drafts."},
-	{FlagName: "current-upload-version", Shorthand: "c", FieldPath: "Body.CurrentUploadVersion", Kind: flagutil.FlagKindInt64, Required: true, Description: "The version of the upload the group uses [required]"},
+	{FlagName: "body-param", Shorthand: "b", FieldPath: "Body", Kind: flagutil.FlagKindUnion, Union: &flagutil.UnionMeta{Discriminated: false, TypeDescription: "JSON value (one of: { revisionTitle: string, revisionComment: string, currentUploadVersion: integer } | { revisionTitle: string, revisionComment: string, environment: string, override: object })"}},
 }
 
 // initSetUploadVersionCmd initializes the set-upload-version command.
@@ -27,8 +25,8 @@ func initSetUploadVersionCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "set-upload-version",
 		Short:   "Set the upload a remote saved group draft revision uses",
-		Long:    "Stages which upload the group uses. Only valid for `remote` saved groups, and the upload must be valid. Pass `version: \"new\"` to auto-create a draft.",
-		Example: "  growthbook saved-group-revisions set-upload-version --saved-group-id <id> --version-param <value> --current-upload-version 830251",
+		Long:    "Stages which upload the group uses by default (`currentUploadVersion`), or in one environment (`environment` and `override`). Only valid for `remote` saved groups, and the upload must be valid. Pass `version: \"new\"` to auto-create a draft.",
+		Example: "  growthbook saved-group-revisions set-upload-version --saved-group-id <id> --version-param <value>",
 		RunE:    runSetUploadVersionCmd,
 		Aliases: []string{"suv"},
 	}

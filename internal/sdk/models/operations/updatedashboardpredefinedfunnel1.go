@@ -11,6 +11,161 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type UpdateDashboardDimensionMetricStatic2 struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string   `const:"static" json:"dimensionType"`
+	Column        string   `json:"column"`
+	Values        []string `json:"values"`
+}
+
+func (u UpdateDashboardDimensionMetricStatic2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardDimensionMetricStatic2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardDimensionMetricStatic2) GetDimensionType() string {
+	return "static"
+}
+
+func (u *UpdateDashboardDimensionMetricStatic2) GetColumn() string {
+	if u == nil {
+		return ""
+	}
+	return u.Column
+}
+
+func (u *UpdateDashboardDimensionMetricStatic2) GetValues() []string {
+	if u == nil {
+		return []string{}
+	}
+	return u.Values
+}
+
+// #region class-body-updatedashboarddimensionmetricstatic2
+// #endregion class-body-updatedashboarddimensionmetricstatic2
+
+type UpdateDashboardDimensionMetricDynamic2 struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string  `const:"dynamic" json:"dimensionType"`
+	Column        *string `json:"column"`
+	MaxValues     float64 `json:"maxValues"`
+}
+
+func (u UpdateDashboardDimensionMetricDynamic2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardDimensionMetricDynamic2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardDimensionMetricDynamic2) GetDimensionType() string {
+	return "dynamic"
+}
+
+func (u *UpdateDashboardDimensionMetricDynamic2) GetColumn() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Column
+}
+
+func (u *UpdateDashboardDimensionMetricDynamic2) GetMaxValues() float64 {
+	if u == nil {
+		return 0.0
+	}
+	return u.MaxValues
+}
+
+// #region class-body-updatedashboarddimensionmetricdynamic2
+// #endregion class-body-updatedashboarddimensionmetricdynamic2
+
+type UpdateDashboardDateGranularityMetric2 string
+
+const (
+	UpdateDashboardDateGranularityMetric2Auto  UpdateDashboardDateGranularityMetric2 = "auto"
+	UpdateDashboardDateGranularityMetric2Hour  UpdateDashboardDateGranularityMetric2 = "hour"
+	UpdateDashboardDateGranularityMetric2Day   UpdateDashboardDateGranularityMetric2 = "day"
+	UpdateDashboardDateGranularityMetric2Week  UpdateDashboardDateGranularityMetric2 = "week"
+	UpdateDashboardDateGranularityMetric2Month UpdateDashboardDateGranularityMetric2 = "month"
+	UpdateDashboardDateGranularityMetric2Year  UpdateDashboardDateGranularityMetric2 = "year"
+)
+
+func (e UpdateDashboardDateGranularityMetric2) ToPointer() *UpdateDashboardDateGranularityMetric2 {
+	return &e
+}
+func (e *UpdateDashboardDateGranularityMetric2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "hour":
+		fallthrough
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		fallthrough
+	case "year":
+		*e = UpdateDashboardDateGranularityMetric2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardDateGranularityMetric2: %v", v)
+	}
+}
+
+type UpdateDashboardDimensionMetricDate2 struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType   string                                `const:"date" json:"dimensionType"`
+	Column          *string                               `json:"column"`
+	DateGranularity UpdateDashboardDateGranularityMetric2 `json:"dateGranularity"`
+}
+
+func (u UpdateDashboardDimensionMetricDate2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardDimensionMetricDate2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardDimensionMetricDate2) GetDimensionType() string {
+	return "date"
+}
+
+func (u *UpdateDashboardDimensionMetricDate2) GetColumn() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Column
+}
+
+func (u *UpdateDashboardDimensionMetricDate2) GetDateGranularity() UpdateDashboardDateGranularityMetric2 {
+	if u == nil {
+		return UpdateDashboardDateGranularityMetric2("")
+	}
+	return u.DateGranularity
+}
+
+// #region class-body-updatedashboarddimensionmetricdate2
+// #endregion class-body-updatedashboarddimensionmetricdate2
+
 type UpdateDashboardDimensionMetricUnion2Type string
 
 const (
@@ -359,6 +514,33 @@ func (e *UpdateDashboardShowAsMetric3) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleMetric2 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleMetric2 string
+
+const (
+	UpdateDashboardBigNumberStyleMetric2Cards UpdateDashboardBigNumberStyleMetric2 = "cards"
+	UpdateDashboardBigNumberStyleMetric2Tiles UpdateDashboardBigNumberStyleMetric2 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleMetric2) ToPointer() *UpdateDashboardBigNumberStyleMetric2 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleMetric2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleMetric2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleMetric2: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsMetric2 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -366,6 +548,8 @@ type UpdateDashboardChartSettingsMetric2 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleMetric2 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsMetric2) MarshalJSON() ([]byte, error) {
@@ -405,6 +589,13 @@ func (u *UpdateDashboardChartSettingsMetric2) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsMetric2) GetBigNumberStyle() *UpdateDashboardBigNumberStyleMetric2 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingsmetric2
@@ -6539,6 +6730,33 @@ func (e *UpdateDashboardShowAsSQL1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleSQL1 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleSQL1 string
+
+const (
+	UpdateDashboardBigNumberStyleSQL1Cards UpdateDashboardBigNumberStyleSQL1 = "cards"
+	UpdateDashboardBigNumberStyleSQL1Tiles UpdateDashboardBigNumberStyleSQL1 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleSQL1) ToPointer() *UpdateDashboardBigNumberStyleSQL1 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleSQL1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleSQL1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleSQL1: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsSQL1 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -6546,6 +6764,8 @@ type UpdateDashboardChartSettingsSQL1 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleSQL1 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsSQL1) MarshalJSON() ([]byte, error) {
@@ -6585,6 +6805,13 @@ func (u *UpdateDashboardChartSettingsSQL1) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsSQL1) GetBigNumberStyle() *UpdateDashboardBigNumberStyleSQL1 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingssql1
@@ -7973,305 +8200,3 @@ func (e *UpdateDashboardPredefinedFunnel1) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("invalid value for UpdateDashboardPredefinedFunnel1: %v", v)
 	}
 }
-
-type UpdateDashboardLookbackUnitFunnel1 string
-
-const (
-	UpdateDashboardLookbackUnitFunnel1Hour  UpdateDashboardLookbackUnitFunnel1 = "hour"
-	UpdateDashboardLookbackUnitFunnel1Day   UpdateDashboardLookbackUnitFunnel1 = "day"
-	UpdateDashboardLookbackUnitFunnel1Week  UpdateDashboardLookbackUnitFunnel1 = "week"
-	UpdateDashboardLookbackUnitFunnel1Month UpdateDashboardLookbackUnitFunnel1 = "month"
-)
-
-func (e UpdateDashboardLookbackUnitFunnel1) ToPointer() *UpdateDashboardLookbackUnitFunnel1 {
-	return &e
-}
-func (e *UpdateDashboardLookbackUnitFunnel1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "hour":
-		fallthrough
-	case "day":
-		fallthrough
-	case "week":
-		fallthrough
-	case "month":
-		*e = UpdateDashboardLookbackUnitFunnel1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardLookbackUnitFunnel1: %v", v)
-	}
-}
-
-type UpdateDashboardDateRangeFunnel1 struct {
-	Predefined    UpdateDashboardPredefinedFunnel1                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                            `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardLookbackUnitFunnel1] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                             `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                             `json:"endDate,omitzero"`
-}
-
-func (u UpdateDashboardDateRangeFunnel1) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardDateRangeFunnel1) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardDateRangeFunnel1) GetPredefined() UpdateDashboardPredefinedFunnel1 {
-	if u == nil {
-		return UpdateDashboardPredefinedFunnel1("")
-	}
-	return u.Predefined
-}
-
-func (u *UpdateDashboardDateRangeFunnel1) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
-	if u == nil {
-		return nil
-	}
-	return u.LookbackValue
-}
-
-func (u *UpdateDashboardDateRangeFunnel1) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardLookbackUnitFunnel1] {
-	if u == nil {
-		return nil
-	}
-	return u.LookbackUnit
-}
-
-func (u *UpdateDashboardDateRangeFunnel1) GetStartDate() optionalnullable.OptionalNullable[string] {
-	if u == nil {
-		return nil
-	}
-	return u.StartDate
-}
-
-func (u *UpdateDashboardDateRangeFunnel1) GetEndDate() optionalnullable.OptionalNullable[string] {
-	if u == nil {
-		return nil
-	}
-	return u.EndDate
-}
-
-// #region class-body-updatedashboarddaterangefunnel1
-// #endregion class-body-updatedashboarddaterangefunnel1
-
-// UpdateDashboardShowAsFunnel1 - Deprecated: use `showAs` on each metric value.
-//
-// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-type UpdateDashboardShowAsFunnel1 string
-
-const (
-	UpdateDashboardShowAsFunnel1Total               UpdateDashboardShowAsFunnel1 = "total"
-	UpdateDashboardShowAsFunnel1PerUnit             UpdateDashboardShowAsFunnel1 = "per_unit"
-	UpdateDashboardShowAsFunnel1PercentOfPopulation UpdateDashboardShowAsFunnel1 = "percent_of_population"
-	UpdateDashboardShowAsFunnel1PerPopulationMember UpdateDashboardShowAsFunnel1 = "per_population_member"
-)
-
-func (e UpdateDashboardShowAsFunnel1) ToPointer() *UpdateDashboardShowAsFunnel1 {
-	return &e
-}
-func (e *UpdateDashboardShowAsFunnel1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "total":
-		fallthrough
-	case "per_unit":
-		fallthrough
-	case "percent_of_population":
-		fallthrough
-	case "per_population_member":
-		*e = UpdateDashboardShowAsFunnel1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardShowAsFunnel1: %v", v)
-	}
-}
-
-type UpdateDashboardChartSettingsFunnel1 struct {
-	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
-	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
-	// Line charts only: whether the y-axis starts at 0. Defaults to true.
-	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
-	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
-	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
-}
-
-func (u UpdateDashboardChartSettingsFunnel1) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardChartSettingsFunnel1) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardChartSettingsFunnel1) GetCategoryAxisLabel() *string {
-	if u == nil {
-		return nil
-	}
-	return u.CategoryAxisLabel
-}
-
-func (u *UpdateDashboardChartSettingsFunnel1) GetValueAxisLabel() *string {
-	if u == nil {
-		return nil
-	}
-	return u.ValueAxisLabel
-}
-
-func (u *UpdateDashboardChartSettingsFunnel1) GetAnchorYAxisToZero() *bool {
-	if u == nil {
-		return nil
-	}
-	return u.AnchorYAxisToZero
-}
-
-func (u *UpdateDashboardChartSettingsFunnel1) GetSeparateValueCharts() *bool {
-	if u == nil {
-		return nil
-	}
-	return u.SeparateValueCharts
-}
-
-// #region class-body-updatedashboardchartsettingsfunnel1
-// #endregion class-body-updatedashboardchartsettingsfunnel1
-
-type UpdateDashboardStepOperator1 string
-
-const (
-	UpdateDashboardStepOperator1Equal             UpdateDashboardStepOperator1 = "="
-	UpdateDashboardStepOperator1NotEqual          UpdateDashboardStepOperator1 = "!="
-	UpdateDashboardStepOperator1LessThan          UpdateDashboardStepOperator1 = "<"
-	UpdateDashboardStepOperator1LessThanEqual     UpdateDashboardStepOperator1 = "<="
-	UpdateDashboardStepOperator1GreaterThan       UpdateDashboardStepOperator1 = ">"
-	UpdateDashboardStepOperator1GreaterThanEqual  UpdateDashboardStepOperator1 = ">="
-	UpdateDashboardStepOperator1Between           UpdateDashboardStepOperator1 = "between"
-	UpdateDashboardStepOperator1NotBetween        UpdateDashboardStepOperator1 = "not_between"
-	UpdateDashboardStepOperator1In                UpdateDashboardStepOperator1 = "in"
-	UpdateDashboardStepOperator1NotIn             UpdateDashboardStepOperator1 = "not_in"
-	UpdateDashboardStepOperator1Contains          UpdateDashboardStepOperator1 = "contains"
-	UpdateDashboardStepOperator1NotContains       UpdateDashboardStepOperator1 = "not_contains"
-	UpdateDashboardStepOperator1MatchesPattern    UpdateDashboardStepOperator1 = "matches_pattern"
-	UpdateDashboardStepOperator1NotMatchesPattern UpdateDashboardStepOperator1 = "not_matches_pattern"
-	UpdateDashboardStepOperator1StartsWith        UpdateDashboardStepOperator1 = "starts_with"
-	UpdateDashboardStepOperator1EndsWith          UpdateDashboardStepOperator1 = "ends_with"
-	UpdateDashboardStepOperator1IsNull            UpdateDashboardStepOperator1 = "is_null"
-	UpdateDashboardStepOperator1NotNull           UpdateDashboardStepOperator1 = "not_null"
-	UpdateDashboardStepOperator1IsTrue            UpdateDashboardStepOperator1 = "is_true"
-	UpdateDashboardStepOperator1IsFalse           UpdateDashboardStepOperator1 = "is_false"
-	UpdateDashboardStepOperator1SQLExpr           UpdateDashboardStepOperator1 = "sql_expr"
-	UpdateDashboardStepOperator1SavedFilter       UpdateDashboardStepOperator1 = "saved_filter"
-)
-
-func (e UpdateDashboardStepOperator1) ToPointer() *UpdateDashboardStepOperator1 {
-	return &e
-}
-func (e *UpdateDashboardStepOperator1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "=":
-		fallthrough
-	case "!=":
-		fallthrough
-	case "<":
-		fallthrough
-	case "<=":
-		fallthrough
-	case ">":
-		fallthrough
-	case ">=":
-		fallthrough
-	case "between":
-		fallthrough
-	case "not_between":
-		fallthrough
-	case "in":
-		fallthrough
-	case "not_in":
-		fallthrough
-	case "contains":
-		fallthrough
-	case "not_contains":
-		fallthrough
-	case "matches_pattern":
-		fallthrough
-	case "not_matches_pattern":
-		fallthrough
-	case "starts_with":
-		fallthrough
-	case "ends_with":
-		fallthrough
-	case "is_null":
-		fallthrough
-	case "not_null":
-		fallthrough
-	case "is_true":
-		fallthrough
-	case "is_false":
-		fallthrough
-	case "sql_expr":
-		fallthrough
-	case "saved_filter":
-		*e = UpdateDashboardStepOperator1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardStepOperator1: %v", v)
-	}
-}
-
-type UpdateDashboardRowFilterFunnel1 struct {
-	Operator UpdateDashboardStepOperator1 `json:"operator"`
-	Column   *string                      `json:"column,omitzero"`
-	Values   []string                     `json:"values,omitzero"`
-}
-
-func (u UpdateDashboardRowFilterFunnel1) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardRowFilterFunnel1) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardRowFilterFunnel1) GetOperator() UpdateDashboardStepOperator1 {
-	if u == nil {
-		return UpdateDashboardStepOperator1("")
-	}
-	return u.Operator
-}
-
-func (u *UpdateDashboardRowFilterFunnel1) GetColumn() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Column
-}
-
-func (u *UpdateDashboardRowFilterFunnel1) GetValues() []string {
-	if u == nil {
-		return nil
-	}
-	return u.Values
-}
-
-// #region class-body-updatedashboardrowfilterfunnel1
-// #endregion class-body-updatedashboardrowfilterfunnel1

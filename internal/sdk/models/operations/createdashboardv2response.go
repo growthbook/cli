@@ -11,6 +11,161 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type CreateDashboardV2DimensionMetricStatic struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string   `const:"static" json:"dimensionType"`
+	Column        string   `json:"column"`
+	Values        []string `json:"values"`
+}
+
+func (c CreateDashboardV2DimensionMetricStatic) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateDashboardV2DimensionMetricStatic) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateDashboardV2DimensionMetricStatic) GetDimensionType() string {
+	return "static"
+}
+
+func (c *CreateDashboardV2DimensionMetricStatic) GetColumn() string {
+	if c == nil {
+		return ""
+	}
+	return c.Column
+}
+
+func (c *CreateDashboardV2DimensionMetricStatic) GetValues() []string {
+	if c == nil {
+		return []string{}
+	}
+	return c.Values
+}
+
+// #region class-body-createdashboardv2dimensionmetricstatic
+// #endregion class-body-createdashboardv2dimensionmetricstatic
+
+type CreateDashboardV2DimensionMetricDynamic struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string  `const:"dynamic" json:"dimensionType"`
+	Column        *string `json:"column"`
+	MaxValues     float64 `json:"maxValues"`
+}
+
+func (c CreateDashboardV2DimensionMetricDynamic) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateDashboardV2DimensionMetricDynamic) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateDashboardV2DimensionMetricDynamic) GetDimensionType() string {
+	return "dynamic"
+}
+
+func (c *CreateDashboardV2DimensionMetricDynamic) GetColumn() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Column
+}
+
+func (c *CreateDashboardV2DimensionMetricDynamic) GetMaxValues() float64 {
+	if c == nil {
+		return 0.0
+	}
+	return c.MaxValues
+}
+
+// #region class-body-createdashboardv2dimensionmetricdynamic
+// #endregion class-body-createdashboardv2dimensionmetricdynamic
+
+type CreateDashboardV2DateGranularityMetric string
+
+const (
+	CreateDashboardV2DateGranularityMetricAuto  CreateDashboardV2DateGranularityMetric = "auto"
+	CreateDashboardV2DateGranularityMetricHour  CreateDashboardV2DateGranularityMetric = "hour"
+	CreateDashboardV2DateGranularityMetricDay   CreateDashboardV2DateGranularityMetric = "day"
+	CreateDashboardV2DateGranularityMetricWeek  CreateDashboardV2DateGranularityMetric = "week"
+	CreateDashboardV2DateGranularityMetricMonth CreateDashboardV2DateGranularityMetric = "month"
+	CreateDashboardV2DateGranularityMetricYear  CreateDashboardV2DateGranularityMetric = "year"
+)
+
+func (e CreateDashboardV2DateGranularityMetric) ToPointer() *CreateDashboardV2DateGranularityMetric {
+	return &e
+}
+func (e *CreateDashboardV2DateGranularityMetric) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "hour":
+		fallthrough
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		fallthrough
+	case "year":
+		*e = CreateDashboardV2DateGranularityMetric(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateDashboardV2DateGranularityMetric: %v", v)
+	}
+}
+
+type CreateDashboardV2DimensionMetricDate struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType   string                                 `const:"date" json:"dimensionType"`
+	Column          *string                                `json:"column"`
+	DateGranularity CreateDashboardV2DateGranularityMetric `json:"dateGranularity"`
+}
+
+func (c CreateDashboardV2DimensionMetricDate) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateDashboardV2DimensionMetricDate) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateDashboardV2DimensionMetricDate) GetDimensionType() string {
+	return "date"
+}
+
+func (c *CreateDashboardV2DimensionMetricDate) GetColumn() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Column
+}
+
+func (c *CreateDashboardV2DimensionMetricDate) GetDateGranularity() CreateDashboardV2DateGranularityMetric {
+	if c == nil {
+		return CreateDashboardV2DateGranularityMetric("")
+	}
+	return c.DateGranularity
+}
+
+// #region class-body-createdashboardv2dimensionmetricdate
+// #endregion class-body-createdashboardv2dimensionmetricdate
+
 type CreateDashboardV2DimensionMetricUnionType string
 
 const (
@@ -359,6 +514,33 @@ func (e *CreateDashboardV2ShowAsMetric1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// CreateDashboardV2BigNumberStyleMetric - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type CreateDashboardV2BigNumberStyleMetric string
+
+const (
+	CreateDashboardV2BigNumberStyleMetricCards CreateDashboardV2BigNumberStyleMetric = "cards"
+	CreateDashboardV2BigNumberStyleMetricTiles CreateDashboardV2BigNumberStyleMetric = "tiles"
+)
+
+func (e CreateDashboardV2BigNumberStyleMetric) ToPointer() *CreateDashboardV2BigNumberStyleMetric {
+	return &e
+}
+func (e *CreateDashboardV2BigNumberStyleMetric) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = CreateDashboardV2BigNumberStyleMetric(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateDashboardV2BigNumberStyleMetric: %v", v)
+	}
+}
+
 type CreateDashboardV2ChartSettingsMetric struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -366,6 +548,8 @@ type CreateDashboardV2ChartSettingsMetric struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *CreateDashboardV2BigNumberStyleMetric `json:"bigNumberStyle,omitzero"`
 }
 
 func (c CreateDashboardV2ChartSettingsMetric) MarshalJSON() ([]byte, error) {
@@ -405,6 +589,13 @@ func (c *CreateDashboardV2ChartSettingsMetric) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return c.SeparateValueCharts
+}
+
+func (c *CreateDashboardV2ChartSettingsMetric) GetBigNumberStyle() *CreateDashboardV2BigNumberStyleMetric {
+	if c == nil {
+		return nil
+	}
+	return c.BigNumberStyle
 }
 
 // #region class-body-createdashboardv2chartsettingsmetric

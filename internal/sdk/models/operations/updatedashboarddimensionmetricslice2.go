@@ -1590,6 +1590,33 @@ func (e *UpdateDashboardShowAsSQL2) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleSQL2 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleSQL2 string
+
+const (
+	UpdateDashboardBigNumberStyleSQL2Cards UpdateDashboardBigNumberStyleSQL2 = "cards"
+	UpdateDashboardBigNumberStyleSQL2Tiles UpdateDashboardBigNumberStyleSQL2 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleSQL2) ToPointer() *UpdateDashboardBigNumberStyleSQL2 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleSQL2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleSQL2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleSQL2: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsSQL2 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -1597,6 +1624,8 @@ type UpdateDashboardChartSettingsSQL2 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleSQL2 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsSQL2) MarshalJSON() ([]byte, error) {
@@ -1636,6 +1665,13 @@ func (u *UpdateDashboardChartSettingsSQL2) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsSQL2) GetBigNumberStyle() *UpdateDashboardBigNumberStyleSQL2 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingssql2
@@ -3125,6 +3161,33 @@ func (e *UpdateDashboardShowAsFunnel2) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleFunnel2 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleFunnel2 string
+
+const (
+	UpdateDashboardBigNumberStyleFunnel2Cards UpdateDashboardBigNumberStyleFunnel2 = "cards"
+	UpdateDashboardBigNumberStyleFunnel2Tiles UpdateDashboardBigNumberStyleFunnel2 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleFunnel2) ToPointer() *UpdateDashboardBigNumberStyleFunnel2 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleFunnel2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleFunnel2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleFunnel2: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsFunnel2 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -3132,6 +3195,8 @@ type UpdateDashboardChartSettingsFunnel2 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleFunnel2 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsFunnel2) MarshalJSON() ([]byte, error) {
@@ -3171,6 +3236,13 @@ func (u *UpdateDashboardChartSettingsFunnel2) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsFunnel2) GetBigNumberStyle() *UpdateDashboardBigNumberStyleFunnel2 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingsfunnel2
@@ -4681,6 +4753,33 @@ func (e *UpdateDashboardShowAsDataSource2) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleDataSource2 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleDataSource2 string
+
+const (
+	UpdateDashboardBigNumberStyleDataSource2Cards UpdateDashboardBigNumberStyleDataSource2 = "cards"
+	UpdateDashboardBigNumberStyleDataSource2Tiles UpdateDashboardBigNumberStyleDataSource2 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleDataSource2) ToPointer() *UpdateDashboardBigNumberStyleDataSource2 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleDataSource2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleDataSource2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleDataSource2: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsDataSource2 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -4688,6 +4787,8 @@ type UpdateDashboardChartSettingsDataSource2 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleDataSource2 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsDataSource2) MarshalJSON() ([]byte, error) {
@@ -4727,6 +4828,13 @@ func (u *UpdateDashboardChartSettingsDataSource2) GetSeparateValueCharts() *bool
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsDataSource2) GetBigNumberStyle() *UpdateDashboardBigNumberStyleDataSource2 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingsdatasource2
@@ -6216,6 +6324,33 @@ func (e *UpdateDashboardShowAsFactTable2) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// UpdateDashboardBigNumberStyleFactTable2 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type UpdateDashboardBigNumberStyleFactTable2 string
+
+const (
+	UpdateDashboardBigNumberStyleFactTable2Cards UpdateDashboardBigNumberStyleFactTable2 = "cards"
+	UpdateDashboardBigNumberStyleFactTable2Tiles UpdateDashboardBigNumberStyleFactTable2 = "tiles"
+)
+
+func (e UpdateDashboardBigNumberStyleFactTable2) ToPointer() *UpdateDashboardBigNumberStyleFactTable2 {
+	return &e
+}
+func (e *UpdateDashboardBigNumberStyleFactTable2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = UpdateDashboardBigNumberStyleFactTable2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardBigNumberStyleFactTable2: %v", v)
+	}
+}
+
 type UpdateDashboardChartSettingsFactTable2 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -6223,6 +6358,8 @@ type UpdateDashboardChartSettingsFactTable2 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *UpdateDashboardBigNumberStyleFactTable2 `json:"bigNumberStyle,omitzero"`
 }
 
 func (u UpdateDashboardChartSettingsFactTable2) MarshalJSON() ([]byte, error) {
@@ -6262,6 +6399,13 @@ func (u *UpdateDashboardChartSettingsFactTable2) GetSeparateValueCharts() *bool 
 		return nil
 	}
 	return u.SeparateValueCharts
+}
+
+func (u *UpdateDashboardChartSettingsFactTable2) GetBigNumberStyle() *UpdateDashboardBigNumberStyleFactTable2 {
+	if u == nil {
+		return nil
+	}
+	return u.BigNumberStyle
 }
 
 // #region class-body-updatedashboardchartsettingsfacttable2
@@ -7188,158 +7332,3 @@ func (u *UpdateDashboardDimensionMetricSlice2) GetSlices() []UpdateDashboardSlic
 
 // #region class-body-updatedashboarddimensionmetricslice2
 // #endregion class-body-updatedashboarddimensionmetricslice2
-
-type UpdateDashboardDimensionMetricStatic2 struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string   `const:"static" json:"dimensionType"`
-	Column        string   `json:"column"`
-	Values        []string `json:"values"`
-}
-
-func (u UpdateDashboardDimensionMetricStatic2) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardDimensionMetricStatic2) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardDimensionMetricStatic2) GetDimensionType() string {
-	return "static"
-}
-
-func (u *UpdateDashboardDimensionMetricStatic2) GetColumn() string {
-	if u == nil {
-		return ""
-	}
-	return u.Column
-}
-
-func (u *UpdateDashboardDimensionMetricStatic2) GetValues() []string {
-	if u == nil {
-		return []string{}
-	}
-	return u.Values
-}
-
-// #region class-body-updatedashboarddimensionmetricstatic2
-// #endregion class-body-updatedashboarddimensionmetricstatic2
-
-type UpdateDashboardDimensionMetricDynamic2 struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string  `const:"dynamic" json:"dimensionType"`
-	Column        *string `json:"column"`
-	MaxValues     float64 `json:"maxValues"`
-}
-
-func (u UpdateDashboardDimensionMetricDynamic2) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardDimensionMetricDynamic2) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardDimensionMetricDynamic2) GetDimensionType() string {
-	return "dynamic"
-}
-
-func (u *UpdateDashboardDimensionMetricDynamic2) GetColumn() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Column
-}
-
-func (u *UpdateDashboardDimensionMetricDynamic2) GetMaxValues() float64 {
-	if u == nil {
-		return 0.0
-	}
-	return u.MaxValues
-}
-
-// #region class-body-updatedashboarddimensionmetricdynamic2
-// #endregion class-body-updatedashboarddimensionmetricdynamic2
-
-type UpdateDashboardDateGranularityMetric2 string
-
-const (
-	UpdateDashboardDateGranularityMetric2Auto  UpdateDashboardDateGranularityMetric2 = "auto"
-	UpdateDashboardDateGranularityMetric2Hour  UpdateDashboardDateGranularityMetric2 = "hour"
-	UpdateDashboardDateGranularityMetric2Day   UpdateDashboardDateGranularityMetric2 = "day"
-	UpdateDashboardDateGranularityMetric2Week  UpdateDashboardDateGranularityMetric2 = "week"
-	UpdateDashboardDateGranularityMetric2Month UpdateDashboardDateGranularityMetric2 = "month"
-	UpdateDashboardDateGranularityMetric2Year  UpdateDashboardDateGranularityMetric2 = "year"
-)
-
-func (e UpdateDashboardDateGranularityMetric2) ToPointer() *UpdateDashboardDateGranularityMetric2 {
-	return &e
-}
-func (e *UpdateDashboardDateGranularityMetric2) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "auto":
-		fallthrough
-	case "hour":
-		fallthrough
-	case "day":
-		fallthrough
-	case "week":
-		fallthrough
-	case "month":
-		fallthrough
-	case "year":
-		*e = UpdateDashboardDateGranularityMetric2(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateDashboardDateGranularityMetric2: %v", v)
-	}
-}
-
-type UpdateDashboardDimensionMetricDate2 struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType   string                                `const:"date" json:"dimensionType"`
-	Column          *string                               `json:"column"`
-	DateGranularity UpdateDashboardDateGranularityMetric2 `json:"dateGranularity"`
-}
-
-func (u UpdateDashboardDimensionMetricDate2) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(u, "", false)
-}
-
-func (u *UpdateDashboardDimensionMetricDate2) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (u *UpdateDashboardDimensionMetricDate2) GetDimensionType() string {
-	return "date"
-}
-
-func (u *UpdateDashboardDimensionMetricDate2) GetColumn() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Column
-}
-
-func (u *UpdateDashboardDimensionMetricDate2) GetDateGranularity() UpdateDashboardDateGranularityMetric2 {
-	if u == nil {
-		return UpdateDashboardDateGranularityMetric2("")
-	}
-	return u.DateGranularity
-}
-
-// #region class-body-updatedashboarddimensionmetricdate2
-// #endregion class-body-updatedashboarddimensionmetricdate2

@@ -3,38 +3,218 @@
 package operations
 
 import (
+	"errors"
+	"fmt"
 	"github.com/growthbook/cli/v5/internal/sdk/models/components"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
-type PutSavedGroupRevisionUploadVersionRequestBody struct {
+type Override struct {
+	UploadVersion *int64 `json:"uploadVersion"`
+}
+
+func (o Override) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *Override) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *Override) GetUploadVersion() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.UploadVersion
+}
+
+type RequestBody2 struct {
 	// Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts.
 	RevisionTitle *string `json:"revisionTitle,omitzero"`
 	// Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
 	RevisionComment *string `json:"revisionComment,omitzero"`
-	// The version of the upload the group uses
+	// The environment ID
+	Environment string `json:"environment"`
+	// The upload this environment uses (`uploadVersion: null` for no IDs), or null to use the group's default upload again
+	Override *Override `json:"override"`
+}
+
+func (r RequestBody2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *RequestBody2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *RequestBody2) GetRevisionTitle() *string {
+	if r == nil {
+		return nil
+	}
+	return r.RevisionTitle
+}
+
+func (r *RequestBody2) GetRevisionComment() *string {
+	if r == nil {
+		return nil
+	}
+	return r.RevisionComment
+}
+
+func (r *RequestBody2) GetEnvironment() string {
+	if r == nil {
+		return ""
+	}
+	return r.Environment
+}
+
+func (r *RequestBody2) GetOverride() *Override {
+	if r == nil {
+		return nil
+	}
+	return r.Override
+}
+
+// #region class-body-requestbody2
+// #endregion class-body-requestbody2
+
+type RequestBody1 struct {
+	// Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts.
+	RevisionTitle *string `json:"revisionTitle,omitzero"`
+	// Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
+	RevisionComment *string `json:"revisionComment,omitzero"`
+	// The version of the upload the group uses in environments without an override
 	CurrentUploadVersion int64 `json:"currentUploadVersion"`
 }
 
-func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetRevisionTitle() *string {
-	if p == nil {
-		return nil
-	}
-	return p.RevisionTitle
+func (r RequestBody1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
 }
 
-func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetRevisionComment() *string {
-	if p == nil {
-		return nil
+func (r *RequestBody1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
 	}
-	return p.RevisionComment
+	return nil
 }
 
-func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetCurrentUploadVersion() int64 {
-	if p == nil {
+func (r *RequestBody1) GetRevisionTitle() *string {
+	if r == nil {
+		return nil
+	}
+	return r.RevisionTitle
+}
+
+func (r *RequestBody1) GetRevisionComment() *string {
+	if r == nil {
+		return nil
+	}
+	return r.RevisionComment
+}
+
+func (r *RequestBody1) GetCurrentUploadVersion() int64 {
+	if r == nil {
 		return 0
 	}
-	return p.CurrentUploadVersion
+	return r.CurrentUploadVersion
+}
+
+// #region class-body-requestbody1
+// #endregion class-body-requestbody1
+
+type PutSavedGroupRevisionUploadVersionRequestBodyType string
+
+const (
+	PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody1 PutSavedGroupRevisionUploadVersionRequestBodyType = "RequestBody_1"
+	PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody2 PutSavedGroupRevisionUploadVersionRequestBodyType = "RequestBody_2"
+)
+
+type PutSavedGroupRevisionUploadVersionRequestBody struct {
+	RequestBody1 *RequestBody1 `queryParam:"inline" union:"member"`
+	RequestBody2 *RequestBody2 `queryParam:"inline" union:"member"`
+
+	Type PutSavedGroupRevisionUploadVersionRequestBodyType
+}
+
+func CreatePutSavedGroupRevisionUploadVersionRequestBodyRequestBody1(requestBody1 RequestBody1) PutSavedGroupRevisionUploadVersionRequestBody {
+	typ := PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody1
+
+	return PutSavedGroupRevisionUploadVersionRequestBody{
+		RequestBody1: &requestBody1,
+		Type:         typ,
+	}
+}
+
+func CreatePutSavedGroupRevisionUploadVersionRequestBodyRequestBody2(requestBody2 RequestBody2) PutSavedGroupRevisionUploadVersionRequestBody {
+	typ := PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody2
+
+	return PutSavedGroupRevisionUploadVersionRequestBody{
+		RequestBody2: &requestBody2,
+		Type:         typ,
+	}
+}
+
+func (u *PutSavedGroupRevisionUploadVersionRequestBody) UnmarshalJSON(data []byte) error {
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var requestBody1 RequestBody1 = RequestBody1{}
+	if err := utils.UnmarshalJSON(data, &requestBody1, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody1,
+			Value: &requestBody1,
+		})
+	}
+
+	var requestBody2 RequestBody2 = RequestBody2{}
+	if err := utils.UnmarshalJSON(data, &requestBody2, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody2,
+			Value: &requestBody2,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for PutSavedGroupRevisionUploadVersionRequestBody", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for PutSavedGroupRevisionUploadVersionRequestBody", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(PutSavedGroupRevisionUploadVersionRequestBodyType)
+	switch best.Type {
+	case PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody1:
+		u.RequestBody1 = best.Value.(*RequestBody1)
+		return nil
+	case PutSavedGroupRevisionUploadVersionRequestBodyTypeRequestBody2:
+		u.RequestBody2 = best.Value.(*RequestBody2)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PutSavedGroupRevisionUploadVersionRequestBody", string(data))
+}
+
+func (u PutSavedGroupRevisionUploadVersionRequestBody) MarshalJSON() ([]byte, error) {
+	if u.RequestBody1 != nil {
+		return utils.MarshalJSON(u.RequestBody1, "", true)
+	}
+
+	if u.RequestBody2 != nil {
+		return utils.MarshalJSON(u.RequestBody2, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PutSavedGroupRevisionUploadVersionRequestBody: all fields are null")
 }
 
 type PutSavedGroupRevisionUploadVersionRequest struct {
