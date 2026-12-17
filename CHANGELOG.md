@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-17
+
 ### Added
 
 - **`dimensions get-settings`** and **`dimensions update-settings`** read and change a data
