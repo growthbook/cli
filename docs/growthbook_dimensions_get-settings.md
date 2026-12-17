@@ -1,37 +1,26 @@
-## growthbook dimensions post-data-source-dimension-settings
+## growthbook dimensions get-settings
 
-Change a Data Source's dimension settings
+Get a Data Source's dimension settings
 
 ### Synopsis
 
-Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value.
-
-Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins.
-
-The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values.
-
-For now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update.
-
-Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field.
+Lists every Exposure Dimension and SQL Dimension on the Data Source and whether each is pre-computed. For Exposure Dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an Exposure Dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all.
 
 ```
-growthbook dimensions post-data-source-dimension-settings [flags]
+growthbook dimensions get-settings [flags]
 ```
 
 ### Examples
 
 ```
-  growthbook dimensions post-data-source-dimension-settings --id <id> --dimensions '[{"type":"sql","dimensionId":"<id>","precompute":true}]'
+  growthbook dimensions get-settings --id <id>
 ```
 
 ### Options
 
 ```
-      --body string         Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-      --dimensions string   Dimensions to change. Dimensions not listed keep their settings [required]
-      --dry-run             Run every check and return the response the write would produce, without saving anything
-  -h, --help                help for post-data-source-dimension-settings
-  -i, --id string           The id of the Data Source [required]
+  -h, --help        help for get-settings
+  -i, --id string   The id of the Data Source [required]
 ```
 
 ### Options inherited from parent commands
@@ -42,6 +31,7 @@ growthbook dimensions post-data-source-dimension-settings [flags]
       --color string                  Control colored output: auto (color when output is a TTY), always, or never. Respects NO_COLOR and FORCE_COLOR env vars. (default "auto")
   -d, --debug                         Log request and response diagnostics to stderr
       --domain string                 Server template variable: domain
+      --dry-run                       Preview the request that would be sent without executing it (output to stderr)
   -H, --header stringArray            Set a custom HTTP request header (format: "Key: Value"). Can be specified multiple times.
       --include-headers               Include HTTP response headers in the output
   -q, --jq string                     Filter and transform output using a jq expression (e.g., '.name', '.items[] | .id')

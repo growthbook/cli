@@ -1224,6 +1224,14 @@ actions:
     update: { x-speakeasy-name-override: discard }
   - target: $..[?(@.operationId=="postSdkConnectionRevisionRevert")]
     update: { x-speakeasy-name-override: revert }
+  - target: $..[?(@.operationId=="getDataSourceDimensionSettings")]
+    update: { x-speakeasy-name-override: get-settings }
+  - target: $..[?(@.operationId=="postDataSourceDimensionSettings")]
+    update: { x-speakeasy-name-override: update-settings }
+  - target: $..[?(@.operationId=="postTopValuesRefresh")]
+    update: { x-speakeasy-name-override: refresh-top-values }
+  - target: $..[?(@.operationId=="getTopValuesRun")]
+    update: { x-speakeasy-name-override: get-top-values-refresh }
   # 7. Rename the `dryRun` BODY field's flag to --validate-only.
   #
   # `--dry-run` is one of our root persistent flags: preview the request and
@@ -1241,6 +1249,9 @@ actions:
   - target: $.paths["/v1/releases/publish-revisions"].post.requestBody.content["application/json"].schema.properties.dryRun
     update:
       x-speakeasy-name-override: validateOnly
+  - target: $.paths["/v1/data-sources/{id}/dimension-settings"].post.requestBody.content["application/json"].schema.properties.dryRun
+    update:
+      x-speakeasy-name-override: validateOnly
   # 8. Drop request fields the server ignores (5.0.0 major).
   #
   # The spec marks them "Accepted and ignored" (riskThreshold*, winRisk, loseRisk) or
@@ -1249,3 +1260,43 @@ actions:
     remove: true
   - target: $..[?(@.description=="Deprecated and ignored. Approval is bypassed automatically when the caller has Bypass draft approvals access for this resource or when the organization enables the REST API approval bypass. Otherwise, the revision must be approved before it can be published.")]
     remove: true
+  # 9. Flatten the `set-upload-version` body's anyOf into one object.
+  #
+  # An anyOf body collapses to a single JSON --body-param, dropping the flat flags
+  # (--current-upload-version/-c, --revision-title, --revision-comment) although
+  # the wire is unchanged. All fields optional; the server still enforces the variants.
+  - target: $.paths["/v1/saved-groups-revisions/{savedGroupId}/{version}/upload-version"].put.requestBody.content["application/json"].schema
+    remove: true
+  - target: $.paths["/v1/saved-groups-revisions/{savedGroupId}/{version}/upload-version"].put.requestBody.content["application/json"]
+    update:
+      schema:
+        type: object
+        properties:
+          revisionTitle:
+            type: string
+            description: Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts.
+          revisionComment:
+            type: string
+            description: Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
+          currentUploadVersion:
+            type: integer
+            exclusiveMinimum: 0
+            description: The version of the upload the group uses in environments without an override. Set this, or `environment` and `override`.
+          environment:
+            type: string
+            description: The environment ID. Pair with `override`.
+          override:
+            anyOf:
+              - type: object
+                properties:
+                  uploadVersion:
+                    anyOf:
+                      - type: integer
+                        exclusiveMinimum: 0
+                      - type: 'null'
+                required:
+                  - uploadVersion
+                additionalProperties: false
+              - type: 'null'
+            description: "The upload this environment uses (`uploadVersion: null` for no IDs), or null to use the group's default upload again"
+        additionalProperties: false

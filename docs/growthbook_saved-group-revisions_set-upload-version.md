@@ -19,11 +19,15 @@ growthbook saved-group-revisions set-upload-version [flags]
 ### Options
 
 ```
-      --body string             Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -b, --body-param string       JSON value (one of: { revisionTitle: string, revisionComment: string, currentUploadVersion: integer } | { revisionTitle: string, revisionComment: string, environment: string, override: object })
-  -h, --help                    help for set-upload-version
-  -s, --saved-group-id string   [required]
-  -v, --version-param string    [required]
+      --body string                              Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -c, --current-upload-version environment       The version of the upload the group uses in environments without an override. Set this, or environment and `override`.
+  -e, --environment override                     The environment ID. Pair with override.
+  -h, --help                                     help for set-upload-version
+      --override uploadVersion: null             The upload this environment uses (uploadVersion: null for no IDs), or null to use the group's default upload again
+      --revision-comment version                 Markdown. What changed and why, for reviewers. Only used when version is "new"; ignored for existing drafts.
+      --revision-title Enable for beta testers   Short draft title (e.g. Enable for beta testers). Only used when `version` is "new"; ignored for existing drafts.
+  -s, --saved-group-id string                    [required]
+  -v, --version-param string                     [required]
 ```
 
 ### Options inherited from parent commands

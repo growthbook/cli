@@ -1,26 +1,33 @@
-## growthbook dimensions get-data-source-dimension-settings
+## growthbook dimensions refresh-top-values
 
-Get a Data Source's dimension settings
+Start Top Values refreshes
 
 ### Synopsis
 
-Lists every Exposure Dimension and SQL Dimension on the Data Source and whether each is pre-computed. For Exposure Dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an Exposure Dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all.
+Starts one warehouse query per assignment query. Each finds the most common values of every Exposure Dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes.
+
+If a refresh of an assignment query is already running, that refresh is returned instead of starting another.
+
+Every assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run.
 
 ```
-growthbook dimensions get-data-source-dimension-settings [flags]
+growthbook dimensions refresh-top-values [flags]
 ```
 
 ### Examples
 
 ```
-  growthbook dimensions get-data-source-dimension-settings --id <id>
+  growthbook dimensions refresh-top-values --id <id> --assignment-query-ids '["<value 1>","<value 2>"]'
 ```
 
 ### Options
 
 ```
-  -h, --help        help for get-data-source-dimension-settings
-  -i, --id string   The id of the Data Source [required]
+      --apply-when-finished topValues      Save each refresh's values to the topValues Exposure Dimensions of its assignment query when it succeeds. Exposure Dimensions with `custom` values are left alone. Defaults to false, which saves nothing
+      --assignment-query-ids stringArray   The assignment queries whose Exposure Dimensions to refresh [required]
+      --body string                        Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -h, --help                               help for refresh-top-values
+  -i, --id string                          The id of the Data Source [required]
 ```
 
 ### Options inherited from parent commands

@@ -14,40 +14,39 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var getTopValuesRunCmdMeta = []flagutil.FlagMeta{
+var getSettingsCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", Shorthand: "i", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "The id of the Data Source [required]"},
-	{FlagName: "top-values-run-id", Shorthand: "t", FieldPath: "TopValuesRunID", Kind: flagutil.FlagKindString, Required: true, Description: "The `runId` that starting the refresh returned [required]"},
 }
 
-// initGetTopValuesRunCmd initializes the get-top-values-run command.
-func initGetTopValuesRunCmd(parent *cobra.Command) error {
+// initGetSettingsCmd initializes the get-settings command.
+func initGetSettingsCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
-		Use:     "get-top-values-run",
-		Short:   "Get a Top Values refresh",
-		Long:    "Returns a refresh's status and, once it has succeeded, the most common values it found for each Exposure Dimension. Poll until `status` is no longer `running`.",
-		Example: "  growthbook dimensions get-top-values-run --id <id> --top-values-run-id <id>",
-		RunE:    runGetTopValuesRunCmd,
-		Aliases: []string{"gtvr"},
+		Use:     "get-settings",
+		Short:   "Get a Data Source's dimension settings",
+		Long:    "Lists every Exposure Dimension and SQL Dimension on the Data Source and whether each is pre-computed. For Exposure Dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an Exposure Dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all.",
+		Example: "  growthbook dimensions get-settings --id <id>",
+		RunE:    runGetSettingsCmd,
+		Aliases: []string{"gs"},
 	}
-	flagutil.RegisterFlags(cmd, getTopValuesRunCmdMeta)
-	if err := flagutil.ValidateMeta[operations.GetTopValuesRunRequest](getTopValuesRunCmdMeta); err != nil {
-		return fmt.Errorf("invalid metadata for get-top-values-run: %w", err)
+	flagutil.RegisterFlags(cmd, getSettingsCmdMeta)
+	if err := flagutil.ValidateMeta[operations.GetDataSourceDimensionSettingsRequest](getSettingsCmdMeta); err != nil {
+		return fmt.Errorf("invalid metadata for get-settings: %w", err)
 	}
 	parent.AddCommand(cmd)
 	return nil
 }
 
-// runGetTopValuesRunCmd executes the get-top-values-run command.
-func runGetTopValuesRunCmd(cmd *cobra.Command, args []string) error {
+// runGetSettingsCmd executes the get-settings command.
+func runGetSettingsCmd(cmd *cobra.Command, args []string) error {
 	if usage.UsageRequested(cmd) {
 		return usage.EmitSchema(cmd, cmd.OutOrStdout())
 	}
-	if interactive.ShouldPrompt(cmd, getTopValuesRunCmdMeta) {
-		if err := interactive.PromptAndSetFlags(cmd, getTopValuesRunCmdMeta); err != nil {
+	if interactive.ShouldPrompt(cmd, getSettingsCmdMeta) {
+		if err := interactive.PromptAndSetFlags(cmd, getSettingsCmdMeta); err != nil {
 			return err
 		}
 	}
-	req, err := flagutil.BuildRequest[operations.GetTopValuesRunRequest](cmd, getTopValuesRunCmdMeta, "", "")
+	req, err := flagutil.BuildRequest[operations.GetDataSourceDimensionSettingsRequest](cmd, getSettingsCmdMeta, "", "")
 	if err != nil {
 		return err
 	}
@@ -70,7 +69,7 @@ func runGetTopValuesRunCmd(cmd *cobra.Command, args []string) error {
 	if output.WantsRawJSON(cmd) {
 		sdkOpts = append(sdkOpts, operations.WithSkipDeserialization())
 	}
-	res, err := s.Dimensions.GetTopValuesRun(cmd.Context(), *req, sdkOpts...)
+	res, err := s.Dimensions.GetSettings(cmd.Context(), *req, sdkOpts...)
 	if err != nil {
 		return output.Error(cmd, err)
 	}

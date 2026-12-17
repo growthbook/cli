@@ -890,9 +890,9 @@ func (s *Dimensions) DeleteDimension(ctx context.Context, request operations.Del
 
 }
 
-// GetDataSourceDimensionSettings - Get a Data Source's dimension settings
+// GetSettings - Get a Data Source's dimension settings
 // Lists every Exposure Dimension and SQL Dimension on the Data Source and whether each is pre-computed. For Exposure Dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an Exposure Dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all.
-func (s *Dimensions) GetDataSourceDimensionSettings(ctx context.Context, request operations.GetDataSourceDimensionSettingsRequest, opts ...operations.Option) (*operations.GetDataSourceDimensionSettingsResponse, error) {
+func (s *Dimensions) GetSettings(ctx context.Context, request operations.GetDataSourceDimensionSettingsRequest, opts ...operations.Option) (*operations.GetDataSourceDimensionSettingsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -1035,7 +1035,7 @@ func (s *Dimensions) GetDataSourceDimensionSettings(ctx context.Context, request
 
 }
 
-// PostDataSourceDimensionSettings - Change a Data Source's dimension settings
+// UpdateSettings - Change a Data Source's dimension settings
 // Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value.
 //
 // Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins.
@@ -1045,7 +1045,7 @@ func (s *Dimensions) GetDataSourceDimensionSettings(ctx context.Context, request
 // For now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update.
 //
 // Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field.
-func (s *Dimensions) PostDataSourceDimensionSettings(ctx context.Context, request operations.PostDataSourceDimensionSettingsRequest, opts ...operations.Option) (*operations.PostDataSourceDimensionSettingsResponse, error) {
+func (s *Dimensions) UpdateSettings(ctx context.Context, request operations.PostDataSourceDimensionSettingsRequest, opts ...operations.Option) (*operations.PostDataSourceDimensionSettingsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -1245,13 +1245,13 @@ func (s *Dimensions) PostDataSourceDimensionSettings(ctx context.Context, reques
 
 }
 
-// PostTopValuesRefresh - Start Top Values refreshes
+// RefreshTopValues - Start Top Values refreshes
 // Starts one warehouse query per assignment query. Each finds the most common values of every Exposure Dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes.
 //
 // If a refresh of an assignment query is already running, that refresh is returned instead of starting another.
 //
 // Every assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run.
-func (s *Dimensions) PostTopValuesRefresh(ctx context.Context, request operations.PostTopValuesRefreshRequest, opts ...operations.Option) (*operations.PostTopValuesRefreshResponse, error) {
+func (s *Dimensions) RefreshTopValues(ctx context.Context, request operations.PostTopValuesRefreshRequest, opts ...operations.Option) (*operations.PostTopValuesRefreshResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -1451,9 +1451,9 @@ func (s *Dimensions) PostTopValuesRefresh(ctx context.Context, request operation
 
 }
 
-// GetTopValuesRun - Get a Top Values refresh
+// GetTopValuesRefresh - Get a Top Values refresh
 // Returns a refresh's status and, once it has succeeded, the most common values it found for each Exposure Dimension. Poll until `status` is no longer `running`.
-func (s *Dimensions) GetTopValuesRun(ctx context.Context, request operations.GetTopValuesRunRequest, opts ...operations.Option) (*operations.GetTopValuesRunResponse, error) {
+func (s *Dimensions) GetTopValuesRefresh(ctx context.Context, request operations.GetTopValuesRunRequest, opts ...operations.Option) (*operations.GetTopValuesRunResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,

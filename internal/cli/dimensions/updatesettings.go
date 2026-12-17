@@ -14,42 +14,42 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var postDataSourceDimensionSettingsCmdMeta = []flagutil.FlagMeta{
+var updateSettingsCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", Shorthand: "i", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "The id of the Data Source [required]"},
 	{FlagName: "dimensions", FieldPath: "Body.Dimensions", Kind: flagutil.FlagKindJSON, Required: true, Annotations: `json:"dimensions"`, Description: "Dimensions to change. Dimensions not listed keep their settings [required]"},
-	{FlagName: "dry-run", FieldPath: "Body.DryRun", Kind: flagutil.FlagKindBool, Optional: true, Description: "Run every check and return the response the write would produce, without saving anything"},
+	{FlagName: "validate-only", Shorthand: "v", FieldPath: "Body.ValidateOnly", Kind: flagutil.FlagKindBool, Optional: true, Description: "Run every check and return the response the write would produce, without saving anything"},
 }
 
-// initPostDataSourceDimensionSettingsCmd initializes the post-data-source-dimension-settings command.
-func initPostDataSourceDimensionSettingsCmd(parent *cobra.Command) error {
+// initUpdateSettingsCmd initializes the update-settings command.
+func initUpdateSettingsCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
-		Use:     "post-data-source-dimension-settings",
+		Use:     "update-settings",
 		Short:   "Change a Data Source's dimension settings",
 		Long:    "Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value.\n\nValues are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins.\n\nThe first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values.\n\nFor now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update.\n\nEvery problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field.",
-		Example: "  growthbook dimensions post-data-source-dimension-settings --id <id> --dimensions '[{\"type\":\"sql\",\"dimensionId\":\"<id>\",\"precompute\":true}]'",
-		RunE:    runPostDataSourceDimensionSettingsCmd,
-		Aliases: []string{"pdsds"},
+		Example: "  growthbook dimensions update-settings --id <id> --dimensions '[{\"type\":\"sql\",\"dimensionId\":\"<id>\",\"precompute\":true}]'",
+		RunE:    runUpdateSettingsCmd,
+		Aliases: []string{"us"},
 	}
-	flagutil.RegisterFlags(cmd, postDataSourceDimensionSettingsCmdMeta)
-	if err := flagutil.ValidateMeta[operations.PostDataSourceDimensionSettingsRequest](postDataSourceDimensionSettingsCmdMeta); err != nil {
-		return fmt.Errorf("invalid metadata for post-data-source-dimension-settings: %w", err)
+	flagutil.RegisterFlags(cmd, updateSettingsCmdMeta)
+	if err := flagutil.ValidateMeta[operations.PostDataSourceDimensionSettingsRequest](updateSettingsCmdMeta); err != nil {
+		return fmt.Errorf("invalid metadata for update-settings: %w", err)
 	}
 	cmd.Flags().String("body", "", "Request body as JSON (alternative to individual flags). Can also be provided via stdin.")
 	parent.AddCommand(cmd)
 	return nil
 }
 
-// runPostDataSourceDimensionSettingsCmd executes the post-data-source-dimension-settings command.
-func runPostDataSourceDimensionSettingsCmd(cmd *cobra.Command, args []string) error {
+// runUpdateSettingsCmd executes the update-settings command.
+func runUpdateSettingsCmd(cmd *cobra.Command, args []string) error {
 	if usage.UsageRequested(cmd) {
 		return usage.EmitSchema(cmd, cmd.OutOrStdout())
 	}
-	if interactive.ShouldPrompt(cmd, postDataSourceDimensionSettingsCmdMeta) {
-		if err := interactive.PromptAndSetFlags(cmd, postDataSourceDimensionSettingsCmdMeta); err != nil {
+	if interactive.ShouldPrompt(cmd, updateSettingsCmdMeta) {
+		if err := interactive.PromptAndSetFlags(cmd, updateSettingsCmdMeta); err != nil {
 			return err
 		}
 	}
-	req, err := flagutil.BuildRequest[operations.PostDataSourceDimensionSettingsRequest](cmd, postDataSourceDimensionSettingsCmdMeta, "Body", "body")
+	req, err := flagutil.BuildRequest[operations.PostDataSourceDimensionSettingsRequest](cmd, updateSettingsCmdMeta, "Body", "body")
 	if err != nil {
 		return err
 	}
@@ -72,7 +72,7 @@ func runPostDataSourceDimensionSettingsCmd(cmd *cobra.Command, args []string) er
 	if output.WantsRawJSON(cmd) {
 		sdkOpts = append(sdkOpts, operations.WithSkipDeserialization())
 	}
-	res, err := s.Dimensions.PostDataSourceDimensionSettings(cmd.Context(), *req, sdkOpts...)
+	res, err := s.Dimensions.UpdateSettings(cmd.Context(), *req, sdkOpts...)
 	if err != nil {
 		return output.Error(cmd, err)
 	}

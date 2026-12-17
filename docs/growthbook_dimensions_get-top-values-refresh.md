@@ -1,4 +1,4 @@
-## growthbook dimensions get-top-values-run
+## growthbook dimensions get-top-values-refresh
 
 Get a Top Values refresh
 
@@ -7,19 +7,19 @@ Get a Top Values refresh
 Returns a refresh's status and, once it has succeeded, the most common values it found for each Exposure Dimension. Poll until `status` is no longer `running`.
 
 ```
-growthbook dimensions get-top-values-run [flags]
+growthbook dimensions get-top-values-refresh [flags]
 ```
 
 ### Examples
 
 ```
-  growthbook dimensions get-top-values-run --id <id> --top-values-run-id <id>
+  growthbook dimensions get-top-values-refresh --id <id> --top-values-run-id <id>
 ```
 
 ### Options
 
 ```
-  -h, --help                      help for get-top-values-run
+  -h, --help                      help for get-top-values-refresh
   -i, --id string                 The id of the Data Source [required]
   -t, --top-values-run-id runId   The runId that starting the refresh returned [required]
 ```

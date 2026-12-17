@@ -1,33 +1,37 @@
-## growthbook dimensions post-top-values-refresh
+## growthbook dimensions update-settings
 
-Start Top Values refreshes
+Change a Data Source's dimension settings
 
 ### Synopsis
 
-Starts one warehouse query per assignment query. Each finds the most common values of every Exposure Dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes.
+Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value.
 
-If a refresh of an assignment query is already running, that refresh is returned instead of starting another.
+Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins.
 
-Every assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run.
+The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values.
+
+For now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update.
+
+Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field.
 
 ```
-growthbook dimensions post-top-values-refresh [flags]
+growthbook dimensions update-settings [flags]
 ```
 
 ### Examples
 
 ```
-  growthbook dimensions post-top-values-refresh --id <id> --assignment-query-ids '["<value 1>","<value 2>"]'
+  growthbook dimensions update-settings --id <id> --dimensions '[{"type":"sql","dimensionId":"<id>","precompute":true}]'
 ```
 
 ### Options
 
 ```
-      --apply-when-finished topValues      Save each refresh's values to the topValues Exposure Dimensions of its assignment query when it succeeds. Exposure Dimensions with `custom` values are left alone. Defaults to false, which saves nothing
-      --assignment-query-ids stringArray   The assignment queries whose Exposure Dimensions to refresh [required]
-      --body string                        Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -h, --help                               help for post-top-values-refresh
-  -i, --id string                          The id of the Data Source [required]
+      --body string         Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+      --dimensions string   Dimensions to change. Dimensions not listed keep their settings [required]
+  -h, --help                help for update-settings
+  -i, --id string           The id of the Data Source [required]
+  -v, --validate-only       Run every check and return the response the write would produce, without saving anything
 ```
 
 ### Options inherited from parent commands

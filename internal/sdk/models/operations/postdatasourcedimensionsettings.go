@@ -333,7 +333,7 @@ type PostDataSourceDimensionSettingsRequestBody struct {
 	// Dimensions to change. Dimensions not listed keep their settings
 	Dimensions []PostDataSourceDimensionSettingsDimensionUnion `json:"dimensions"`
 	// Run every check and return the response the write would produce, without saving anything
-	DryRun *bool `json:"dryRun,omitzero"`
+	ValidateOnly *bool `json:"dryRun,omitzero"`
 }
 
 func (p *PostDataSourceDimensionSettingsRequestBody) GetDimensions() []PostDataSourceDimensionSettingsDimensionUnion {
@@ -343,11 +343,11 @@ func (p *PostDataSourceDimensionSettingsRequestBody) GetDimensions() []PostDataS
 	return p.Dimensions
 }
 
-func (p *PostDataSourceDimensionSettingsRequestBody) GetDryRun() *bool {
+func (p *PostDataSourceDimensionSettingsRequestBody) GetValidateOnly() *bool {
 	if p == nil {
 		return nil
 	}
-	return p.DryRun
+	return p.ValidateOnly
 }
 
 type PostDataSourceDimensionSettingsRequest struct {

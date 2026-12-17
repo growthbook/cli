@@ -14,42 +14,42 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var postTopValuesRefreshCmdMeta = []flagutil.FlagMeta{
+var refreshTopValuesCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", Shorthand: "i", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "The id of the Data Source [required]"},
 	{FlagName: "assignment-query-ids", FieldPath: "Body.AssignmentQueryIds", Kind: flagutil.FlagKindStringArray, Required: true, Description: "The assignment queries whose Exposure Dimensions to refresh [required]"},
 	{FlagName: "apply-when-finished", FieldPath: "Body.ApplyWhenFinished", Kind: flagutil.FlagKindBool, Optional: true, Description: "Save each refresh's values to the `topValues` Exposure Dimensions of its assignment query when it succeeds. Exposure Dimensions with `custom` values are left alone. Defaults to false, which saves nothing"},
 }
 
-// initPostTopValuesRefreshCmd initializes the post-top-values-refresh command.
-func initPostTopValuesRefreshCmd(parent *cobra.Command) error {
+// initRefreshTopValuesCmd initializes the refresh-top-values command.
+func initRefreshTopValuesCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
-		Use:     "post-top-values-refresh",
+		Use:     "refresh-top-values",
 		Short:   "Start Top Values refreshes",
 		Long:    "Starts one warehouse query per assignment query. Each finds the most common values of every Exposure Dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes.\n\nIf a refresh of an assignment query is already running, that refresh is returned instead of starting another.\n\nEvery assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run.",
-		Example: "  growthbook dimensions post-top-values-refresh --id <id> --assignment-query-ids '[\"<value 1>\",\"<value 2>\"]'",
-		RunE:    runPostTopValuesRefreshCmd,
-		Aliases: []string{"ptvr"},
+		Example: "  growthbook dimensions refresh-top-values --id <id> --assignment-query-ids '[\"<value 1>\",\"<value 2>\"]'",
+		RunE:    runRefreshTopValuesCmd,
+		Aliases: []string{"rtv"},
 	}
-	flagutil.RegisterFlags(cmd, postTopValuesRefreshCmdMeta)
-	if err := flagutil.ValidateMeta[operations.PostTopValuesRefreshRequest](postTopValuesRefreshCmdMeta); err != nil {
-		return fmt.Errorf("invalid metadata for post-top-values-refresh: %w", err)
+	flagutil.RegisterFlags(cmd, refreshTopValuesCmdMeta)
+	if err := flagutil.ValidateMeta[operations.PostTopValuesRefreshRequest](refreshTopValuesCmdMeta); err != nil {
+		return fmt.Errorf("invalid metadata for refresh-top-values: %w", err)
 	}
 	cmd.Flags().String("body", "", "Request body as JSON (alternative to individual flags). Can also be provided via stdin.")
 	parent.AddCommand(cmd)
 	return nil
 }
 
-// runPostTopValuesRefreshCmd executes the post-top-values-refresh command.
-func runPostTopValuesRefreshCmd(cmd *cobra.Command, args []string) error {
+// runRefreshTopValuesCmd executes the refresh-top-values command.
+func runRefreshTopValuesCmd(cmd *cobra.Command, args []string) error {
 	if usage.UsageRequested(cmd) {
 		return usage.EmitSchema(cmd, cmd.OutOrStdout())
 	}
-	if interactive.ShouldPrompt(cmd, postTopValuesRefreshCmdMeta) {
-		if err := interactive.PromptAndSetFlags(cmd, postTopValuesRefreshCmdMeta); err != nil {
+	if interactive.ShouldPrompt(cmd, refreshTopValuesCmdMeta) {
+		if err := interactive.PromptAndSetFlags(cmd, refreshTopValuesCmdMeta); err != nil {
 			return err
 		}
 	}
-	req, err := flagutil.BuildRequest[operations.PostTopValuesRefreshRequest](cmd, postTopValuesRefreshCmdMeta, "Body", "body")
+	req, err := flagutil.BuildRequest[operations.PostTopValuesRefreshRequest](cmd, refreshTopValuesCmdMeta, "Body", "body")
 	if err != nil {
 		return err
 	}
@@ -72,7 +72,7 @@ func runPostTopValuesRefreshCmd(cmd *cobra.Command, args []string) error {
 	if output.WantsRawJSON(cmd) {
 		sdkOpts = append(sdkOpts, operations.WithSkipDeserialization())
 	}
-	res, err := s.Dimensions.PostTopValuesRefresh(cmd.Context(), *req, sdkOpts...)
+	res, err := s.Dimensions.RefreshTopValues(cmd.Context(), *req, sdkOpts...)
 	if err != nil {
 		return output.Error(cmd, err)
 	}

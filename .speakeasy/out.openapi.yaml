@@ -21856,6 +21856,7 @@ paths:
 
 
               -H 'Authorization: Bearer YOUR_API_KEY'
+      x-speakeasy-name-override: get-settings
     post:
       operationId: postDataSourceDimensionSettings
       summary: Change a Data Source's dimension settings
@@ -21976,6 +21977,7 @@ paths:
                   type: boolean
                   description: >-
                     Run every check and return the response the write would produce, without saving anything
+                  x-speakeasy-name-override: validateOnly
               required:
                 - dimensions
               additionalProperties: false
@@ -22039,6 +22041,7 @@ paths:
               -H 'Authorization: Bearer YOUR_API_KEY' \
               -H 'Content-Type: application/json' \
               -d '{"dimensions":[{"type":"exposure","column":"country","precompute":true,"assignmentQueries":[{"id":"user_id","valuesSource":"custom","values":["US","CA","GB"]}]},{"type":"exposure","column":"browser","assignmentQueries":[{"id":"user_id","valuesSource":"topValues"}]},{"type":"sql","dimensionId":"dim_123","precompute":false}],"dryRun":true}'
+      x-speakeasy-name-override: update-settings
   /v1/data-sources/{id}/dimension-settings/top-values/refresh:
     post:
       operationId: postTopValuesRefresh
@@ -22132,6 +22135,7 @@ paths:
               -H 'Authorization: Bearer YOUR_API_KEY' \
               -H 'Content-Type: application/json' \
               -d '{"assignmentQueryIds":["user_id"]}'
+      x-speakeasy-name-override: refresh-top-values
   /v1/data-sources/{id}/dimension-settings/top-values/refresh/runs/{topValuesRunId}:
     get:
       operationId: getTopValuesRun
@@ -22170,6 +22174,7 @@ paths:
 
 
               -H 'Authorization: Bearer YOUR_API_KEY'
+      x-speakeasy-name-override: get-top-values-refresh
   /v1/data-sources/{id}/sql/search-tables:
     post:
       operationId: searchWarehouseTables
@@ -24231,57 +24236,36 @@ paths:
         content:
           application/json:
             schema:
-              anyOf:
-                - type: object
-                  properties:
-                    revisionTitle:
-                      type: string
-                      description: >-
-                        Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts.
-                    revisionComment:
-                      type: string
-                      description: >-
-                        Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
-                    currentUploadVersion:
-                      type: integer
-                      exclusiveMinimum: 0
-                      description: >-
-                        The version of the upload the group uses in environments without an override
-                  required:
-                    - currentUploadVersion
-                  additionalProperties: false
-                - type: object
-                  properties:
-                    revisionTitle:
-                      type: string
-                      description: >-
-                        Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts.
-                    revisionComment:
-                      type: string
-                      description: >-
-                        Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
-                    environment:
-                      type: string
-                      description: The environment ID
-                    override:
-                      anyOf:
-                        - type: object
-                          properties:
-                            uploadVersion:
-                              anyOf:
-                                - type: integer
-                                  exclusiveMinimum: 0
-                                - type: 'null'
-                          required:
-                            - uploadVersion
-                          additionalProperties: false
-                        - type: 'null'
-                      description: >-
-                        The upload this environment uses (`uploadVersion: null` for no IDs), or null to use the group's default upload again
-                  required:
-                    - environment
-                    - override
-                  additionalProperties: false
+              type: object
+              properties:
+                revisionTitle:
+                  type: string
+                  description: Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts.
+                revisionComment:
+                  type: string
+                  description: Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
+                currentUploadVersion:
+                  type: integer
+                  exclusiveMinimum: 0
+                  description: The version of the upload the group uses in environments without an override. Set this, or `environment` and `override`.
+                environment:
+                  type: string
+                  description: The environment ID. Pair with `override`.
+                override:
+                  anyOf:
+                    - type: object
+                      properties:
+                        uploadVersion:
+                          anyOf:
+                            - type: integer
+                              exclusiveMinimum: 0
+                            - type: 'null'
+                      required:
+                        - uploadVersion
+                      additionalProperties: false
+                    - type: 'null'
+                  description: "The upload this environment uses (`uploadVersion: null` for no IDs), or null to use the group's default upload again"
+              additionalProperties: false
       responses:
         '200':
           description: Resource updated

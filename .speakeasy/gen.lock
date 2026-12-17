@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 4c8e0331-b838-4af2-bf59-101dac30ada4
 management:
-  docChecksum: 0bc57aa0b5b41959a9147a647e83304e
+  docChecksum: 3946dd17218af2c8354b8b1eed2e5ddd
   docVersion: 5.2.0
   speakeasyVersion: 1.794.0
   generationVersion: 2.930.0
-  releaseVersion: 5.0.1
-  configChecksum: b003ec9e8f1364e9cb8e9e931d80d3de
+  releaseVersion: 5.1.0
+  configChecksum: f234fe96f20756380df1ea8d32eb8509
   repoURL: https://github.com/growthbook/cli.git
   installationURL: https://github.com/growthbook/cli
 persistentEdits:
-  generation_id: 89c39510-9bd2-4622-863a-dbd62c705d48
-  pristine_commit_hash: d44bdb26ac080a5568bb95a823160652c5b25270
-  pristine_tree_hash: b6ef760fb4e43ca9d15beacd15747fe4db9a16e7
+  generation_id: 3bd4b0a2-5d4e-44a6-9429-fa9ae7bddc6d
+  pristine_commit_hash: 64446f3facfcf336ee11e447973b6aef038b5dcd
+  pristine_tree_hash: f91bd8abf6c655a629f955ffc3c0f1e7dd382293
 features:
   cli:
     additionalProperties: 0.0.1
@@ -789,38 +789,38 @@ trackedFiles:
     id: 21b0a9ce542e
     last_write_checksum: sha1:3fa035135f0a668a798f2702090d9fe3e7102dbb
     pristine_git_object: ab0ccb1d6308e5112fcff897077637700aba83da
-  internal/cli/dimensions/getdatasourcedimensionsettings.go:
-    id: 9e46d75fa9b2
-    last_write_checksum: sha1:525850c314c9cf2963d4432ce7e0da19502cb364
-    pristine_git_object: dc1731ea3546448bac496591898c8b13162048b9
   internal/cli/dimensions/getdimension.go:
     id: 7445f55f38c8
     last_write_checksum: sha1:844c81e5bf3d81c89f64e8c9c487c55be3238b9b
     pristine_git_object: cbe1b2382dbd46b4ba3f070d554361c789867082
-  internal/cli/dimensions/gettopvaluesrun.go:
-    id: a28de8f1724d
-    last_write_checksum: sha1:6fe2974ac747644ebd3f19ea49e1435223235eeb
-    pristine_git_object: c91fae781f66b397d5966479a1e7479f916ec91c
+  internal/cli/dimensions/getsettings.go:
+    id: 9271a5b66a50
+    last_write_checksum: sha1:2171b3264a7a67041f20d722d6d47a6e5cb1e9c8
+    pristine_git_object: 3deb5959c9a69f4644529c216d591b805a56e0b4
+  internal/cli/dimensions/gettopvaluesrefresh.go:
+    id: aac475ef611b
+    last_write_checksum: sha1:296003690acefff102085b01efcfdb5a8d00871f
+    pristine_git_object: b25058dd6708c9001421142152b009c486027e5c
   internal/cli/dimensions/listdimensions.go:
     id: 92f2f874ff28
     last_write_checksum: sha1:92619d3342a3cd2f1aaf12ae61f2f366a0f6191b
     pristine_git_object: ef911edf3e0ea5b06f3a151df5cb5b163fd7d3cc
-  internal/cli/dimensions/postdatasourcedimensionsettings.go:
-    id: 9a79273af566
-    last_write_checksum: sha1:8154154bee350dc478fb71087184ccafbb19ee5f
-    pristine_git_object: c409e28c8cf9fa50d5ac27d62b5686cf7fee6361
-  internal/cli/dimensions/posttopvaluesrefresh.go:
-    id: 65c62aba84e7
-    last_write_checksum: sha1:da6a800aa244f9cb82d42680565c496c80103feb
-    pristine_git_object: 9484773bb5c5aadb7b9e0a48113e11b0ef0e8cc1
+  internal/cli/dimensions/refreshtopvalues.go:
+    id: 1762919460d9
+    last_write_checksum: sha1:a4fa004bb83edfe96df2ffb69c0d5ea66165a244
+    pristine_git_object: b377c3b14c45b22136e796a4c6dbc1cb9d5f129a
   internal/cli/dimensions/root.go:
     id: 1466f682ff4e
-    last_write_checksum: sha1:81c693990b85534697945db13efb1c3d93294800
-    pristine_git_object: 06f5b2cc96a937f1b0483e2119c0ffbc2f2c960e
+    last_write_checksum: sha1:effd8b5ad7019a98232e482ad79cfabfeba58d7e
+    pristine_git_object: 6d2913c4214ca5c24be01f8584f5586f2fef8e65
   internal/cli/dimensions/updatedimension.go:
     id: 56d0517c8928
     last_write_checksum: sha1:f575b160da17201cdd339babcd2d214519e18135
     pristine_git_object: 2742e3ec4e4c31e06b1896fbe3587337071df5a0
+  internal/cli/dimensions/updatesettings.go:
+    id: c793d0141952
+    last_write_checksum: sha1:121e593ed12e954d5ee66be08ed592fb1fce20e1
+    pristine_git_object: 561f3e6869c0bb59334ca92e8e4d3a4a1f5601a7
   internal/cli/environments/create.go:
     id: 0d365ce59d5c
     last_write_checksum: sha1:8e05478bbdae46b3becc939594a0e76c2b278633
@@ -2011,8 +2011,8 @@ trackedFiles:
     pristine_git_object: 7363ee7f0b455b3446514cc7a6d02399f638d1e4
   internal/cli/savedgrouprevisions/setuploadversion.go:
     id: 8146ff246b87
-    last_write_checksum: sha1:b6aa2614c368409e2ffcbba53c42121fa82b847f
-    pristine_git_object: 5a39f71d443cc206fd94c5f192e30c6133803016
+    last_write_checksum: sha1:04db544cc0da5f7fad84890c725c40cf09b19e52
+    pristine_git_object: 42519f45198e0f52feb5a178b5fcb90e2f27d4d4
   internal/cli/savedgrouprevisions/setvalues.go:
     id: 1e5b1fcbd26d
     last_write_checksum: sha1:fa19fd87c96c8d565c52e52b82686455f2fbb2f9
@@ -2311,8 +2311,8 @@ trackedFiles:
     pristine_git_object: 59c3025103d54c2122f7ec06ed7ff87e5399be61
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:8f326a9b110bd46d5c5df658b31f2ac49d14b043
-    pristine_git_object: 55384a21381f42a6ce74b422ee153985f4b582fd
+    last_write_checksum: sha1:f0af8bef3ea7ba93680d64bc3a55502db3425a69
+    pristine_git_object: 83be51e4e82a7eededa4d80c74548ddb890045df
   internal/cli/visualchangesets/addvisualchange.go:
     id: fdbcb9d69b23
     last_write_checksum: sha1:e443b9c3364fe6a4135e4779d861d7d17eeaa162
@@ -2503,8 +2503,8 @@ trackedFiles:
     pristine_git_object: 0ea97b43c2efcbeedf404548d831c177e6447358
   internal/sdk/dimensions.go:
     id: d689563c7ed0
-    last_write_checksum: sha1:3dc80909f665b8a14dd1bc04c8d27f2d4a0179e3
-    pristine_git_object: c6de8f39316e56a37e4e7fe9a1f0147103223310
+    last_write_checksum: sha1:87e981f354cc45838303b33031d80eb0e1325439
+    pristine_git_object: 4cdfb21f440d27f5eba4358cf433386ba5588480
   internal/sdk/environments.go:
     id: ed21197f3403
     last_write_checksum: sha1:f14ddc3ceb030b2a351de7c6377a9b90813d4b13
@@ -4583,8 +4583,8 @@ trackedFiles:
     pristine_git_object: e1afa1aa1afb3320a2ed9066cd541e7fa46a9bff
   internal/sdk/models/operations/postdatasourcedimensionsettings.go:
     id: f258b0077948
-    last_write_checksum: sha1:f35b0135271b32636d3bc3ea6acdc8d52b97a1e5
-    pristine_git_object: 07f080178d87fc12cd9b299aa6934d6c7e7a61fa
+    last_write_checksum: sha1:d86625b7d38e3c3ec9080242d9a1c0092bd2ad10
+    pristine_git_object: 1fd60dea0c66744c37bfb24184b01665d516f11a
   internal/sdk/models/operations/postdatasourceexploration.go:
     id: 6c879d0cf2c3
     last_write_checksum: sha1:ad75cd864d703a5c2a09cbf869f3090de63169fa
@@ -5151,8 +5151,8 @@ trackedFiles:
     pristine_git_object: dea28f3016451034ca2bbd29828100a57b94a7ef
   internal/sdk/models/operations/putsavedgrouprevisionuploadversion.go:
     id: a7e52b64b69e
-    last_write_checksum: sha1:40f6a64b2b72349170dea79d6118b95ddf3f246a
-    pristine_git_object: de52148f38fdefa08d0cf587a9e05a3ba3b94500
+    last_write_checksum: sha1:993a3697013e43fc86a7ccd3a640447069f70168
+    pristine_git_object: b9d43da378a350f9310ae133b0214cef38a64967
   internal/sdk/models/operations/putsavedgrouprevisionvalues.go:
     id: 7d999b9177e5
     last_write_checksum: sha1:7527e5a85f048a5b605fc33f91cb3b5f1e1aa333
@@ -5743,8 +5743,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:e80dc7a7f4afdf533b8934bf6d1f2c47bfc74390
-    pristine_git_object: 8bc0c2f079b2e61aaa2c04b5e6167fe682a39687
+    last_write_checksum: sha1:b4d2e18a4b0c1bc361d31f466e5df22ca52afefe
+    pristine_git_object: 4edccbd32a4ad44eb22edc1c197aa30346ce07f1
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:f9df93912e2b5d20eaffddbdb2708ce76ec06445
@@ -10394,7 +10394,7 @@ examples:
           savedGroupId: "<id>"
           version: "<value>"
       requestBody:
-        application/json: {"currentUploadVersion": 830251}
+        application/json: {}
       responses:
         "200":
           application/json: {"revision": {"id": "<id>", "status": "draft", "authorId": "<id>", "reviews": [{"id": "<id>", "userId": "<id>", "decision": "request-changes", "dateCreated": "2024-01-11T10:43:51.989Z"}], "activityLog": [{"id": "<id>", "userId": "<id>", "action": "commented", "dateCreated": "2026-02-26T17:30:05.441Z"}], "dateCreated": "2025-02-14T12:45:43.020Z", "dateUpdated": "2025-10-23T15:01:53.824Z", "baseSavedGroup": {"id": "<id>", "type": "list", "dateCreated": "2026-06-24T11:23:21.152Z", "dateUpdated": "2025-09-21T23:14:51.679Z", "name": "<value>"}, "proposedSavedGroup": {"id": "<id>", "type": "condition", "dateCreated": "2025-10-23T01:03:51.381Z", "dateUpdated": "2024-08-22T01:38:33.957Z", "name": "<value>"}, "proposedChanges": [{"op": "replace", "path": "/sys", "value": "<value>"}]}}
@@ -11139,4 +11139,3 @@ examples:
         "200":
           application/json: {"topValuesRun": {"runId": "<id>", "assignmentQueryId": "<id>", "status": "running", "error": "<value>", "applyWhenFinished": true, "columns": [{"column": "<value>", "topValues": [{"value": "<value>", "share": 6322.55}]}]}}
 examplesVersion: 1.0.2
-releaseNotes: "## Cli SDK Changes:\n* `Growthbook.SavedGroupRevisions.SetUploadVersion()`: \n  *  `request.Request.Body` **Changed** (Breaking ⚠️)\n  *  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.AnalyticsExplorations.Get()`:  `response.Exploration` **Changed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.RunMetric()`: \n  *  `request.Request.Body` **Changed** (Breaking ⚠️)\n  *  `response.Exploration` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ListForExperiment()`:  `response.Dashboards[].Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.PublishDraft()`:  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.RemoveDraftBlock()`:  `response.Draft.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ReplaceDraftBlock()`: \n  *  `request.Request.Body` **Changed** (Breaking ⚠️)\n  *  `response.Block` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.AddDraftBlock()`: \n  *  `request.Request.Body` **Changed** (Breaking ⚠️)\n  *  `response.Block` **Changed** (Breaking ⚠️)\n* `Growthbook.Experiments.Results()`:  `response` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.UpdateDraft()`:  `response.Draft.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.GetDraft()`:  `response.Draft.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.Create()`: \n  *  `request.Request.Blocks[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ListDashboards()`:  `response.Dashboards[].Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.CreateV1()`: \n  *  `request.Request.Blocks[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.UpdateDashboard()`: \n  *  `request.Request.Body.Blocks[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.GetDashboard()`:  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.SavedGroups.ListUploads()`:  `response.Uploads[]` **Changed**\n* `Growthbook.FactTables.CreateVirtualColumn()`:  `response.FactTableColumn.DisableTopValues` **Added**\n* `Growthbook.SavedGroups.Create()`:  `response.SavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroups.GetSavedGroup()`:  `response.SavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroups.UpdateSavedGroup()`: \n  *  `request.Request.Body.EnvironmentOverrides` **Added**\n  *  `response.SavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroups.ArchiveSavedGroup()`:  `response.SavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroups.UnarchiveSavedGroup()`:  `response.SavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.Dimensions.GetDataSourceDimensionSettings()`: **Added**\n* `Growthbook.SavedGroups.CreateUpload()`:  `response.Upload` **Changed**\n* `Growthbook.SavedGroups.LoadUpload()`: \n  *  `request.Request.Body.Environment` **Added**\n  *  `response.Upload` **Changed**\n* `Growthbook.SavedGroups.GetUpload()`:  `response.Upload` **Changed**\n* `Growthbook.SavedGroupRevisions.ListSavedGroupRevisions()`:  `response.Revisions[].BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.ListForSavedGroup()`:  `response.Revisions[].BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.Create()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.Latest()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.GetSavedGroupRevision()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.SetMetadata()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.SetCondition()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.SetValues()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.Attributes.ListAttributes()`: \n  *  `request.Request.IncludeArchived` **Added**\n* `Growthbook.SavedGroupRevisions.Archive()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.AddItems()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.RemoveItems()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.RequestReview()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.SubmitReview()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.RecallReview()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.Reopen()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.SchedulePublish()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.UndoReview()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.Rebase()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.Publish()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.Discard()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.SavedGroupRevisions.Revert()`:  `response.Revision.BaseSavedGroup.EnvironmentOverrides` **Added**\n* `Growthbook.FactTables.ListFactTables()`:  `response.FactTables[].Columns[].DisableTopValues` **Added**\n* `Growthbook.FactTables.Create()`: \n  *  `request.Request.Columns[].DisableTopValues` **Added**\n  *  `response.FactTable.Columns[].DisableTopValues` **Added**\n* `Growthbook.FactTables.GetFactTable()`:  `response.FactTable.Columns[].DisableTopValues` **Added**\n* `Growthbook.FactTables.UpdateFactTable()`: \n  *  `request.Request.Body.Columns[].DisableTopValues` **Added**\n  *  `response.FactTable.Columns[].DisableTopValues` **Added**\n* `Growthbook.SavedGroups.ListSavedGroups()`:  `response.SavedGroups[].EnvironmentOverrides` **Added**\n* `Growthbook.FactTables.UpdateVirtualColumn()`:  `response.FactTableColumn.DisableTopValues` **Added**\n* `Growthbook.FactTables.BulkImport()`: \n  *  `request.Request.FactTables[].Data.Columns[].DisableTopValues` **Added**\n* `Growthbook.RampSchedules.Create()`: \n  *  `request.Request.IgnoreWarnings` **Added**\n* `Growthbook.VisualChangesets.GetVisualChangeset()`:  `response.Experiment.union(standard).OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.ModifyTemporaryRollout()`:  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.SetSchedule()`:  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.Stop()`:  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.Start()`:  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.Unarchive()`:  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.Archive()`:  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.UpdateExperiment()`: \n  *  `request.Request.Body.OverridePrecomputedUnitDimensions` **Added**\n  *  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.GetExperiment()`:  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.Create()`: \n  *  `request.Request.OverridePrecomputedUnitDimensions` **Added**\n  *  `response.Experiment.OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Experiments.ListExperiments()`:  `response.Experiments[].OverridePrecomputedUnitDimensions` **Added**\n* `Growthbook.Dimensions.GetTopValuesRun()`: **Added**\n* `Growthbook.Dimensions.PostTopValuesRefresh()`: **Added**\n* `Growthbook.AnalyticsExplorations.RunFactTable()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Added**\n  *  `response.Exploration` **Changed**\n* `Growthbook.AnalyticsExplorations.RunDataSource()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Added**\n  *  `response.Exploration` **Changed**\n* `Growthbook.AnalyticsExplorations.RunSql()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Added**\n  *  `response.Exploration` **Changed**\n* `Growthbook.AnalyticsExplorations.RunFunnel()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Added**\n  *  `response.Exploration` **Changed**\n* `Growthbook.AnalyticsExplorations.RunJourney()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Added**\n  *  `response.Exploration` **Changed**\n* `Growthbook.Dimensions.PostDataSourceDimensionSettings()`: **Added**\n* `Growthbook.RampScheduleTemplates.GetRampScheduleTemplate()`:  `response.RampScheduleTemplate.MonitoringConfig.IdentifierFromHashAttribute` **Added**\n* `Growthbook.RampScheduleTemplates.UpdateRampScheduleTemplate()`: \n  *  `request.Request.Body.MonitoringConfig.IdentifierFromHashAttribute` **Added**\n  *  `response.RampScheduleTemplate.MonitoringConfig.IdentifierFromHashAttribute` **Added**\n* `Growthbook.RampScheduleTemplates.CreateRampScheduleTemplate()`: \n  *  `request.Request.MonitoringConfig.IdentifierFromHashAttribute` **Added**\n  *  `response.RampScheduleTemplate.MonitoringConfig.IdentifierFromHashAttribute` **Added**\n* `Growthbook.RampScheduleTemplates.ListRampScheduleTemplates()`:  `response.RampScheduleTemplates[].MonitoringConfig.IdentifierFromHashAttribute` **Added**\n* `Growthbook.Holdouts.GetHoldout()`:  `response.Holdout` **Changed**\n* `Growthbook.Holdouts.UpdateHoldout()`:  `response.Holdout` **Changed**\n* `Growthbook.Holdouts.CreateHoldout()`:  `response.Holdout` **Changed**\n* `Growthbook.Holdouts.ListHoldouts()`:  `response.Holdouts[]` **Changed**\n* `Growthbook.Holdouts.StartHoldout()`:  `response.Holdout` **Changed**\n* `Growthbook.Holdouts.StartAnalysis()`:  `response.Holdout` **Changed**\n* `Growthbook.Holdouts.StopHoldout()`:  `response.Holdout` **Changed**\n* `Growthbook.AutoRuns.CreateAutoRun()`: \n  *  `request.Request.Source.Enum(optimizelyImport)` **Added**\n  *  `response.AutoRun.Source.Enum(optimizelyImport)` **Added**\n* `Growthbook.AutoRuns.ListAutoRuns()`:  `response.AutoRuns[].Source.Enum(optimizelyImport)` **Added**\n* `Growthbook.AutoRuns.GetAutoRun()`:  `response.AutoRun.Source.Enum(optimizelyImport)` **Added**\n* `Growthbook.AutoRuns.UpdateAutoRun()`:  `response.AutoRun.Source.Enum(optimizelyImport)` **Added**\n* `Growthbook.AutoRuns.AppendArtifact()`:  `response.Source.Enum(optimizelyImport)` **Added**\n"
