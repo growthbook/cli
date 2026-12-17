@@ -20,8 +20,8 @@ growthbook saved-group-revisions set-upload-version [flags]
 
 ```
       --body string                              Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -c, --current-upload-version environment       The version of the upload the group uses in environments without an override. Set this, or environment and `override`.
-  -e, --environment override                     The environment ID. Pair with override.
+  -c, --current-upload-version int               The version of the upload the group uses in environments without an override. Set this, or environment and override.
+  -e, --environment string                       The environment ID. Pair with override.
   -h, --help                                     help for set-upload-version
       --override uploadVersion: null             The upload this environment uses (uploadVersion: null for no IDs), or null to use the group's default upload again
       --revision-comment version                 Markdown. What changed and why, for reviewers. Only used when version is "new"; ignored for existing drafts.

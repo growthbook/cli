@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 4c8e0331-b838-4af2-bf59-101dac30ada4
 management:
-  docChecksum: 3946dd17218af2c8354b8b1eed2e5ddd
+  docChecksum: 863f1b5b4ebd10c3ea921869741ebc06
   docVersion: 5.2.0
   speakeasyVersion: 1.794.0
   generationVersion: 2.930.0
@@ -10,9 +10,9 @@ management:
   repoURL: https://github.com/growthbook/cli.git
   installationURL: https://github.com/growthbook/cli
 persistentEdits:
-  generation_id: 3bd4b0a2-5d4e-44a6-9429-fa9ae7bddc6d
-  pristine_commit_hash: 64446f3facfcf336ee11e447973b6aef038b5dcd
-  pristine_tree_hash: f91bd8abf6c655a629f955ffc3c0f1e7dd382293
+  generation_id: e8b6f5d9-35c7-4e3a-88eb-f40df30febaa
+  pristine_commit_hash: 1e59e446c086abcb665a1fad37c04a7d8a8d4b5f
+  pristine_tree_hash: 55270f4bb5903ac5e7b508b8c20b794080818ff5
 features:
   cli:
     additionalProperties: 0.0.1
@@ -2011,8 +2011,8 @@ trackedFiles:
     pristine_git_object: 7363ee7f0b455b3446514cc7a6d02399f638d1e4
   internal/cli/savedgrouprevisions/setuploadversion.go:
     id: 8146ff246b87
-    last_write_checksum: sha1:04db544cc0da5f7fad84890c725c40cf09b19e52
-    pristine_git_object: 42519f45198e0f52feb5a178b5fcb90e2f27d4d4
+    last_write_checksum: sha1:33c911eeff48b2a2e8a4f0095c454b0d30376c34
+    pristine_git_object: 3600c8687ec52d4a0e9b2bf2062c867aab539a39
   internal/cli/savedgrouprevisions/setvalues.go:
     id: 1e5b1fcbd26d
     last_write_checksum: sha1:fa19fd87c96c8d565c52e52b82686455f2fbb2f9
@@ -5151,8 +5151,8 @@ trackedFiles:
     pristine_git_object: dea28f3016451034ca2bbd29828100a57b94a7ef
   internal/sdk/models/operations/putsavedgrouprevisionuploadversion.go:
     id: a7e52b64b69e
-    last_write_checksum: sha1:993a3697013e43fc86a7ccd3a640447069f70168
-    pristine_git_object: b9d43da378a350f9310ae133b0214cef38a64967
+    last_write_checksum: sha1:471937b49b897289c655e3b90f14538d04336aaf
+    pristine_git_object: ab8be663840a760afd98bad0adaedba9bc5fa498
   internal/sdk/models/operations/putsavedgrouprevisionvalues.go:
     id: 7d999b9177e5
     last_write_checksum: sha1:7527e5a85f048a5b605fc33f91cb3b5f1e1aa333
@@ -5743,8 +5743,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:b4d2e18a4b0c1bc361d31f466e5df22ca52afefe
-    pristine_git_object: 4edccbd32a4ad44eb22edc1c197aa30346ce07f1
+    last_write_checksum: sha1:a3bae298747af103be5bd58289615dfd8414b3ce
+    pristine_git_object: 1df2e840c779341814337dce5eeec15609ba3973
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:f9df93912e2b5d20eaffddbdb2708ce76ec06445

@@ -24,9 +24,9 @@ type PutSavedGroupRevisionUploadVersionRequestBody struct {
 	RevisionTitle *string `json:"revisionTitle,omitzero"`
 	// Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
 	RevisionComment *string `json:"revisionComment,omitzero"`
-	// The version of the upload the group uses in environments without an override. Set this, or `environment` and `override`.
+	// The version of the upload the group uses in environments without an override. Set this, or environment and override.
 	CurrentUploadVersion *int64 `json:"currentUploadVersion,omitzero"`
-	// The environment ID. Pair with `override`.
+	// The environment ID. Pair with override.
 	Environment *string `json:"environment,omitzero"`
 	// The upload this environment uses (`uploadVersion: null` for no IDs), or null to use the group's default upload again
 	Override optionalnullable.OptionalNullable[Override] `json:"override,omitzero"`

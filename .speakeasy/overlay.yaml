@@ -1281,10 +1281,10 @@ actions:
           currentUploadVersion:
             type: integer
             exclusiveMinimum: 0
-            description: The version of the upload the group uses in environments without an override. Set this, or `environment` and `override`.
+            description: The version of the upload the group uses in environments without an override. Set this, or environment and override.
           environment:
             type: string
-            description: The environment ID. Pair with `override`.
+            description: The environment ID. Pair with override.
           override:
             anyOf:
               - type: object
