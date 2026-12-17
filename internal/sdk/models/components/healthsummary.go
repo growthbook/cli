@@ -154,8 +154,8 @@ func (h *HealthSummaryMultipleExposures) GetStatus() TrafficMultipleExposuresSta
 	return h.Status
 }
 
-// Traffic health from the latest snapshot. Absent when no snapshot has been taken yet.
-type Traffic struct {
+// HealthSummaryTraffic - Traffic health from the latest snapshot. Absent when no snapshot has been taken yet.
+type HealthSummaryTraffic struct {
 	// Total unique users across all variations.
 	TotalUsers float64 `json:"totalUsers"`
 	// Per-variation user counts. Index 0 = baseline arm (users continuing to see the existing behavior — either the configured control value on a v1 safe rollout, or users passed through to subsequent rules / feature default on a v2 monitored ramp). Index 1 = treatment arm (users exposed to the new rollout value).
@@ -164,43 +164,43 @@ type Traffic struct {
 	MultipleExposures *HealthSummaryMultipleExposures `json:"multipleExposures,omitzero"`
 }
 
-func (t Traffic) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(t, "", false)
+func (h HealthSummaryTraffic) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
 }
 
-func (t *Traffic) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+func (h *HealthSummaryTraffic) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (t *Traffic) GetTotalUsers() float64 {
-	if t == nil {
+func (h *HealthSummaryTraffic) GetTotalUsers() float64 {
+	if h == nil {
 		return 0.0
 	}
-	return t.TotalUsers
+	return h.TotalUsers
 }
 
-func (t *Traffic) GetVariationUnits() []float64 {
-	if t == nil {
+func (h *HealthSummaryTraffic) GetVariationUnits() []float64 {
+	if h == nil {
 		return []float64{}
 	}
-	return t.VariationUnits
+	return h.VariationUnits
 }
 
-func (t *Traffic) GetSrm() *HealthSummarySrm {
-	if t == nil {
+func (h *HealthSummaryTraffic) GetSrm() *HealthSummarySrm {
+	if h == nil {
 		return nil
 	}
-	return t.Srm
+	return h.Srm
 }
 
-func (t *Traffic) GetMultipleExposures() *HealthSummaryMultipleExposures {
-	if t == nil {
+func (h *HealthSummaryTraffic) GetMultipleExposures() *HealthSummaryMultipleExposures {
+	if h == nil {
 		return nil
 	}
-	return t.MultipleExposures
+	return h.MultipleExposures
 }
 
 // MetricsStatus - `failing` = statistically significant regression; `within-bounds` = no significant harm detected; `not-enough-data` = insufficient data to evaluate.
@@ -338,7 +338,7 @@ type HealthSummary struct {
 	// ISO timestamp of the most recent successful analysis snapshot.
 	SnapshotAt *string `json:"snapshotAt,omitzero"`
 	// Traffic health from the latest snapshot. Absent when no snapshot has been taken yet.
-	Traffic *Traffic `json:"traffic,omitzero"`
+	Traffic *HealthSummaryTraffic `json:"traffic,omitzero"`
 	// Per-metric health keyed by metric ID. Only includes metrics configured as guardrails or signals on this schedule.
 	Metrics map[string]HealthSummaryMetrics `json:"metrics"`
 }
@@ -389,7 +389,7 @@ func (h *HealthSummary) GetSnapshotAt() *string {
 	return h.SnapshotAt
 }
 
-func (h *HealthSummary) GetTraffic() *Traffic {
+func (h *HealthSummary) GetTraffic() *HealthSummaryTraffic {
 	if h == nil {
 		return nil
 	}

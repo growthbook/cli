@@ -10,6 +10,8 @@ import (
 type ListAttributesRequest struct {
 	// Filter to attributes available in this project — includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project.
 	ProjectID *string `queryParam:"style=form,explode=true,name=projectId"`
+	// Whether to include archived attributes. Defaults to `false`.
+	IncludeArchived *bool `queryParam:"style=form,explode=true,name=includeArchived"`
 }
 
 func (l *ListAttributesRequest) GetProjectID() *string {
@@ -17,6 +19,13 @@ func (l *ListAttributesRequest) GetProjectID() *string {
 		return nil
 	}
 	return l.ProjectID
+}
+
+func (l *ListAttributesRequest) GetIncludeArchived() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.IncludeArchived
 }
 
 // ListAttributesResponseBody - Successful response

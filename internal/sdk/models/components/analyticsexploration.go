@@ -38,6 +38,8 @@ type RowValue struct {
 	MetricID    string   `json:"metricId"`
 	Numerator   *float64 `json:"numerator"`
 	Denominator *float64 `json:"denominator"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.
+	PopulationNumerator optionalnullable.OptionalNullable[float64] `json:"populationNumerator,omitzero"`
 }
 
 func (r *RowValue) GetMetricID() string {
@@ -59,6 +61,13 @@ func (r *RowValue) GetDenominator() *float64 {
 		return nil
 	}
 	return r.Denominator
+}
+
+func (r *RowValue) GetPopulationNumerator() optionalnullable.OptionalNullable[float64] {
+	if r == nil {
+		return nil
+	}
+	return r.PopulationNumerator
 }
 
 type RowStep struct {
@@ -406,10 +415,60 @@ func (r *Row) GetJourneyCommitted() *JourneyCommitted {
 	return nil
 }
 
+// PopulationPhase - **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+type PopulationPhase struct {
+	Index     int64     `json:"index"`
+	Name      string    `json:"name"`
+	StartDate time.Time `json:"startDate"`
+	// Null while the phase is still running
+	EndDate *time.Time `json:"endDate"`
+}
+
+func (p PopulationPhase) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PopulationPhase) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PopulationPhase) GetIndex() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Index
+}
+
+func (p *PopulationPhase) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PopulationPhase) GetStartDate() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.StartDate
+}
+
+func (p *PopulationPhase) GetEndDate() *time.Time {
+	if p == nil {
+		return nil
+	}
+	return p.EndDate
+}
+
 type AnalyticsExplorationResult struct {
 	Rows      []Row            `json:"rows"`
 	RawRows   []map[string]any `json:"rawRows,omitzero"`
 	Truncated *bool            `json:"truncated,omitzero"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+	PopulationPhase *PopulationPhase `json:"populationPhase,omitzero"`
 }
 
 func (a AnalyticsExplorationResult) MarshalJSON() ([]byte, error) {
@@ -442,6 +501,13 @@ func (a *AnalyticsExplorationResult) GetTruncated() *bool {
 		return nil
 	}
 	return a.Truncated
+}
+
+func (a *AnalyticsExplorationResult) GetPopulationPhase() *PopulationPhase {
+	if a == nil {
+		return nil
+	}
+	return a.PopulationPhase
 }
 
 type AnalyticsExplorationDimensionOperator6 string
@@ -1058,6 +1124,29 @@ func (e *AnalyticsExplorationShowAs6) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle6 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle6 string
+
+const (
+	AnalyticsExplorationBigNumberStyle6Cards AnalyticsExplorationBigNumberStyle6 = "cards"
+	AnalyticsExplorationBigNumberStyle6Tiles AnalyticsExplorationBigNumberStyle6 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle6) ToPointer() *AnalyticsExplorationBigNumberStyle6 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle6) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings6 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -1065,6 +1154,8 @@ type AnalyticsExplorationChartSettings6 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle6 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings6) MarshalJSON() ([]byte, error) {
@@ -1104,6 +1195,13 @@ func (a *AnalyticsExplorationChartSettings6) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings6) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle6 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings6
@@ -2087,6 +2185,29 @@ func (e *AnalyticsExplorationShowAs5) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle5 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle5 string
+
+const (
+	AnalyticsExplorationBigNumberStyle5Cards AnalyticsExplorationBigNumberStyle5 = "cards"
+	AnalyticsExplorationBigNumberStyle5Tiles AnalyticsExplorationBigNumberStyle5 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle5) ToPointer() *AnalyticsExplorationBigNumberStyle5 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle5) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings5 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2094,6 +2215,8 @@ type AnalyticsExplorationChartSettings5 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle5 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings5) MarshalJSON() ([]byte, error) {
@@ -2133,6 +2256,13 @@ func (a *AnalyticsExplorationChartSettings5) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings5) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle5 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings5
@@ -3094,6 +3224,29 @@ func (e *AnalyticsExplorationShowAs4) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle4 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle4 string
+
+const (
+	AnalyticsExplorationBigNumberStyle4Cards AnalyticsExplorationBigNumberStyle4 = "cards"
+	AnalyticsExplorationBigNumberStyle4Tiles AnalyticsExplorationBigNumberStyle4 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle4) ToPointer() *AnalyticsExplorationBigNumberStyle4 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle4) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings4 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -3101,6 +3254,8 @@ type AnalyticsExplorationChartSettings4 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle4 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings4) MarshalJSON() ([]byte, error) {
@@ -3140,6 +3295,13 @@ func (a *AnalyticsExplorationChartSettings4) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings4) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle4 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings4
@@ -4087,6 +4249,29 @@ func (e *AnalyticsExplorationShowAs3) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle3 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle3 string
+
+const (
+	AnalyticsExplorationBigNumberStyle3Cards AnalyticsExplorationBigNumberStyle3 = "cards"
+	AnalyticsExplorationBigNumberStyle3Tiles AnalyticsExplorationBigNumberStyle3 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle3) ToPointer() *AnalyticsExplorationBigNumberStyle3 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle3) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings3 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -4094,6 +4279,8 @@ type AnalyticsExplorationChartSettings3 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle3 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings3) MarshalJSON() ([]byte, error) {
@@ -4133,6 +4320,13 @@ func (a *AnalyticsExplorationChartSettings3) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings3) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle3 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings3
@@ -5080,6 +5274,29 @@ func (e *AnalyticsExplorationShowAs2) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle2 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle2 string
+
+const (
+	AnalyticsExplorationBigNumberStyle2Cards AnalyticsExplorationBigNumberStyle2 = "cards"
+	AnalyticsExplorationBigNumberStyle2Tiles AnalyticsExplorationBigNumberStyle2 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle2) ToPointer() *AnalyticsExplorationBigNumberStyle2 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle2) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings2 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -5087,6 +5304,8 @@ type AnalyticsExplorationChartSettings2 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle2 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings2) MarshalJSON() ([]byte, error) {
@@ -5126,6 +5345,13 @@ func (a *AnalyticsExplorationChartSettings2) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings2) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle2 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings2
@@ -6024,6 +6250,29 @@ func (e *AnalyticsExplorationShowAs1) IsExact() bool {
 	return false
 }
 
+// AnalyticsExplorationBigNumberStyle1 - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type AnalyticsExplorationBigNumberStyle1 string
+
+const (
+	AnalyticsExplorationBigNumberStyle1Cards AnalyticsExplorationBigNumberStyle1 = "cards"
+	AnalyticsExplorationBigNumberStyle1Tiles AnalyticsExplorationBigNumberStyle1 = "tiles"
+)
+
+func (e AnalyticsExplorationBigNumberStyle1) ToPointer() *AnalyticsExplorationBigNumberStyle1 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AnalyticsExplorationBigNumberStyle1) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type AnalyticsExplorationChartSettings1 struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -6031,6 +6280,8 @@ type AnalyticsExplorationChartSettings1 struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *AnalyticsExplorationBigNumberStyle1 `json:"bigNumberStyle,omitzero"`
 }
 
 func (a AnalyticsExplorationChartSettings1) MarshalJSON() ([]byte, error) {
@@ -6070,6 +6321,13 @@ func (a *AnalyticsExplorationChartSettings1) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return a.SeparateValueCharts
+}
+
+func (a *AnalyticsExplorationChartSettings1) GetBigNumberStyle() *AnalyticsExplorationBigNumberStyle1 {
+	if a == nil {
+		return nil
+	}
+	return a.BigNumberStyle
 }
 
 // #region class-body-analyticsexplorationchartsettings1
@@ -6155,7 +6413,7 @@ func (a *AnalyticsExplorationRowFilterMetric) GetValues() []string {
 	return a.Values
 }
 
-// AnalyticsExplorationShowAsMetric - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+// AnalyticsExplorationShowAsMetric - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type AnalyticsExplorationShowAsMetric string
 
 const (
@@ -6188,7 +6446,7 @@ type ConfigValueMetric struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *AnalyticsExplorationShowAsMetric `json:"showAs,omitzero"`
 }
 
@@ -6251,9 +6509,9 @@ func (c *ConfigValueMetric) GetShowAs() *AnalyticsExplorationShowAsMetric {
 
 type AnalyticsExplorationDatasetMetric struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_      string                 `const:"metric" json:"type"`
-	Values     []ConfigValueMetric    `json:"values"`
-	Population *ExplorationPopulation `json:"population,omitzero"`
+	type_      string                      `const:"metric" json:"type"`
+	Values     []ConfigValueMetric         `json:"values"`
+	Population *ExplorationPopulationUnion `json:"population,omitzero"`
 }
 
 func (a AnalyticsExplorationDatasetMetric) MarshalJSON() ([]byte, error) {
@@ -6278,7 +6536,7 @@ func (a *AnalyticsExplorationDatasetMetric) GetValues() []ConfigValueMetric {
 	return a.Values
 }
 
-func (a *AnalyticsExplorationDatasetMetric) GetPopulation() *ExplorationPopulation {
+func (a *AnalyticsExplorationDatasetMetric) GetPopulation() *ExplorationPopulationUnion {
 	if a == nil {
 		return nil
 	}

@@ -674,6 +674,33 @@ func (e *PostFunnelExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// PostFunnelExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostFunnelExplorationBigNumberStyleRequest string
+
+const (
+	PostFunnelExplorationBigNumberStyleRequestCards PostFunnelExplorationBigNumberStyleRequest = "cards"
+	PostFunnelExplorationBigNumberStyleRequestTiles PostFunnelExplorationBigNumberStyleRequest = "tiles"
+)
+
+func (e PostFunnelExplorationBigNumberStyleRequest) ToPointer() *PostFunnelExplorationBigNumberStyleRequest {
+	return &e
+}
+func (e *PostFunnelExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = PostFunnelExplorationBigNumberStyleRequest(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostFunnelExplorationBigNumberStyleRequest: %v", v)
+	}
+}
+
 type PostFunnelExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -681,6 +708,8 @@ type PostFunnelExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostFunnelExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostFunnelExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -709,6 +738,13 @@ func (p *PostFunnelExplorationChartSettingsRequest) GetSeparateValueCharts() *bo
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostFunnelExplorationChartSettingsRequest) GetBigNumberStyle() *PostFunnelExplorationBigNumberStyleRequest {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostFunnelExplorationStepOperatorRequest string
@@ -1145,6 +1181,8 @@ type PostFunnelExplorationValue struct {
 	MetricID    string   `json:"metricId"`
 	Numerator   *float64 `json:"numerator"`
 	Denominator *float64 `json:"denominator"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.
+	PopulationNumerator optionalnullable.OptionalNullable[float64] `json:"populationNumerator,omitzero"`
 }
 
 func (p *PostFunnelExplorationValue) GetMetricID() string {
@@ -1166,6 +1204,13 @@ func (p *PostFunnelExplorationValue) GetDenominator() *float64 {
 		return nil
 	}
 	return p.Denominator
+}
+
+func (p *PostFunnelExplorationValue) GetPopulationNumerator() optionalnullable.OptionalNullable[float64] {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationNumerator
 }
 
 type PostFunnelExplorationRowStep struct {
@@ -1513,10 +1558,60 @@ func (p *PostFunnelExplorationRow) GetJourneyCommitted() *PostFunnelExplorationJ
 	return nil
 }
 
+// PostFunnelExplorationPopulationPhase - **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+type PostFunnelExplorationPopulationPhase struct {
+	Index     int64     `json:"index"`
+	Name      string    `json:"name"`
+	StartDate time.Time `json:"startDate"`
+	// Null while the phase is still running
+	EndDate *time.Time `json:"endDate"`
+}
+
+func (p PostFunnelExplorationPopulationPhase) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PostFunnelExplorationPopulationPhase) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PostFunnelExplorationPopulationPhase) GetIndex() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Index
+}
+
+func (p *PostFunnelExplorationPopulationPhase) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PostFunnelExplorationPopulationPhase) GetStartDate() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.StartDate
+}
+
+func (p *PostFunnelExplorationPopulationPhase) GetEndDate() *time.Time {
+	if p == nil {
+		return nil
+	}
+	return p.EndDate
+}
+
 type PostFunnelExplorationResult struct {
 	Rows      []PostFunnelExplorationRow `json:"rows"`
 	RawRows   []map[string]any           `json:"rawRows,omitzero"`
 	Truncated *bool                      `json:"truncated,omitzero"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+	PopulationPhase *PostFunnelExplorationPopulationPhase `json:"populationPhase,omitzero"`
 }
 
 func (p PostFunnelExplorationResult) MarshalJSON() ([]byte, error) {
@@ -1549,6 +1644,13 @@ func (p *PostFunnelExplorationResult) GetTruncated() *bool {
 		return nil
 	}
 	return p.Truncated
+}
+
+func (p *PostFunnelExplorationResult) GetPopulationPhase() *PostFunnelExplorationPopulationPhase {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationPhase
 }
 
 type PostFunnelExplorationExplorationDimensionOperator string
@@ -2133,6 +2235,29 @@ func (e *PostFunnelExplorationShowAsResponse) IsExact() bool {
 	return false
 }
 
+// PostFunnelExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostFunnelExplorationBigNumberStyleResponse string
+
+const (
+	PostFunnelExplorationBigNumberStyleResponseCards PostFunnelExplorationBigNumberStyleResponse = "cards"
+	PostFunnelExplorationBigNumberStyleResponseTiles PostFunnelExplorationBigNumberStyleResponse = "tiles"
+)
+
+func (e PostFunnelExplorationBigNumberStyleResponse) ToPointer() *PostFunnelExplorationBigNumberStyleResponse {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PostFunnelExplorationBigNumberStyleResponse) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type PostFunnelExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2140,6 +2265,8 @@ type PostFunnelExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostFunnelExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostFunnelExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2168,6 +2295,13 @@ func (p *PostFunnelExplorationChartSettingsResponse) GetSeparateValueCharts() *b
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostFunnelExplorationChartSettingsResponse) GetBigNumberStyle() *PostFunnelExplorationBigNumberStyleResponse {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type ExplorationStepOperator string

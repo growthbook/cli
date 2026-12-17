@@ -1249,7 +1249,7 @@ func (u *UpdateExperimentStatusUpdateSchedule) GetScheduledStopPlan() *component
 }
 
 type UpdateExperimentRequestBody struct {
-	// Changing it needs an `assignmentQueryId` from the new one, and drops the metrics, segment and unit dimensions that aren't from it.
+	// Changing it needs an `assignmentQueryId` from the new one, and drops the metrics, segment and SQL Dimensions that aren't from it.
 	DatasourceID *string `json:"datasourceId,omitzero"`
 	// The assignment query, grouping its ID with the identifier type analyzed on. Mutually exclusive with the deprecated `assignmentQueryId`.
 	AssignmentQuery *UpdateExperimentAssignmentQuery `json:"assignmentQuery,omitzero"`
@@ -1342,9 +1342,11 @@ type UpdateExperimentRequestBody struct {
 	// Custom slices that apply to ALL applicable metrics in the experiment
 	CustomMetricSlices   []UpdateExperimentCustomMetricSlice                                     `json:"customMetricSlices,omitzero"`
 	StatusUpdateSchedule optionalnullable.OptionalNullable[UpdateExperimentStatusUpdateSchedule] `json:"statusUpdateSchedule,omitzero"`
-	// A list of unit dimension ids that will be calculated every update and generate timeseries data. Requires the datasource to have pipeline mode enabled.
+	// SQL Dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL Dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true.
 	PrecomputedUnitDimensionIds []string `json:"precomputedUnitDimensionIds,omitzero"`
-	// Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, and references affected by an archive. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
+	// Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used.
+	OverridePrecomputedUnitDimensions *bool `json:"overridePrecomputedUnitDimensions,omitzero"`
+	// Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, references affected by an archive, and ramp template metrics a rule's identifier can't analyze. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
 	IgnoreWarnings *bool `json:"ignoreWarnings,omitzero"`
 	// When `status` starts a draft: start past its incomplete launch checklist items, as `POST /experiments/{id}/start` does. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
 	SkipChecklist *bool `json:"skipChecklist,omitzero"`
@@ -1779,6 +1781,13 @@ func (u *UpdateExperimentRequestBody) GetPrecomputedUnitDimensionIds() []string 
 		return nil
 	}
 	return u.PrecomputedUnitDimensionIds
+}
+
+func (u *UpdateExperimentRequestBody) GetOverridePrecomputedUnitDimensions() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.OverridePrecomputedUnitDimensions
 }
 
 func (u *UpdateExperimentRequestBody) GetIgnoreWarnings() *bool {

@@ -674,6 +674,33 @@ func (e *PostJourneyExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// PostJourneyExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostJourneyExplorationBigNumberStyleRequest string
+
+const (
+	PostJourneyExplorationBigNumberStyleRequestCards PostJourneyExplorationBigNumberStyleRequest = "cards"
+	PostJourneyExplorationBigNumberStyleRequestTiles PostJourneyExplorationBigNumberStyleRequest = "tiles"
+)
+
+func (e PostJourneyExplorationBigNumberStyleRequest) ToPointer() *PostJourneyExplorationBigNumberStyleRequest {
+	return &e
+}
+func (e *PostJourneyExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = PostJourneyExplorationBigNumberStyleRequest(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostJourneyExplorationBigNumberStyleRequest: %v", v)
+	}
+}
+
 type PostJourneyExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -681,6 +708,8 @@ type PostJourneyExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostJourneyExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostJourneyExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -709,6 +738,13 @@ func (p *PostJourneyExplorationChartSettingsRequest) GetSeparateValueCharts() *b
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostJourneyExplorationChartSettingsRequest) GetBigNumberStyle() *PostJourneyExplorationBigNumberStyleRequest {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type StepGroupRequest struct {
@@ -1152,6 +1188,8 @@ type PostJourneyExplorationValue struct {
 	MetricID    string   `json:"metricId"`
 	Numerator   *float64 `json:"numerator"`
 	Denominator *float64 `json:"denominator"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.
+	PopulationNumerator optionalnullable.OptionalNullable[float64] `json:"populationNumerator,omitzero"`
 }
 
 func (p *PostJourneyExplorationValue) GetMetricID() string {
@@ -1173,6 +1211,13 @@ func (p *PostJourneyExplorationValue) GetDenominator() *float64 {
 		return nil
 	}
 	return p.Denominator
+}
+
+func (p *PostJourneyExplorationValue) GetPopulationNumerator() optionalnullable.OptionalNullable[float64] {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationNumerator
 }
 
 type PostJourneyExplorationStep struct {
@@ -1520,10 +1565,60 @@ func (p *PostJourneyExplorationRow) GetJourneyCommitted() *PostJourneyExploratio
 	return nil
 }
 
+// PostJourneyExplorationPopulationPhase - **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+type PostJourneyExplorationPopulationPhase struct {
+	Index     int64     `json:"index"`
+	Name      string    `json:"name"`
+	StartDate time.Time `json:"startDate"`
+	// Null while the phase is still running
+	EndDate *time.Time `json:"endDate"`
+}
+
+func (p PostJourneyExplorationPopulationPhase) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PostJourneyExplorationPopulationPhase) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PostJourneyExplorationPopulationPhase) GetIndex() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Index
+}
+
+func (p *PostJourneyExplorationPopulationPhase) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PostJourneyExplorationPopulationPhase) GetStartDate() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.StartDate
+}
+
+func (p *PostJourneyExplorationPopulationPhase) GetEndDate() *time.Time {
+	if p == nil {
+		return nil
+	}
+	return p.EndDate
+}
+
 type PostJourneyExplorationResult struct {
 	Rows      []PostJourneyExplorationRow `json:"rows"`
 	RawRows   []map[string]any            `json:"rawRows,omitzero"`
 	Truncated *bool                       `json:"truncated,omitzero"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+	PopulationPhase *PostJourneyExplorationPopulationPhase `json:"populationPhase,omitzero"`
 }
 
 func (p PostJourneyExplorationResult) MarshalJSON() ([]byte, error) {
@@ -1556,6 +1651,13 @@ func (p *PostJourneyExplorationResult) GetTruncated() *bool {
 		return nil
 	}
 	return p.Truncated
+}
+
+func (p *PostJourneyExplorationResult) GetPopulationPhase() *PostJourneyExplorationPopulationPhase {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationPhase
 }
 
 type PostJourneyExplorationExplorationDimensionOperator string
@@ -2140,6 +2242,29 @@ func (e *PostJourneyExplorationShowAsResponse) IsExact() bool {
 	return false
 }
 
+// PostJourneyExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostJourneyExplorationBigNumberStyleResponse string
+
+const (
+	PostJourneyExplorationBigNumberStyleResponseCards PostJourneyExplorationBigNumberStyleResponse = "cards"
+	PostJourneyExplorationBigNumberStyleResponseTiles PostJourneyExplorationBigNumberStyleResponse = "tiles"
+)
+
+func (e PostJourneyExplorationBigNumberStyleResponse) ToPointer() *PostJourneyExplorationBigNumberStyleResponse {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PostJourneyExplorationBigNumberStyleResponse) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type PostJourneyExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2147,6 +2272,8 @@ type PostJourneyExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostJourneyExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostJourneyExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2175,6 +2302,13 @@ func (p *PostJourneyExplorationChartSettingsResponse) GetSeparateValueCharts() *
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostJourneyExplorationChartSettingsResponse) GetBigNumberStyle() *PostJourneyExplorationBigNumberStyleResponse {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type StepGroupResponse struct {

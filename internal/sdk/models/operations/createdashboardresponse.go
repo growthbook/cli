@@ -11,6 +11,152 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type CreateDashboardDimensionMetricStatic struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string   `const:"static" json:"dimensionType"`
+	Column        string   `json:"column"`
+	Values        []string `json:"values"`
+}
+
+func (c CreateDashboardDimensionMetricStatic) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateDashboardDimensionMetricStatic) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateDashboardDimensionMetricStatic) GetDimensionType() string {
+	return "static"
+}
+
+func (c *CreateDashboardDimensionMetricStatic) GetColumn() string {
+	if c == nil {
+		return ""
+	}
+	return c.Column
+}
+
+func (c *CreateDashboardDimensionMetricStatic) GetValues() []string {
+	if c == nil {
+		return []string{}
+	}
+	return c.Values
+}
+
+type CreateDashboardDimensionMetricDynamic struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType string  `const:"dynamic" json:"dimensionType"`
+	Column        *string `json:"column"`
+	MaxValues     float64 `json:"maxValues"`
+}
+
+func (c CreateDashboardDimensionMetricDynamic) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateDashboardDimensionMetricDynamic) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateDashboardDimensionMetricDynamic) GetDimensionType() string {
+	return "dynamic"
+}
+
+func (c *CreateDashboardDimensionMetricDynamic) GetColumn() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Column
+}
+
+func (c *CreateDashboardDimensionMetricDynamic) GetMaxValues() float64 {
+	if c == nil {
+		return 0.0
+	}
+	return c.MaxValues
+}
+
+type CreateDashboardDateGranularityMetric string
+
+const (
+	CreateDashboardDateGranularityMetricAuto  CreateDashboardDateGranularityMetric = "auto"
+	CreateDashboardDateGranularityMetricHour  CreateDashboardDateGranularityMetric = "hour"
+	CreateDashboardDateGranularityMetricDay   CreateDashboardDateGranularityMetric = "day"
+	CreateDashboardDateGranularityMetricWeek  CreateDashboardDateGranularityMetric = "week"
+	CreateDashboardDateGranularityMetricMonth CreateDashboardDateGranularityMetric = "month"
+	CreateDashboardDateGranularityMetricYear  CreateDashboardDateGranularityMetric = "year"
+)
+
+func (e CreateDashboardDateGranularityMetric) ToPointer() *CreateDashboardDateGranularityMetric {
+	return &e
+}
+func (e *CreateDashboardDateGranularityMetric) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "hour":
+		fallthrough
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		fallthrough
+	case "year":
+		*e = CreateDashboardDateGranularityMetric(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateDashboardDateGranularityMetric: %v", v)
+	}
+}
+
+type CreateDashboardDimensionMetricDate struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	dimensionType   string                               `const:"date" json:"dimensionType"`
+	Column          *string                              `json:"column"`
+	DateGranularity CreateDashboardDateGranularityMetric `json:"dateGranularity"`
+}
+
+func (c CreateDashboardDimensionMetricDate) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateDashboardDimensionMetricDate) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateDashboardDimensionMetricDate) GetDimensionType() string {
+	return "date"
+}
+
+func (c *CreateDashboardDimensionMetricDate) GetColumn() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Column
+}
+
+func (c *CreateDashboardDimensionMetricDate) GetDateGranularity() CreateDashboardDateGranularityMetric {
+	if c == nil {
+		return CreateDashboardDateGranularityMetric("")
+	}
+	return c.DateGranularity
+}
+
 type CreateDashboardDimensionMetricUnionType string
 
 const (
@@ -356,6 +502,33 @@ func (e *CreateDashboardShowAsMetric1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// CreateDashboardBigNumberStyleMetric - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type CreateDashboardBigNumberStyleMetric string
+
+const (
+	CreateDashboardBigNumberStyleMetricCards CreateDashboardBigNumberStyleMetric = "cards"
+	CreateDashboardBigNumberStyleMetricTiles CreateDashboardBigNumberStyleMetric = "tiles"
+)
+
+func (e CreateDashboardBigNumberStyleMetric) ToPointer() *CreateDashboardBigNumberStyleMetric {
+	return &e
+}
+func (e *CreateDashboardBigNumberStyleMetric) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = CreateDashboardBigNumberStyleMetric(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateDashboardBigNumberStyleMetric: %v", v)
+	}
+}
+
 type CreateDashboardChartSettingsMetric struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -363,6 +536,8 @@ type CreateDashboardChartSettingsMetric struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *CreateDashboardBigNumberStyleMetric `json:"bigNumberStyle,omitzero"`
 }
 
 func (c CreateDashboardChartSettingsMetric) MarshalJSON() ([]byte, error) {
@@ -402,6 +577,13 @@ func (c *CreateDashboardChartSettingsMetric) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return c.SeparateValueCharts
+}
+
+func (c *CreateDashboardChartSettingsMetric) GetBigNumberStyle() *CreateDashboardBigNumberStyleMetric {
+	if c == nil {
+		return nil
+	}
+	return c.BigNumberStyle
 }
 
 type CreateDashboardRowFilterOperatorMetric string
@@ -528,7 +710,7 @@ func (c *CreateDashboardRowFilterMetric) GetValues() []string {
 	return c.Values
 }
 
-// CreateDashboardShowAsMetric2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+// CreateDashboardShowAsMetric2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type CreateDashboardShowAsMetric2 string
 
 const (
@@ -569,7 +751,7 @@ type CreateDashboardValueMetric struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *CreateDashboardShowAsMetric2 `json:"showAs,omitzero"`
 }
 
@@ -632,9 +814,9 @@ func (c *CreateDashboardValueMetric) GetShowAs() *CreateDashboardShowAsMetric2 {
 
 type CreateDashboardDatasetMetric struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_      string                            `const:"metric" json:"type"`
-	Values     []CreateDashboardValueMetric      `json:"values"`
-	Population *components.ExplorationPopulation `json:"population,omitzero"`
+	type_      string                                 `const:"metric" json:"type"`
+	Values     []CreateDashboardValueMetric           `json:"values"`
+	Population *components.ExplorationPopulationUnion `json:"population,omitzero"`
 }
 
 func (c CreateDashboardDatasetMetric) MarshalJSON() ([]byte, error) {
@@ -659,7 +841,7 @@ func (c *CreateDashboardDatasetMetric) GetValues() []CreateDashboardValueMetric 
 	return c.Values
 }
 
-func (c *CreateDashboardDatasetMetric) GetPopulation() *components.ExplorationPopulation {
+func (c *CreateDashboardDatasetMetric) GetPopulation() *components.ExplorationPopulationUnion {
 	if c == nil {
 		return nil
 	}

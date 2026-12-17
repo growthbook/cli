@@ -257,6 +257,8 @@ func (u Status) MarshalJSON() ([]byte, error) {
 type PostSavedGroupUploadLoadRequestBody struct {
 	// The data store's ID, such as `redis-us-east`, set in the loader's config. Loaders sharing a store (such as one Redis) use the same ID. Shown in the UI.
 	StoreID string `json:"storeId"`
+	// The environment ID the store serves, set in the loader's config. Omitted when the loader isn't set to an environment.
+	Environment *string `json:"environment,omitzero"`
 	// Loaders validate the file while loading it, so each store reports its own result.
 	Status Status `json:"status"`
 }
@@ -266,6 +268,13 @@ func (p *PostSavedGroupUploadLoadRequestBody) GetStoreID() string {
 		return ""
 	}
 	return p.StoreID
+}
+
+func (p *PostSavedGroupUploadLoadRequestBody) GetEnvironment() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Environment
 }
 
 func (p *PostSavedGroupUploadLoadRequestBody) GetStatus() Status {

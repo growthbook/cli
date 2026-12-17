@@ -19,8 +19,9 @@ growthbook attributes list [flags]
 ### Options
 
 ```
-  -h, --help                help for list
-  -p, --project-id string   Filter to attributes available in this project — includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project.
+  -h, --help                     help for list
+  -i, --include-archived false   Whether to include archived attributes. Defaults to false.
+  -p, --project-id string        Filter to attributes available in this project — includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project.
 ```
 
 ### Options inherited from parent commands

@@ -278,7 +278,8 @@ type CreatePopulationRequest struct {
 	Name        string  `json:"name"`
 	Description *string `json:"description,omitzero"`
 	// The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. When omitted, it defaults to the requesting member: a personal access token's owner, or the member an organization API key assumes. An organization API key acting as itself must send it, or the request fails with a 400.
-	Owner    *string  `json:"owner,omitzero"`
+	Owner *string `json:"owner,omitzero"`
+	// Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects
 	Projects []string `json:"projects,omitzero"`
 	// Id of the Data Source
 	Datasource string `json:"datasource"`

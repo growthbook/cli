@@ -39,9 +39,8 @@ func (g *GetExperimentResultsRequest) GetDimension() *string {
 // GetExperimentResultsResponseBody - Successful response
 type GetExperimentResultsResponseBody struct {
 	Experiment components.ExperimentWithEnhancedStatus `json:"experiment"`
-	// Interesting findings about these results that are worth a look, most important first. At most 10 are returned, so less important findings may be left out. An empty list means there is nothing to surface.
-	Advisories []components.Advisory         `json:"advisories,omitzero"`
-	Result     components.ExperimentResults1 `json:"result"`
+	Advisories *components.Advisories                  `json:"advisories,omitzero"`
+	Result     components.ExperimentResults1           `json:"result"`
 }
 
 func (g GetExperimentResultsResponseBody) MarshalJSON() ([]byte, error) {
@@ -62,7 +61,7 @@ func (g *GetExperimentResultsResponseBody) GetExperiment() components.Experiment
 	return g.Experiment
 }
 
-func (g *GetExperimentResultsResponseBody) GetAdvisories() []components.Advisory {
+func (g *GetExperimentResultsResponseBody) GetAdvisories() *components.Advisories {
 	if g == nil {
 		return nil
 	}

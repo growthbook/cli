@@ -4,7 +4,7 @@ Set the upload a remote saved group draft revision uses
 
 ### Synopsis
 
-Stages which upload the group uses. Only valid for `remote` saved groups, and the upload must be valid. Pass `version: "new"` to auto-create a draft.
+Stages which upload the group uses by default (`currentUploadVersion`), or in one environment (`environment` and `override`). Only valid for `remote` saved groups, and the upload must be valid. Pass `version: "new"` to auto-create a draft.
 
 ```
 growthbook saved-group-revisions set-upload-version [flags]
@@ -13,19 +13,17 @@ growthbook saved-group-revisions set-upload-version [flags]
 ### Examples
 
 ```
-  growthbook saved-group-revisions set-upload-version --saved-group-id <id> --version-param <value> --current-upload-version 830251
+  growthbook saved-group-revisions set-upload-version --saved-group-id <id> --version-param <value>
 ```
 
 ### Options
 
 ```
-      --body string                              Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -c, --current-upload-version int               The version of the upload the group uses [required]
-  -h, --help                                     help for set-upload-version
-      --revision-comment version                 Markdown. What changed and why, for reviewers. Only used when version is "new"; ignored for existing drafts.
-      --revision-title Enable for beta testers   Short draft title (e.g. Enable for beta testers). Only used when `version` is "new"; ignored for existing drafts.
-  -s, --saved-group-id string                    [required]
-  -v, --version-param string                     [required]
+      --body string             Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -b, --body-param string       JSON value (one of: { revisionTitle: string, revisionComment: string, currentUploadVersion: integer } | { revisionTitle: string, revisionComment: string, environment: string, override: object })
+  -h, --help                    help for set-upload-version
+  -s, --saved-group-id string   [required]
+  -v, --version-param string    [required]
 ```
 
 ### Options inherited from parent commands

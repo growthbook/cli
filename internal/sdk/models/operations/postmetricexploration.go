@@ -674,6 +674,33 @@ func (e *PostMetricExplorationShowAsRequest1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// PostMetricExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostMetricExplorationBigNumberStyleRequest string
+
+const (
+	PostMetricExplorationBigNumberStyleRequestCards PostMetricExplorationBigNumberStyleRequest = "cards"
+	PostMetricExplorationBigNumberStyleRequestTiles PostMetricExplorationBigNumberStyleRequest = "tiles"
+)
+
+func (e PostMetricExplorationBigNumberStyleRequest) ToPointer() *PostMetricExplorationBigNumberStyleRequest {
+	return &e
+}
+func (e *PostMetricExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = PostMetricExplorationBigNumberStyleRequest(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostMetricExplorationBigNumberStyleRequest: %v", v)
+	}
+}
+
 type PostMetricExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -681,6 +708,8 @@ type PostMetricExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostMetricExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostMetricExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -709,6 +738,13 @@ func (p *PostMetricExplorationChartSettingsRequest) GetSeparateValueCharts() *bo
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostMetricExplorationChartSettingsRequest) GetBigNumberStyle() *PostMetricExplorationBigNumberStyleRequest {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostMetricExplorationRowFilterOperatorRequest string
@@ -835,7 +871,7 @@ func (p *PostMetricExplorationRowFilterRequest) GetValues() []string {
 	return p.Values
 }
 
-// PostMetricExplorationShowAsRequest2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+// PostMetricExplorationShowAsRequest2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type PostMetricExplorationShowAsRequest2 string
 
 const (
@@ -876,7 +912,7 @@ type PostMetricExplorationValueRequest struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *PostMetricExplorationShowAsRequest2 `json:"showAs,omitzero"`
 }
 
@@ -939,9 +975,9 @@ func (p *PostMetricExplorationValueRequest) GetShowAs() *PostMetricExplorationSh
 
 type PostMetricExplorationDatasetRequest struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_      string                              `const:"metric" json:"type"`
-	Values     []PostMetricExplorationValueRequest `json:"values"`
-	Population *components.ExplorationPopulation   `json:"population,omitzero"`
+	type_      string                                 `const:"metric" json:"type"`
+	Values     []PostMetricExplorationValueRequest    `json:"values"`
+	Population *components.ExplorationPopulationUnion `json:"population,omitzero"`
 }
 
 func (p PostMetricExplorationDatasetRequest) MarshalJSON() ([]byte, error) {
@@ -966,7 +1002,7 @@ func (p *PostMetricExplorationDatasetRequest) GetValues() []PostMetricExploratio
 	return p.Values
 }
 
-func (p *PostMetricExplorationDatasetRequest) GetPopulation() *components.ExplorationPopulation {
+func (p *PostMetricExplorationDatasetRequest) GetPopulation() *components.ExplorationPopulationUnion {
 	if p == nil {
 		return nil
 	}
@@ -1100,6 +1136,8 @@ type PostMetricExplorationRowValue struct {
 	MetricID    string   `json:"metricId"`
 	Numerator   *float64 `json:"numerator"`
 	Denominator *float64 `json:"denominator"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.
+	PopulationNumerator optionalnullable.OptionalNullable[float64] `json:"populationNumerator,omitzero"`
 }
 
 func (p *PostMetricExplorationRowValue) GetMetricID() string {
@@ -1121,6 +1159,13 @@ func (p *PostMetricExplorationRowValue) GetDenominator() *float64 {
 		return nil
 	}
 	return p.Denominator
+}
+
+func (p *PostMetricExplorationRowValue) GetPopulationNumerator() optionalnullable.OptionalNullable[float64] {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationNumerator
 }
 
 type PostMetricExplorationStep struct {
@@ -1468,10 +1513,60 @@ func (p *PostMetricExplorationRow) GetJourneyCommitted() *PostMetricExplorationJ
 	return nil
 }
 
+// PostMetricExplorationPopulationPhase - **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+type PostMetricExplorationPopulationPhase struct {
+	Index     int64     `json:"index"`
+	Name      string    `json:"name"`
+	StartDate time.Time `json:"startDate"`
+	// Null while the phase is still running
+	EndDate *time.Time `json:"endDate"`
+}
+
+func (p PostMetricExplorationPopulationPhase) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PostMetricExplorationPopulationPhase) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PostMetricExplorationPopulationPhase) GetIndex() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Index
+}
+
+func (p *PostMetricExplorationPopulationPhase) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PostMetricExplorationPopulationPhase) GetStartDate() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.StartDate
+}
+
+func (p *PostMetricExplorationPopulationPhase) GetEndDate() *time.Time {
+	if p == nil {
+		return nil
+	}
+	return p.EndDate
+}
+
 type PostMetricExplorationResult struct {
 	Rows      []PostMetricExplorationRow `json:"rows"`
 	RawRows   []map[string]any           `json:"rawRows,omitzero"`
 	Truncated *bool                      `json:"truncated,omitzero"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+	PopulationPhase *PostMetricExplorationPopulationPhase `json:"populationPhase,omitzero"`
 }
 
 func (p PostMetricExplorationResult) MarshalJSON() ([]byte, error) {
@@ -1504,6 +1599,13 @@ func (p *PostMetricExplorationResult) GetTruncated() *bool {
 		return nil
 	}
 	return p.Truncated
+}
+
+func (p *PostMetricExplorationResult) GetPopulationPhase() *PostMetricExplorationPopulationPhase {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationPhase
 }
 
 type PostMetricExplorationExplorationDimensionOperator string
@@ -2088,6 +2190,29 @@ func (e *PostMetricExplorationShowAsResponse1) IsExact() bool {
 	return false
 }
 
+// PostMetricExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostMetricExplorationBigNumberStyleResponse string
+
+const (
+	PostMetricExplorationBigNumberStyleResponseCards PostMetricExplorationBigNumberStyleResponse = "cards"
+	PostMetricExplorationBigNumberStyleResponseTiles PostMetricExplorationBigNumberStyleResponse = "tiles"
+)
+
+func (e PostMetricExplorationBigNumberStyleResponse) ToPointer() *PostMetricExplorationBigNumberStyleResponse {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PostMetricExplorationBigNumberStyleResponse) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type PostMetricExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2095,6 +2220,8 @@ type PostMetricExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostMetricExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostMetricExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2123,6 +2250,13 @@ func (p *PostMetricExplorationChartSettingsResponse) GetSeparateValueCharts() *b
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostMetricExplorationChartSettingsResponse) GetBigNumberStyle() *PostMetricExplorationBigNumberStyleResponse {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostMetricExplorationExplorationRowFilterOperator string
@@ -2205,7 +2339,7 @@ func (p *PostMetricExplorationRowFilterResponse) GetValues() []string {
 	return p.Values
 }
 
-// PostMetricExplorationShowAsResponse2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+// PostMetricExplorationShowAsResponse2 - How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 type PostMetricExplorationShowAsResponse2 string
 
 const (
@@ -2238,7 +2372,7 @@ type ValueMetricResponse struct {
 	MetricID        string  `json:"metricId"`
 	Unit            *string `json:"unit"`
 	DenominatorUnit *string `json:"denominatorUnit"`
-	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
+	// How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).
 	ShowAs *PostMetricExplorationShowAsResponse2 `json:"showAs,omitzero"`
 }
 
@@ -2301,9 +2435,9 @@ func (v *ValueMetricResponse) GetShowAs() *PostMetricExplorationShowAsResponse2 
 
 type PostMetricExplorationDatasetResponse struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_      string                            `const:"metric" json:"type"`
-	Values     []ValueMetricResponse             `json:"values"`
-	Population *components.ExplorationPopulation `json:"population,omitzero"`
+	type_      string                                 `const:"metric" json:"type"`
+	Values     []ValueMetricResponse                  `json:"values"`
+	Population *components.ExplorationPopulationUnion `json:"population,omitzero"`
 }
 
 func (p PostMetricExplorationDatasetResponse) MarshalJSON() ([]byte, error) {
@@ -2328,7 +2462,7 @@ func (p *PostMetricExplorationDatasetResponse) GetValues() []ValueMetricResponse
 	return p.Values
 }
 
-func (p *PostMetricExplorationDatasetResponse) GetPopulation() *components.ExplorationPopulation {
+func (p *PostMetricExplorationDatasetResponse) GetPopulation() *components.ExplorationPopulationUnion {
 	if p == nil {
 		return nil
 	}

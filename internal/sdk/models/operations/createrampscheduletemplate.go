@@ -558,6 +558,8 @@ type CreateRampScheduleTemplateMonitoringConfig struct {
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ExposureQueryID *string `json:"exposureQueryId,omitzero"`
+	// Analyze each rule by the identifier linked to its hash attribute. The stored assignment query and identifier are used when the link is missing or unclear.
+	IdentifierFromHashAttribute *bool `json:"identifierFromHashAttribute,omitzero"`
 }
 
 func (c CreateRampScheduleTemplateMonitoringConfig) MarshalJSON() ([]byte, error) {
@@ -653,6 +655,13 @@ func (c *CreateRampScheduleTemplateMonitoringConfig) GetExposureQueryID() *strin
 		return nil
 	}
 	return c.ExposureQueryID
+}
+
+func (c *CreateRampScheduleTemplateMonitoringConfig) GetIdentifierFromHashAttribute() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.IdentifierFromHashAttribute
 }
 
 type CreateRampScheduleTemplateMode string

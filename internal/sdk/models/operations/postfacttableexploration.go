@@ -674,6 +674,33 @@ func (e *PostFactTableExplorationShowAsRequest) UnmarshalJSON(data []byte) error
 	}
 }
 
+// PostFactTableExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostFactTableExplorationBigNumberStyleRequest string
+
+const (
+	PostFactTableExplorationBigNumberStyleRequestCards PostFactTableExplorationBigNumberStyleRequest = "cards"
+	PostFactTableExplorationBigNumberStyleRequestTiles PostFactTableExplorationBigNumberStyleRequest = "tiles"
+)
+
+func (e PostFactTableExplorationBigNumberStyleRequest) ToPointer() *PostFactTableExplorationBigNumberStyleRequest {
+	return &e
+}
+func (e *PostFactTableExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "cards":
+		fallthrough
+	case "tiles":
+		*e = PostFactTableExplorationBigNumberStyleRequest(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostFactTableExplorationBigNumberStyleRequest: %v", v)
+	}
+}
+
 type PostFactTableExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -681,6 +708,8 @@ type PostFactTableExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostFactTableExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostFactTableExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -709,6 +738,13 @@ func (p *PostFactTableExplorationChartSettingsRequest) GetSeparateValueCharts() 
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostFactTableExplorationChartSettingsRequest) GetBigNumberStyle() *PostFactTableExplorationBigNumberStyleRequest {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostFactTableExplorationRowFilterOperatorRequest string
@@ -1087,6 +1123,8 @@ type PostFactTableExplorationRowValue struct {
 	MetricID    string   `json:"metricId"`
 	Numerator   *float64 `json:"numerator"`
 	Denominator *float64 `json:"denominator"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.
+	PopulationNumerator optionalnullable.OptionalNullable[float64] `json:"populationNumerator,omitzero"`
 }
 
 func (p *PostFactTableExplorationRowValue) GetMetricID() string {
@@ -1108,6 +1146,13 @@ func (p *PostFactTableExplorationRowValue) GetDenominator() *float64 {
 		return nil
 	}
 	return p.Denominator
+}
+
+func (p *PostFactTableExplorationRowValue) GetPopulationNumerator() optionalnullable.OptionalNullable[float64] {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationNumerator
 }
 
 type PostFactTableExplorationStep struct {
@@ -1455,10 +1500,60 @@ func (p *PostFactTableExplorationRow) GetJourneyCommitted() *PostFactTableExplor
 	return nil
 }
 
+// PostFactTableExplorationPopulationPhase - **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+type PostFactTableExplorationPopulationPhase struct {
+	Index     int64     `json:"index"`
+	Name      string    `json:"name"`
+	StartDate time.Time `json:"startDate"`
+	// Null while the phase is still running
+	EndDate *time.Time `json:"endDate"`
+}
+
+func (p PostFactTableExplorationPopulationPhase) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PostFactTableExplorationPopulationPhase) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PostFactTableExplorationPopulationPhase) GetIndex() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Index
+}
+
+func (p *PostFactTableExplorationPopulationPhase) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PostFactTableExplorationPopulationPhase) GetStartDate() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.StartDate
+}
+
+func (p *PostFactTableExplorationPopulationPhase) GetEndDate() *time.Time {
+	if p == nil {
+		return nil
+	}
+	return p.EndDate
+}
+
 type PostFactTableExplorationResult struct {
 	Rows      []PostFactTableExplorationRow `json:"rows"`
 	RawRows   []map[string]any              `json:"rawRows,omitzero"`
 	Truncated *bool                         `json:"truncated,omitzero"`
+	// **Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.
+	PopulationPhase *PostFactTableExplorationPopulationPhase `json:"populationPhase,omitzero"`
 }
 
 func (p PostFactTableExplorationResult) MarshalJSON() ([]byte, error) {
@@ -1491,6 +1586,13 @@ func (p *PostFactTableExplorationResult) GetTruncated() *bool {
 		return nil
 	}
 	return p.Truncated
+}
+
+func (p *PostFactTableExplorationResult) GetPopulationPhase() *PostFactTableExplorationPopulationPhase {
+	if p == nil {
+		return nil
+	}
+	return p.PopulationPhase
 }
 
 type PostFactTableExplorationExplorationDimensionOperator string
@@ -2075,6 +2177,29 @@ func (e *PostFactTableExplorationShowAsResponse) IsExact() bool {
 	return false
 }
 
+// PostFactTableExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type PostFactTableExplorationBigNumberStyleResponse string
+
+const (
+	PostFactTableExplorationBigNumberStyleResponseCards PostFactTableExplorationBigNumberStyleResponse = "cards"
+	PostFactTableExplorationBigNumberStyleResponseTiles PostFactTableExplorationBigNumberStyleResponse = "tiles"
+)
+
+func (e PostFactTableExplorationBigNumberStyleResponse) ToPointer() *PostFactTableExplorationBigNumberStyleResponse {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PostFactTableExplorationBigNumberStyleResponse) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type PostFactTableExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2082,6 +2207,8 @@ type PostFactTableExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *PostFactTableExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostFactTableExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2110,6 +2237,13 @@ func (p *PostFactTableExplorationChartSettingsResponse) GetSeparateValueCharts()
 		return nil
 	}
 	return p.SeparateValueCharts
+}
+
+func (p *PostFactTableExplorationChartSettingsResponse) GetBigNumberStyle() *PostFactTableExplorationBigNumberStyleResponse {
+	if p == nil {
+		return nil
+	}
+	return p.BigNumberStyle
 }
 
 type PostFactTableExplorationExplorationRowFilterOperator string

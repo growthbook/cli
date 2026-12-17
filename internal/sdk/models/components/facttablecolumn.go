@@ -148,7 +148,9 @@ type FactTableColumn struct {
 	AlwaysInlineFilter *bool `default:"false" json:"alwaysInlineFilter"`
 	// Value -> additional column to prompt for when a metric filters this column to that value, e.g. {"Page View": "path", "Modal Open": "properties.modalType"}. Requires alwaysInlineFilter.
 	ConditionalInlineFilters map[string]string `json:"conditionalInlineFilters,omitzero"`
-	Deleted                  *bool             `default:"false" json:"deleted"`
+	// Never query or store top values for this column, for example for a primary key or personal data. Turning it on deletes the stored top values. When unset, the default applies: off for the event id and IP columns of a managed warehouse, on otherwise. Set to false to keep them on.
+	DisableTopValues *bool `default:"false" json:"disableTopValues"`
+	Deleted          *bool `default:"false" json:"deleted"`
 	// Whether this column can be used for auto slice analysis. This is an enterprise feature.
 	IsAutoSliceColumn *bool `default:"false" json:"isAutoSliceColumn"`
 	// Specific slices to automatically analyze for this column.
@@ -239,6 +241,13 @@ func (f *FactTableColumn) GetConditionalInlineFilters() map[string]string {
 		return nil
 	}
 	return f.ConditionalInlineFilters
+}
+
+func (f *FactTableColumn) GetDisableTopValues() *bool {
+	if f == nil {
+		return nil
+	}
+	return f.DisableTopValues
 }
 
 func (f *FactTableColumn) GetDeleted() *bool {
