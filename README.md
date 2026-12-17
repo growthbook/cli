@@ -415,6 +415,10 @@ Attributes are optional keys by default. Pass `--strict-attributes` to make each
 * [`get`](docs/growthbook_dimensions_get.md) - Get a single dimension
 * [`update`](docs/growthbook_dimensions_update.md) - Update a single dimension
 * [`delete`](docs/growthbook_dimensions_delete.md) - Deletes a single dimension
+* [`get-settings`](docs/growthbook_dimensions_get-settings.md) - Get a Data Source's dimension settings
+* [`update-settings`](docs/growthbook_dimensions_update-settings.md) - Change a Data Source's dimension settings
+* [`refresh-top-values`](docs/growthbook_dimensions_refresh-top-values.md) - Start Top Values refreshes
+* [`get-top-values-refresh`](docs/growthbook_dimensions_get-top-values-refresh.md) - Get a Top Values refresh
 
 ### [projects](docs/growthbook_projects.md)
 

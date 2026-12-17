@@ -1427,6 +1427,29 @@ func (e *DashboardShowAsFunnel) IsExact() bool {
 	return false
 }
 
+// DashboardBigNumberStyleFunnel - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBigNumberStyleFunnel string
+
+const (
+	DashboardBigNumberStyleFunnelCards DashboardBigNumberStyleFunnel = "cards"
+	DashboardBigNumberStyleFunnelTiles DashboardBigNumberStyleFunnel = "tiles"
+)
+
+func (e DashboardBigNumberStyleFunnel) ToPointer() *DashboardBigNumberStyleFunnel {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DashboardBigNumberStyleFunnel) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type DashboardChartSettingsFunnel struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -1434,6 +1457,8 @@ type DashboardChartSettingsFunnel struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBigNumberStyleFunnel `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardChartSettingsFunnel) MarshalJSON() ([]byte, error) {
@@ -1473,6 +1498,13 @@ func (d *DashboardChartSettingsFunnel) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardChartSettingsFunnel) GetBigNumberStyle() *DashboardBigNumberStyleFunnel {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardStepOperator string
@@ -2792,6 +2824,29 @@ func (e *DashboardShowAsSQL) IsExact() bool {
 	return false
 }
 
+// DashboardBigNumberStyleSQL - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBigNumberStyleSQL string
+
+const (
+	DashboardBigNumberStyleSQLCards DashboardBigNumberStyleSQL = "cards"
+	DashboardBigNumberStyleSQLTiles DashboardBigNumberStyleSQL = "tiles"
+)
+
+func (e DashboardBigNumberStyleSQL) ToPointer() *DashboardBigNumberStyleSQL {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DashboardBigNumberStyleSQL) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type DashboardChartSettingsSQL struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2799,6 +2854,8 @@ type DashboardChartSettingsSQL struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBigNumberStyleSQL `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardChartSettingsSQL) MarshalJSON() ([]byte, error) {
@@ -2838,6 +2895,13 @@ func (d *DashboardChartSettingsSQL) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardChartSettingsSQL) GetBigNumberStyle() *DashboardBigNumberStyleSQL {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardColumnTypesSQL string
@@ -4135,6 +4199,29 @@ func (e *DashboardShowAsDataSource) IsExact() bool {
 	return false
 }
 
+// DashboardBigNumberStyleDataSource - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBigNumberStyleDataSource string
+
+const (
+	DashboardBigNumberStyleDataSourceCards DashboardBigNumberStyleDataSource = "cards"
+	DashboardBigNumberStyleDataSourceTiles DashboardBigNumberStyleDataSource = "tiles"
+)
+
+func (e DashboardBigNumberStyleDataSource) ToPointer() *DashboardBigNumberStyleDataSource {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DashboardBigNumberStyleDataSource) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type DashboardChartSettingsDataSource struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -4142,6 +4229,8 @@ type DashboardChartSettingsDataSource struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBigNumberStyleDataSource `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardChartSettingsDataSource) MarshalJSON() ([]byte, error) {
@@ -4181,6 +4270,13 @@ func (d *DashboardChartSettingsDataSource) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardChartSettingsDataSource) GetBigNumberStyle() *DashboardBigNumberStyleDataSource {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardColumnTypesDataSource string
@@ -5478,6 +5574,29 @@ func (e *DashboardShowAsFactTable) IsExact() bool {
 	return false
 }
 
+// DashboardBigNumberStyleFactTable - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+type DashboardBigNumberStyleFactTable string
+
+const (
+	DashboardBigNumberStyleFactTableCards DashboardBigNumberStyleFactTable = "cards"
+	DashboardBigNumberStyleFactTableTiles DashboardBigNumberStyleFactTable = "tiles"
+)
+
+func (e DashboardBigNumberStyleFactTable) ToPointer() *DashboardBigNumberStyleFactTable {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DashboardBigNumberStyleFactTable) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cards", "tiles":
+			return true
+		}
+	}
+	return false
+}
+
 type DashboardChartSettingsFactTable struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -5485,6 +5604,8 @@ type DashboardChartSettingsFactTable struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
+	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
+	BigNumberStyle *DashboardBigNumberStyleFactTable `json:"bigNumberStyle,omitzero"`
 }
 
 func (d DashboardChartSettingsFactTable) MarshalJSON() ([]byte, error) {
@@ -5524,6 +5645,13 @@ func (d *DashboardChartSettingsFactTable) GetSeparateValueCharts() *bool {
 		return nil
 	}
 	return d.SeparateValueCharts
+}
+
+func (d *DashboardChartSettingsFactTable) GetBigNumberStyle() *DashboardBigNumberStyleFactTable {
+	if d == nil {
+		return nil
+	}
+	return d.BigNumberStyle
 }
 
 type DashboardRowFilterOperatorFactTable string
@@ -6287,130 +6415,4 @@ func (d *DashboardSliceMetric) GetFilters() []DashboardFilterMetric {
 		return []DashboardFilterMetric{}
 	}
 	return d.Filters
-}
-
-type DashboardDimensionMetricSlice struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string                 `const:"slice" json:"dimensionType"`
-	Slices        []DashboardSliceMetric `json:"slices"`
-}
-
-func (d DashboardDimensionMetricSlice) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardDimensionMetricSlice) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardDimensionMetricSlice) GetDimensionType() string {
-	return "slice"
-}
-
-func (d *DashboardDimensionMetricSlice) GetSlices() []DashboardSliceMetric {
-	if d == nil {
-		return []DashboardSliceMetric{}
-	}
-	return d.Slices
-}
-
-type DashboardDimensionMetricStatic struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string   `const:"static" json:"dimensionType"`
-	Column        string   `json:"column"`
-	Values        []string `json:"values"`
-}
-
-func (d DashboardDimensionMetricStatic) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardDimensionMetricStatic) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardDimensionMetricStatic) GetDimensionType() string {
-	return "static"
-}
-
-func (d *DashboardDimensionMetricStatic) GetColumn() string {
-	if d == nil {
-		return ""
-	}
-	return d.Column
-}
-
-func (d *DashboardDimensionMetricStatic) GetValues() []string {
-	if d == nil {
-		return []string{}
-	}
-	return d.Values
-}
-
-type DashboardDimensionMetricDynamic struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	dimensionType string  `const:"dynamic" json:"dimensionType"`
-	Column        *string `json:"column"`
-	MaxValues     float64 `json:"maxValues"`
-}
-
-func (d DashboardDimensionMetricDynamic) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
-
-func (d *DashboardDimensionMetricDynamic) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (d *DashboardDimensionMetricDynamic) GetDimensionType() string {
-	return "dynamic"
-}
-
-func (d *DashboardDimensionMetricDynamic) GetColumn() *string {
-	if d == nil {
-		return nil
-	}
-	return d.Column
-}
-
-func (d *DashboardDimensionMetricDynamic) GetMaxValues() float64 {
-	if d == nil {
-		return 0.0
-	}
-	return d.MaxValues
-}
-
-type BlockDateGranularityMetric string
-
-const (
-	BlockDateGranularityMetricAuto  BlockDateGranularityMetric = "auto"
-	BlockDateGranularityMetricHour  BlockDateGranularityMetric = "hour"
-	BlockDateGranularityMetricDay   BlockDateGranularityMetric = "day"
-	BlockDateGranularityMetricWeek  BlockDateGranularityMetric = "week"
-	BlockDateGranularityMetricMonth BlockDateGranularityMetric = "month"
-	BlockDateGranularityMetricYear  BlockDateGranularityMetric = "year"
-)
-
-func (e BlockDateGranularityMetric) ToPointer() *BlockDateGranularityMetric {
-	return &e
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *BlockDateGranularityMetric) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "auto", "hour", "day", "week", "month", "year":
-			return true
-		}
-	}
-	return false
 }

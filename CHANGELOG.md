@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+### Added
+
+- **`dimensions get-settings`** and **`dimensions update-settings`** read and change a data
+  source's dimension pre-compute, values and post-stratification. `update-settings
+  --validate-only` checks a change without saving it.
+- **`dimensions refresh-top-values`** finds the most common values of each exposure dimension, and
+  **`dimensions get-top-values-refresh`** polls a refresh until it finishes.
+- **Per-environment saved group uploads**: `saved-group-revisions set-upload-version` gains
+  `--environment` and `--override`, `saved-groups update` gains `--environment-overrides`, and
+  `saved-groups load-upload` gains `--environment`. `--current-upload-version` is no longer
+  required, since an environment override can be set instead.
+- `experiments create|update --override-precomputed-unit-dimensions`, `attributes list
+  --include-archived` and `ramp-schedules create --ignore-warnings`.
+- `analytics-explorations run-metric` accepts an ad-hoc experiment-exposure population (`steps`)
+  in place of a saved `populationId`.
+- Responses gain `environmentOverrides` on saved groups, `disableTopValues` on fact table columns,
+  `overridePrecomputedUnitDimensions` on experiments, `identifierFromHashAttribute` on ramp
+  schedule templates, and an `optimizelyImport` auto-run source.
+
+### Changed
+
+- **Breaking (beta): `experiments results` returns `advisories` as an object.** Read the list from
+  `advisories.items`; `advisories.status` is `analyzing` while more may still appear, and `done`
+  once complete. Advisories are in beta, so this ships in a minor release.
+
 ## [5.0.0] - 2026-12-07
 
 Upgrading from 4.x: a value after a boolean flag must now be attached with `=`. `--archived false`

@@ -25,7 +25,7 @@ growthbook populations update [flags]
   -i, --id string                   [required]
   -n, --name string                 string value
       --owner string                The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization.
-  -p, --projects stringArray        list of values
+  -p, --projects stringArray        Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects
   -s, --steps string                Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon.
   -u, --user-id-types stringArray   Identifier types the Population can be joined on. Every step's fact table must support all of them
 ```

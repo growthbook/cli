@@ -955,6 +955,8 @@ type PostRampScheduleRequest struct {
 	LockdownConfig         *PostRampScheduleLockdownConfig                                     `json:"lockdownConfig,omitzero"`
 	ExperimentHealthAction *PostRampScheduleExperimentHealthAction                             `json:"experimentHealthAction,omitzero"`
 	TemplateID             *string                                                             `json:"templateId,omitzero"`
+	// Set to true to create the schedule even though some of the template's guardrail or signal metrics can't be analyzed by the identifier the rule's hash attribute links to. Those metrics won't trigger a rollback or pause. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
+	IgnoreWarnings *bool `json:"ignoreWarnings,omitzero"`
 }
 
 func (p PostRampScheduleRequest) MarshalJSON() ([]byte, error) {
@@ -1064,6 +1066,13 @@ func (p *PostRampScheduleRequest) GetTemplateID() *string {
 		return nil
 	}
 	return p.TemplateID
+}
+
+func (p *PostRampScheduleRequest) GetIgnoreWarnings() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.IgnoreWarnings
 }
 
 // PostRampScheduleResponseBody - Resource created

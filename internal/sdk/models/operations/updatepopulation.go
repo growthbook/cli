@@ -275,9 +275,10 @@ func (u *UpdatePopulationStep) GetAggregateFilterColumn() *string {
 
 // UpdatePopulationRequestBody - Update a Population
 type UpdatePopulationRequestBody struct {
-	Name        *string  `json:"name,omitzero"`
-	Description *string  `json:"description,omitzero"`
-	Projects    []string `json:"projects,omitzero"`
+	Name        *string `json:"name,omitzero"`
+	Description *string `json:"description,omitzero"`
+	// Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects
+	Projects []string `json:"projects,omitzero"`
 	// Identifier types the Population can be joined on. Every step's fact table must support all of them
 	UserIDTypes []string `json:"userIdTypes,omitzero"`
 	// Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon.

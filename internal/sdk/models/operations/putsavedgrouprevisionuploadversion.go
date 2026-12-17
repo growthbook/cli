@@ -4,16 +4,43 @@ package operations
 
 import (
 	"github.com/growthbook/cli/v5/internal/sdk/models/components"
+	"github.com/growthbook/cli/v5/internal/sdk/optionalnullable"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
+
+type Override struct {
+	UploadVersion *int64 `json:"uploadVersion"`
+}
+
+func (o *Override) GetUploadVersion() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.UploadVersion
+}
 
 type PutSavedGroupRevisionUploadVersionRequestBody struct {
 	// Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts.
 	RevisionTitle *string `json:"revisionTitle,omitzero"`
 	// Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts.
 	RevisionComment *string `json:"revisionComment,omitzero"`
-	// The version of the upload the group uses
-	CurrentUploadVersion int64 `json:"currentUploadVersion"`
+	// The version of the upload the group uses in environments without an override. Set this, or environment and override.
+	CurrentUploadVersion *int64 `json:"currentUploadVersion,omitzero"`
+	// The environment ID. Pair with override.
+	Environment *string `json:"environment,omitzero"`
+	// The upload this environment uses (`uploadVersion: null` for no IDs), or null to use the group's default upload again
+	Override optionalnullable.OptionalNullable[Override] `json:"override,omitzero"`
+}
+
+func (p PutSavedGroupRevisionUploadVersionRequestBody) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PutSavedGroupRevisionUploadVersionRequestBody) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetRevisionTitle() *string {
@@ -30,11 +57,25 @@ func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetRevisionComment() *st
 	return p.RevisionComment
 }
 
-func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetCurrentUploadVersion() int64 {
+func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetCurrentUploadVersion() *int64 {
 	if p == nil {
-		return 0
+		return nil
 	}
 	return p.CurrentUploadVersion
+}
+
+func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetEnvironment() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Environment
+}
+
+func (p *PutSavedGroupRevisionUploadVersionRequestBody) GetOverride() optionalnullable.OptionalNullable[Override] {
+	if p == nil {
+		return nil
+	}
+	return p.Override
 }
 
 type PutSavedGroupRevisionUploadVersionRequest struct {

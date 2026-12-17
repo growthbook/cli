@@ -40,6 +40,22 @@ func InitDimensionsRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initGetSettingsCmd(DimensionsCmd); err != nil {
+		return err
+	}
+
+	if err := initUpdateSettingsCmd(DimensionsCmd); err != nil {
+		return err
+	}
+
+	if err := initRefreshTopValuesCmd(DimensionsCmd); err != nil {
+		return err
+	}
+
+	if err := initGetTopValuesRefreshCmd(DimensionsCmd); err != nil {
+		return err
+	}
+
 	parent.AddCommand(DimensionsCmd)
 	return nil
 }

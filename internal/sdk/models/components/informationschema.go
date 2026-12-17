@@ -52,23 +52,23 @@ func (e *ErrorType) IsExact() bool {
 	return false
 }
 
-type Error struct {
+type InformationSchemaError struct {
 	ErrorType ErrorType `json:"errorType"`
 	Message   string    `json:"message"`
 }
 
-func (e *Error) GetErrorType() ErrorType {
-	if e == nil {
+func (i *InformationSchemaError) GetErrorType() ErrorType {
+	if i == nil {
 		return ErrorType("")
 	}
-	return e.ErrorType
+	return i.ErrorType
 }
 
-func (e *Error) GetMessage() string {
-	if e == nil {
+func (i *InformationSchemaError) GetMessage() string {
+	if i == nil {
 		return ""
 	}
-	return e.Message
+	return i.Message
 }
 
 type Table struct {
@@ -245,7 +245,7 @@ type InformationSchema struct {
 	ID           string                  `json:"id"`
 	DatasourceID string                  `json:"datasourceId"`
 	Status       InformationSchemaStatus `json:"status"`
-	Error        *Error                  `json:"error,omitzero"`
+	Error        *InformationSchemaError `json:"error,omitzero"`
 	Databases    []Database              `json:"databases"`
 	DateCreated  time.Time               `json:"dateCreated"`
 	DateUpdated  time.Time               `json:"dateUpdated"`
@@ -283,7 +283,7 @@ func (i *InformationSchema) GetStatus() InformationSchemaStatus {
 	return i.Status
 }
 
-func (i *InformationSchema) GetError() *Error {
+func (i *InformationSchema) GetError() *InformationSchemaError {
 	if i == nil {
 		return nil
 	}

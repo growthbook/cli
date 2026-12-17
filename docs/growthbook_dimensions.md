@@ -46,5 +46,9 @@ growthbook dimensions [flags]
 * [growthbook dimensions create](growthbook_dimensions_create.md)	 - Create a single dimension
 * [growthbook dimensions delete](growthbook_dimensions_delete.md)	 - Deletes a single dimension
 * [growthbook dimensions get](growthbook_dimensions_get.md)	 - Get a single dimension
+* [growthbook dimensions get-settings](growthbook_dimensions_get-settings.md)	 - Get a Data Source's dimension settings
+* [growthbook dimensions get-top-values-refresh](growthbook_dimensions_get-top-values-refresh.md)	 - Get a Top Values refresh
 * [growthbook dimensions list](growthbook_dimensions_list.md)	 - Get all dimensions
+* [growthbook dimensions refresh-top-values](growthbook_dimensions_refresh-top-values.md)	 - Start Top Values refreshes
 * [growthbook dimensions update](growthbook_dimensions_update.md)	 - Update a single dimension
+* [growthbook dimensions update-settings](growthbook_dimensions_update-settings.md)	 - Change a Data Source's dimension settings

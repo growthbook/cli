@@ -926,6 +926,8 @@ type ExperimentWithEnhancedStatus struct {
 	// Custom slices that apply to ALL applicable metrics in the experiment
 	CustomMetricSlices          []ExperimentWithEnhancedStatusCustomMetricSlice `json:"customMetricSlices,omitzero"`
 	PrecomputedUnitDimensionIds []string                                        `json:"precomputedUnitDimensionIds,omitzero"`
+	// Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment.
+	OverridePrecomputedUnitDimensions *bool `json:"overridePrecomputedUnitDimensions,omitzero"`
 	// ID of the default dashboard for this experiment.
 	DefaultDashboardID        *string                                                                                  `json:"defaultDashboardId,omitzero"`
 	TemplateID                *string                                                                                  `json:"templateId,omitzero"`
@@ -1223,6 +1225,13 @@ func (e *ExperimentWithEnhancedStatus) GetPrecomputedUnitDimensionIds() []string
 		return nil
 	}
 	return e.PrecomputedUnitDimensionIds
+}
+
+func (e *ExperimentWithEnhancedStatus) GetOverridePrecomputedUnitDimensions() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.OverridePrecomputedUnitDimensions
 }
 
 func (e *ExperimentWithEnhancedStatus) GetDefaultDashboardID() *string {

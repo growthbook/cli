@@ -29,6 +29,7 @@ var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "lockdown-config", Shorthand: "l", FieldPath: "LockdownConfig", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"lockdownConfig,omitempty"`, Description: "JSON object"},
 	{FlagName: "experiment-health-action", FieldPath: "ExperimentHealthAction", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"rollback", "hold", "warn"}, Description: "options: rollback, hold, warn"},
 	{FlagName: "template-id", Shorthand: "t", FieldPath: "TemplateID", Kind: flagutil.FlagKindString, Optional: true, Description: "string value"},
+	{FlagName: "ignore-warnings", Shorthand: "i", FieldPath: "IgnoreWarnings", Kind: flagutil.FlagKindBool, Optional: true, Description: "Set to true to create the schedule even though some of the template's guardrail or signal metrics can't be analyzed by the identifier the rule's hash attribute links to. Those metrics won't trigger a rollback or pause. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it."},
 }
 
 // initCreateCmd initializes the create command.

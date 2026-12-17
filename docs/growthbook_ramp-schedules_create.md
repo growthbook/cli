@@ -26,6 +26,7 @@ growthbook ramp-schedules create [flags]
       --experiment-health-action string   options: rollback, hold, warn
   -f, --feature-id string                 string value
   -h, --help                              help for create
+  -i, --ignore-warnings                   Set to true to create the schedule even though some of the template's guardrail or signal metrics can't be analyzed by the identifier the rule's hash attribute links to. Those metrics won't trigger a rollback or pause. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.
   -l, --lockdown-config string            JSON object
   -m, --monitoring-config string          JSON object
   -n, --name string                       string value
