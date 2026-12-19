@@ -377,13 +377,13 @@ growthbook features-v1 update  [--archived --base-config --body --comment --cust
 growthbook generate-types  [--filename --no-register --output --project --strict-attributes]
 growthbook get-SDK-payload  [--key]
 growthbook holdouts
-growthbook holdouts create  [--assignment-query --assignment-query-id --body --datasource-id --description --environments --goal-metrics --hash-attribute --holdout-size --name --owner --projects --saved-group-targeting --secondary-metrics --skip-as-default-holdout --stats-engine --status-update-schedule --tags --targeting-condition]
+growthbook holdouts create  [--assignment-query --assignment-query-id --body --datasource-id --description --environments --goal-metrics --hash-attribute --holdout-size --measurement-size --name --owner --projects --saved-group-targeting --secondary-metrics --skip-as-default-holdout --stats-engine --status-update-schedule --tags --targeting-condition]
 growthbook holdouts get  [--id]
 growthbook holdouts list  [--archived --datasource-id --project-id --stage]
 growthbook holdouts start  [--id]
 growthbook holdouts start-analysis  [--id]
 growthbook holdouts stop  [--id]
-growthbook holdouts update  [--archived --assignment-query --assignment-query-id --body --datasource-id --description --environments --goal-metrics --hash-attribute --holdout-size --id --name --owner --projects --saved-group-targeting --secondary-metrics --skip-as-default-holdout --stats-engine --status-update-schedule --tags --targeting-condition]
+growthbook holdouts update  [--archived --assignment-query --assignment-query-id --body --datasource-id --description --environments --goal-metrics --hash-attribute --holdout-size --id --measurement-size --name --owner --projects --saved-group-targeting --secondary-metrics --skip-as-default-holdout --stats-engine --status-update-schedule --tags --targeting-condition]
 growthbook information-schema-tables
 growthbook information-schema-tables refresh  [--table-id]
 growthbook interleaving-exposure-queries
