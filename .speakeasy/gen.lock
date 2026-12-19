@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 4c8e0331-b838-4af2-bf59-101dac30ada4
 management:
-  docChecksum: 863f1b5b4ebd10c3ea921869741ebc06
+  docChecksum: 597061a3b7441d2582837aaba553d17c
   docVersion: 5.2.0
   speakeasyVersion: 1.794.0
   generationVersion: 2.930.0
-  releaseVersion: 5.1.0
-  configChecksum: f234fe96f20756380df1ea8d32eb8509
+  releaseVersion: 5.1.1
+  configChecksum: 2b70790ed3de03632f5b43dbf39e1878
   repoURL: https://github.com/growthbook/cli.git
   installationURL: https://github.com/growthbook/cli
 persistentEdits:
-  generation_id: e8b6f5d9-35c7-4e3a-88eb-f40df30febaa
-  pristine_commit_hash: 1e59e446c086abcb665a1fad37c04a7d8a8d4b5f
-  pristine_tree_hash: 55270f4bb5903ac5e7b508b8c20b794080818ff5
+  generation_id: ea87c0cb-1bb1-465f-87ba-8209667969d5
+  pristine_commit_hash: bb338e26c85679fd92d002561acd601ed5ef536a
+  pristine_tree_hash: ec615cb2bb388894f7fec1d6f649870b44ebc67d
 features:
   cli:
     additionalProperties: 0.0.1
@@ -615,8 +615,8 @@ trackedFiles:
     pristine_git_object: 2e977f6618a10743ecc1cb780aa8d357b7164def
   internal/cli/customfields/createcustomfield.go:
     id: 40aa17332554
-    last_write_checksum: sha1:8f249cab6317fd48569d700b990d165a104ea283
-    pristine_git_object: 60007895ea46595b7df71b5ec08360856463de45
+    last_write_checksum: sha1:4f9d3c4ea85fd2069cc3b3cc652baf30521393e5
+    pristine_git_object: 071b86de4020a8497d9835d1d612a4055cc5b72b
   internal/cli/customfields/deletecustomfield.go:
     id: fcc0a9d43de2
     last_write_checksum: sha1:7e491a30ea82be0d0f03946f657b9908acc1909a
@@ -635,8 +635,8 @@ trackedFiles:
     pristine_git_object: b963e436fee6c94225f9aac7ebedd8988673b970
   internal/cli/customfields/updatecustomfield.go:
     id: c9edb3c6deb3
-    last_write_checksum: sha1:743d2d86c396b88db4809c6cef226e99b80dfe01
-    pristine_git_object: 8ab1da65b88ed7f708a03e23a7787f7ea0e5e62a
+    last_write_checksum: sha1:c9880f9caff6cf79ef456f481d59847126fe8361
+    pristine_git_object: 162a2d5f34047d45179bc638cbdfb24d394ccdd6
   internal/cli/customhooks/create.go:
     id: bf3b925c83f9
     last_write_checksum: sha1:e2d9d00db0d8bd16f0518ecf35252a61b2044ce9
@@ -1407,8 +1407,8 @@ trackedFiles:
     pristine_git_object: c5390261cbe667511099fd4a21b70b1a5bdf6ebd
   internal/cli/holdouts/createholdout.go:
     id: d34d7dd1bf05
-    last_write_checksum: sha1:f78a627d7b9fd0294b4a629fb1e7461c9ea8a90d
-    pristine_git_object: c6bf5a679150dc2b18fe9bed8c2d9cdbc90736c1
+    last_write_checksum: sha1:8a2da2404851af64e6175097bacb0f382a0586d2
+    pristine_git_object: f572f0e1620dd61596411cca51ed7a1d78a544fc
   internal/cli/holdouts/getholdout.go:
     id: 965da5989878
     last_write_checksum: sha1:4a760c26face34894e79b7abdab7f0b7ed8440a5
@@ -1435,8 +1435,8 @@ trackedFiles:
     pristine_git_object: 5fecd7edb000359dbd456949f514de4b367295ee
   internal/cli/holdouts/updateholdout.go:
     id: 9c609b5469af
-    last_write_checksum: sha1:e2c6346773f1f4cc7c55c0f0a6a7481a943d7b09
-    pristine_git_object: 7a4d4ff045f5666a6193b09c9d66b4089fae9da0
+    last_write_checksum: sha1:5d53ae403d4a49cd6b68ca30cf30c0606260b362
+    pristine_git_object: cb1424220cb75fa2f29d7afe6c559e277975f31d
   internal/cli/informationschematables/refresh.go:
     id: e7b5183f73be
     last_write_checksum: sha1:624b4c5eea3454cd4486b00b482eb361fc232826
@@ -2311,8 +2311,8 @@ trackedFiles:
     pristine_git_object: 59c3025103d54c2122f7ec06ed7ff87e5399be61
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:f0af8bef3ea7ba93680d64bc3a55502db3425a69
-    pristine_git_object: 83be51e4e82a7eededa4d80c74548ddb890045df
+    last_write_checksum: sha1:edaa3084e90c2dde759ddab5338b3c681b2327ad
+    pristine_git_object: 21374b5507535533fa1b39b67cb8884e9e18fc67
   internal/cli/visualchangesets/addvisualchange.go:
     id: fdbcb9d69b23
     last_write_checksum: sha1:e443b9c3364fe6a4135e4779d861d7d17eeaa162
@@ -2811,8 +2811,8 @@ trackedFiles:
     pristine_git_object: 8f7391052a65b5c379475145b8881a2f4044f3b6
   internal/sdk/models/components/customfield.go:
     id: 97c8e44eb72d
-    last_write_checksum: sha1:845447c1f0ca42774d723e3796c02081b0876bcd
-    pristine_git_object: 2016302b3cb96c8d132116046927b0d4852b3f63
+    last_write_checksum: sha1:9bb92cd5676e7c57df731cd988afcf48326b5845
+    pristine_git_object: 3fdda64c32d2a6e6455b6372877d7c7126aae4c2
   internal/sdk/models/components/customhook.go:
     id: b688dd288848
     last_write_checksum: sha1:65d717e9e8f363a488f017a17704ba5f48bd00f5
@@ -2891,8 +2891,8 @@ trackedFiles:
     pristine_git_object: 007d91a554eecf536bae1d8846c79de46fc9a269
   internal/sdk/models/components/experiment.go:
     id: 7aecb7ad7e2c
-    last_write_checksum: sha1:64d2494c551aeee7f8c821e1d4c51794ca2482dc
-    pristine_git_object: 2439c0937be0c7b29536c5c7af7bfdfa1fa21358
+    last_write_checksum: sha1:77127dacc4ca0224f5e46e6ba29e9d6c3a86ce02
+    pristine_git_object: 67dea2fa11c38e75af5c60bc6001617dd7a326fe
   internal/sdk/models/components/experimentanalysissettings.go:
     id: d6ce8157dd69
     last_write_checksum: sha1:a7b7aaa47a42dbc9fb15be83e2b9b48308489f4f
@@ -2931,12 +2931,12 @@ trackedFiles:
     pristine_git_object: 1e204c59fb62ee7835ac78a8310e63b79a99c7c0
   internal/sdk/models/components/experimentwithenhancedstatus.go:
     id: e48231cf9d2a
-    last_write_checksum: sha1:ba9d39b90027e66aa4623d32811006befa534814
-    pristine_git_object: 8c4cc01adb2072af31cb0e263e2cd7678d921233
+    last_write_checksum: sha1:1f43ff8298eee63f602cebe8571a5dad2e5bb457
+    pristine_git_object: 878b1f4da5ebfef67b0eb23bfa1879a72f4647da
   internal/sdk/models/components/explorationpopulationunion.go:
     id: 7ddde1aa9043
-    last_write_checksum: sha1:c06ce92f6336dd1d47f01f1a3e77bd8f326dfbcc
-    pristine_git_object: 7a99e8a86033d1fbf8eac08eaf9606683fee7480
+    last_write_checksum: sha1:6c5a69450a2b8f38fd51f1948227f527c7fbfa2b
+    pristine_git_object: 3c5af0c48e94e0b0d1c361f856929f931b6ca39f
   internal/sdk/models/components/factmetric.go:
     id: b69202d41e56
     last_write_checksum: sha1:2df56202ae5c42bfa6f4e465e7332a363677541d
@@ -3051,8 +3051,8 @@ trackedFiles:
     pristine_git_object: fd90aaa94f34200c5cda3772cbdfecaeb636777d
   internal/sdk/models/components/holdout.go:
     id: 5a1dc194aac4
-    last_write_checksum: sha1:b7b66c1f5f0cffc0eca40a6562d8d246e98b6c0c
-    pristine_git_object: 8ecc2ce1d87c22b047469463402dae11fc523597
+    last_write_checksum: sha1:06c2e2f9e0b090f2633deeac113ed49c567d8e57
+    pristine_git_object: f01c3a967ce9cda777cac478f5935275a1c0fa23
   internal/sdk/models/components/httpmetadata.go:
     id: 2e30cdb779b3
     last_write_checksum: sha1:01a20fcff33179809ff9920ee431c7adabbd98f1
@@ -3163,8 +3163,8 @@ trackedFiles:
     pristine_git_object: 8f837e526cc580645607f1cf1359c98c40171a93
   internal/sdk/models/components/population.go:
     id: 0001bd64e2c9
-    last_write_checksum: sha1:39af73af9fef11b432f421ef32a6fd270d9d0358
-    pristine_git_object: 1d9784c7387152ce5ee50fb52d73269e5b6867cf
+    last_write_checksum: sha1:7603ede589b64650da93155098c7e1a3d7e0400c
+    pristine_git_object: 3fcdf446bfb1f29f4241284f2fa1945538bd8d2a
   internal/sdk/models/components/postgresconnection.go:
     id: b15f40c3be5d
     last_write_checksum: sha1:47300add771ed88320f78ea749d5f192fc1f3b44
@@ -3483,8 +3483,8 @@ trackedFiles:
     pristine_git_object: bb4db61835ffff44169248b9e57331002d94d4fe
   internal/sdk/models/operations/createcustomfield.go:
     id: 3b9d74d0cf95
-    last_write_checksum: sha1:32c9bea3a0a088cafbf0a8a272374507c52fdb6a
-    pristine_git_object: 5ea5df8aedb274ec63c8205a5dfd68565571740e
+    last_write_checksum: sha1:f71a862f926659968f86267b1b7ad394ab0fc0a8
+    pristine_git_object: 34330235d731b61e55eaeb45f1e1c45be2088863
   internal/sdk/models/operations/createdashboarddimensionmetricslice.go:
     id: 8867dd76905b
     last_write_checksum: sha1:848596090baa52a9154f0316b51c3c7f41b0a01b
@@ -3507,8 +3507,8 @@ trackedFiles:
     pristine_git_object: bbd087d3450ab1dca67c4ee4bfeb3271b760a81c
   internal/sdk/models/operations/createholdout.go:
     id: 869c29b0688d
-    last_write_checksum: sha1:34fdd7667d3f2b8126f896e0e4ab0a1cbcfa2bae
-    pristine_git_object: eab0e0a9dc1b4090e0c80e6cdf1c578f2c0cca90
+    last_write_checksum: sha1:26b8a6cd94547e5990ababc79c46cfe3aeb73304
+    pristine_git_object: d0ee3e46505de8e3b785f3e0221832f23f950e5f
   internal/sdk/models/operations/createinterleaving.go:
     id: f45e84f3fca4
     last_write_checksum: sha1:ddcaf158419ef62e502897c29d1b0d50c8272311
@@ -3527,8 +3527,8 @@ trackedFiles:
     pristine_git_object: 27bd186895e9d6e1fdba0c742f0de2f2aba6746f
   internal/sdk/models/operations/createpopulation.go:
     id: e8457bb838f6
-    last_write_checksum: sha1:cf53e1b8b50632fae5225e44c7af8111a9860827
-    pristine_git_object: d11d1d690b44d42985732b61f26318779f2b224f
+    last_write_checksum: sha1:35f2553c1719252c3142e36cc1bf815b843f5224
+    pristine_git_object: e774e8d9f7eec1509e19b694ca4fab1f01608a14
   internal/sdk/models/operations/createrampscheduletemplate.go:
     id: f6491ad8760e
     last_write_checksum: sha1:18b5104b6e6a016e0658ddd94809c2092ce06cbb
@@ -4611,8 +4611,8 @@ trackedFiles:
     pristine_git_object: e713c8cbb10775ab4da2221ce789fbaa16840bfe
   internal/sdk/models/operations/postexperiment.go:
     id: 627b78d51960
-    last_write_checksum: sha1:393ffbcab626b081094057002534fb9699af4bcb
-    pristine_git_object: ebab291cdda7aaa261ecf16d41122e615f983b83
+    last_write_checksum: sha1:6ca4e2939e953aeae00649751605fadbaf049750
+    pristine_git_object: cf8da35816bf36f6f724d048d94a4120f0c66b89
   internal/sdk/models/operations/postexperimentarchive.go:
     id: 5115fcc2196f
     last_write_checksum: sha1:fe44e8bcba02f75e0ecf28114948145c5f9f3e18
@@ -5363,8 +5363,8 @@ trackedFiles:
     pristine_git_object: 0bf951ff60e51aabf2b502cb2a78c00522273193
   internal/sdk/models/operations/updatecustomfield.go:
     id: 99f0a783aedb
-    last_write_checksum: sha1:f08c72d3842e6b6896b7b80314b0e9dc1f681795
-    pristine_git_object: c8ec62435c1faea98f0a1eacc978dc4d1af6966d
+    last_write_checksum: sha1:efd6fd77e9f9dd486dee1c7a81357478aeec4e9e
+    pristine_git_object: 450aceabf6a0bc86a85b1da4aefd53dc1c1b40e1
   internal/sdk/models/operations/updatecustomhook.go:
     id: 853788850d0a
     last_write_checksum: sha1:4414d0709e52a4c4e62213de1520c80cc79d4e42
@@ -5399,8 +5399,8 @@ trackedFiles:
     pristine_git_object: 613185b31d9f531d616c84b11af6f6478b932305
   internal/sdk/models/operations/updateexperiment.go:
     id: c49b3a9ef5c0
-    last_write_checksum: sha1:c1792b737b70e7d707bc533ed024e1555c202a61
-    pristine_git_object: 9159cc29dcb9f2562650e116176ac0cb691c01b3
+    last_write_checksum: sha1:635028306b9c789a092e07cbf03a479e35af221b
+    pristine_git_object: c5cf690e3c27bdeb88ba6b4820573a137e76be17
   internal/sdk/models/operations/updateexperimenttemplate.go:
     id: 3f6f77c9eeba
     last_write_checksum: sha1:e07c802a23877938d0191f29cf7eda7e6bb31ebb
@@ -5431,8 +5431,8 @@ trackedFiles:
     pristine_git_object: af307bfbb611c847be746bf4b9e93d1d9ad98db6
   internal/sdk/models/operations/updateholdout.go:
     id: b2ef4585cd9e
-    last_write_checksum: sha1:ab8441189b12ed91996240c2d2badbd0432e734c
-    pristine_git_object: 19920d67ef9d0f53f7e70c4e905fcc3efc7e8b6a
+    last_write_checksum: sha1:f009902e39d02356cd84605ea583da473ea25a97
+    pristine_git_object: c3f3a8dc48b06e775c3b0ebcae76963fccf34e93
   internal/sdk/models/operations/updateinterleaving.go:
     id: b22a829fe95f
     last_write_checksum: sha1:61736872931afe7ee13cec8bd84753d2565ccbbd
@@ -5455,8 +5455,8 @@ trackedFiles:
     pristine_git_object: 7a099718243a16e4cd465a12dff5d31451aa43f9
   internal/sdk/models/operations/updatepopulation.go:
     id: 8a922cac3527
-    last_write_checksum: sha1:abcad83b4435e42db0c6ef96d2636f2e8a6c7818
-    pristine_git_object: ed1bf7e73b75739aa8a7d123668b3771e99462c3
+    last_write_checksum: sha1:205e2c6d41167c28c2142894aecebf94ee1170be
+    pristine_git_object: a68ded630fd5d52b977f85814c66997d5952a274
   internal/sdk/models/operations/updaterampschedule.go:
     id: adb936f1b2b1
     last_write_checksum: sha1:4cc71ca6c57cbd634dae030bc41b2c46c2cca009
@@ -5743,8 +5743,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:a3bae298747af103be5bd58289615dfd8414b3ce
-    pristine_git_object: 1df2e840c779341814337dce5eeec15609ba3973
+    last_write_checksum: sha1:4b930f208be6ca86f1f93c0f5bc8fae8b8c23b3d
+    pristine_git_object: 6ce7ba7047314b7c7dffc5fb5e6ba9ff9248d805
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:f9df93912e2b5d20eaffddbdb2708ce76ec06445
@@ -10002,7 +10002,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-06-17T10:33:29.173Z", "dateUpdated": "2025-05-03T11:16:53.642Z", "name": "<value>", "description": "fatally and round overspend", "projects": ["<value 1>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>"], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 7429.79, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 4867.15, "coverage": 4456.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-02-24T21:36:00.701Z"}]}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-06-17T10:33:29.173Z", "dateUpdated": "2025-05-03T11:16:53.642Z", "name": "<value>", "description": "fatally and round overspend", "projects": ["<value 1>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>"], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 7429.79, "measurementSize": 4867.15, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 4867.15, "coverage": 4456.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-02-24T21:36:00.701Z"}]}}
   updateHoldout:
     speakeasy-default-update-holdout:
       parameters:
@@ -10012,7 +10012,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-16T19:16:22.108Z", "dateUpdated": "2025-03-10T07:13:27.337Z", "name": "<value>", "description": "punctuation if aw", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": true, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 9965.92, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 144.18, "coverage": 3962.6, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": [], "variations": [], "environments": {}, "linkedFeatures": [{"id": "<id>", "dateAdded": "2026-05-07T21:56:25.710Z"}], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-16T19:16:22.108Z", "dateUpdated": "2025-03-10T07:13:27.337Z", "name": "<value>", "description": "punctuation if aw", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": true, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 9965.92, "measurementSize": 144.18, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 144.18, "coverage": 3962.6, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": [], "variations": [], "environments": {}, "linkedFeatures": [{"id": "<id>", "dateAdded": "2026-05-07T21:56:25.710Z"}], "linkedExperiments": []}}
         "202":
           application/json: {"confirmation": {"id": "<id>", "status": "pending", "actions": [], "summary": "<value>", "url": "https://secondary-mom.name/", "expiresAt": "1759717626891", "response": {"status": 8823.35}, "note": "<value>"}, "message": "<value>"}
   createHoldout:
@@ -10021,7 +10021,7 @@ examples:
         application/json: {"name": "<value>"}
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-03-08T03:13:38.041Z", "dateUpdated": "2025-08-30T22:42:08.422Z", "name": "<value>", "description": "presume that catalyst impact till ugh", "projects": [], "owner": "<value>", "tags": [], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 8853.65, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7273.13, "coverage": 5546.95, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {"key": {"enabled": false}}, "linkedFeatures": [], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-03-08T03:13:38.041Z", "dateUpdated": "2025-08-30T22:42:08.422Z", "name": "<value>", "description": "presume that catalyst impact till ugh", "projects": [], "owner": "<value>", "tags": [], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 8853.65, "measurementSize": 7273.13, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7273.13, "coverage": 5546.95, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {"key": {"enabled": false}}, "linkedFeatures": [], "linkedExperiments": []}}
         "202":
           application/json: {"confirmation": {"id": "<id>", "status": "rejected", "actions": [{"action": "config.delete", "environments": ["<value 1>", "<value 2>", "<value 3>"]}], "summary": "<value>", "url": "https://evil-underneath.com/", "expiresAt": "1738066023943", "response": {"status": 6912.99}, "note": "<value>"}, "message": "<value>"}
   listHoldouts:
@@ -10036,7 +10036,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-19T01:47:53.740Z", "dateUpdated": "2026-10-31T17:12:34.286Z", "name": "<value>", "description": "till geez provided wonderfully", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 9468.71, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 164.91, "coverage": 9440.85, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {"key": {"enabled": true}}, "linkedFeatures": [], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-19T01:47:53.740Z", "dateUpdated": "2026-10-31T17:12:34.286Z", "name": "<value>", "description": "till geez provided wonderfully", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 9468.71, "measurementSize": 164.91, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 164.91, "coverage": 9440.85, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {"key": {"enabled": true}}, "linkedFeatures": [], "linkedExperiments": []}}
         "409":
           application/json: {"message": "<value>", "code": "invalid_status", "details": {"currentStatus": "<value>", "expectedStatuses": ["<value 1>", "<value 2>", "<value 3>"]}}
         "202":
@@ -10048,7 +10048,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-04-16T07:53:26.367Z", "dateUpdated": "2026-04-17T12:58:28.559Z", "name": "<value>", "description": "for along gadzooks um intermix inquisitively ouch regularly reckless", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 6733.47, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7630.74, "coverage": 7641.8, "trafficSplit": [{"variationId": "<id>", "weight": 8967.83}], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>"], "secondaryMetrics": [], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {}, "linkedFeatures": [], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-04-16T07:53:26.367Z", "dateUpdated": "2026-04-17T12:58:28.559Z", "name": "<value>", "description": "for along gadzooks um intermix inquisitively ouch regularly reckless", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 6733.47, "measurementSize": 7630.74, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7630.74, "coverage": 7641.8, "trafficSplit": [{"variationId": "<id>", "weight": 8967.83}], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>"], "secondaryMetrics": [], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {}, "linkedFeatures": [], "linkedExperiments": []}}
         "409":
           application/json: {"message": "<value>", "code": "invalid_status", "details": {"currentStatus": "<value>", "expectedStatuses": ["<value 1>", "<value 2>", "<value 3>"]}}
         "202":
@@ -10060,7 +10060,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-10-17T04:58:19.835Z", "dateUpdated": "2026-10-28T07:37:09.468Z", "name": "<value>", "description": "lone custody wonderfully although yippee", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": false, "stage": "analysis-period", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 6511.19, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 5978.17, "coverage": 9409.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-04-30T06:33:58.057Z"}]}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-10-17T04:58:19.835Z", "dateUpdated": "2026-10-28T07:37:09.468Z", "name": "<value>", "description": "lone custody wonderfully although yippee", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": false, "stage": "analysis-period", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 6511.19, "measurementSize": 5978.17, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 5978.17, "coverage": 9409.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-04-30T06:33:58.057Z"}]}}
         "409":
           application/json: {"message": "<value>", "code": "invalid_status", "details": {"currentStatus": "<value>", "expectedStatuses": []}}
         "202":
@@ -11139,3 +11139,4 @@ examples:
         "200":
           application/json: {"topValuesRun": {"runId": "<id>", "assignmentQueryId": "<id>", "status": "running", "error": "<value>", "applyWhenFinished": true, "columns": [{"column": "<value>", "topValues": [{"value": "<value>", "share": 6322.55}]}]}}
 examplesVersion: 1.0.2
+releaseNotes: "## Cli SDK Changes:\n* `Growthbook.Dashboards.UpdateDraft()`:  `response.Draft.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Populations.UpdatePopulation()`: \n  *  `request.Request.Body.Steps[].Source` **Changed** (Breaking ⚠️)\n  *  `response.Population.Steps[].Source` **Changed** (Breaking ⚠️)\n* `Growthbook.Populations.GetPopulation()`:  `response.Population.Steps[].Source` **Changed** (Breaking ⚠️)\n* `Growthbook.Populations.CreatePopulation()`: \n  *  `request.Request.Steps[].Source` **Changed** (Breaking ⚠️)\n  *  `response.Population.Steps[].Source` **Changed** (Breaking ⚠️)\n* `Growthbook.Populations.ListPopulations()`:  `response.Populations[].Steps[].Source` **Changed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.Get()`:  `response.Exploration.Config.union(metric).Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.RunMetric()`: \n  *  `request.Request.Body.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Exploration.Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ListForExperiment()`:  `response.Dashboards[].Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.PublishDraft()`:  `response.Dashboard.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.RemoveDraftBlock()`:  `response.Draft.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ReplaceDraftBlock()`: \n  *  `request.Request.Body.union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Block.union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.AddDraftBlock()`: \n  *  `request.Request.Body.union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Block.union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.GetDashboard()`:  `response.Dashboard.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.UpdateDashboard()`: \n  *  `request.Request.Body.Blocks[].union(union (1)).union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.CreateV1()`: \n  *  `request.Request.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ListDashboards()`:  `response.Dashboards[].Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.Create()`: \n  *  `request.Request.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.GetDraft()`:  `response.Draft.Blocks[].union(metric-exploration).Config.Dataset.Population.union(class (1)).Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Experiments.ModifyTemporaryRollout()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.Archive()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.ListExperiments()`:  `response.Experiments[].Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.SetSchedule()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.Stop()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.Start()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.CustomFields.CreateCustomField()`: \n  *  `request.Request.Sections[].Enum(phase)` **Added**\n  *  `response.CustomField.Sections[].Enum(phase)` **Added**\n* `Growthbook.CustomFields.ListCustomFields()`:  `response.[].Sections[].Enum(phase)` **Added**\n* `Growthbook.CustomFields.GetCustomField()`:  `response.CustomField.Sections[].Enum(phase)` **Added**\n* `Growthbook.CustomFields.UpdateCustomField()`: \n  *  `request.Request.Body.Sections[].Enum(phase)` **Added**\n  *  `response.CustomField.Sections[].Enum(phase)` **Added**\n* `Growthbook.Experiments.Unarchive()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.VisualChangesets.GetVisualChangeset()`:  `response.Experiment.union(standard).Phases[].CustomFields` **Added**\n* `Growthbook.Holdouts.GetHoldout()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.UpdateHoldout()`: \n  *  `request.Request.Body.MeasurementSize` **Added**\n  *  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.CreateHoldout()`: \n  *  `request.Request.MeasurementSize` **Added**\n  *  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.ListHoldouts()`:  `response.Holdouts[].MeasurementSize` **Added**\n* `Growthbook.Holdouts.StartHoldout()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.StartAnalysis()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.StopHoldout()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Experiments.Results()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.UpdateExperiment()`: \n  *  `request.Request.Body.Phases[].CustomFields` **Added**\n  *  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.GetExperiment()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.Create()`: \n  *  `request.Request.Phases[].CustomFields` **Added**\n  *  `response.Experiment.Phases[].CustomFields` **Added**\n"

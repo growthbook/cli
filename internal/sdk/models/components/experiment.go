@@ -256,6 +256,7 @@ type ExperimentPhase struct {
 	TargetingCondition  string                               `json:"targetingCondition"`
 	Prerequisites       []ExperimentPhasePrerequisite        `json:"prerequisites,omitzero"`
 	SavedGroupTargeting []ExperimentPhaseSavedGroupTargeting `json:"savedGroupTargeting,omitzero"`
+	CustomFields        map[string]any                       `json:"customFields,omitzero"`
 }
 
 func (e ExperimentPhase) MarshalJSON() ([]byte, error) {
@@ -344,6 +345,13 @@ func (e *ExperimentPhase) GetSavedGroupTargeting() []ExperimentPhaseSavedGroupTa
 		return nil
 	}
 	return e.SavedGroupTargeting
+}
+
+func (e *ExperimentPhase) GetCustomFields() map[string]any {
+	if e == nil {
+		return nil
+	}
+	return e.CustomFields
 }
 
 type ExperimentResultSummary struct {
