@@ -3,127 +3,36 @@
 package components
 
 import (
-	"encoding/json"
-	"errors"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
-type SourceFactTable struct {
+type PopulationSource struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_       string `const:"factTable" json:"type"`
 	FactTableID string `json:"factTableId"`
 }
 
-func (s SourceFactTable) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
+func (p PopulationSource) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
 }
 
-func (s *SourceFactTable) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+func (p *PopulationSource) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (s *SourceFactTable) GetType() string {
+func (p *PopulationSource) GetType() string {
 	return "factTable"
 }
 
-func (s *SourceFactTable) GetFactTableID() string {
-	if s == nil {
+func (p *PopulationSource) GetFactTableID() string {
+	if p == nil {
 		return ""
 	}
-	return s.FactTableID
-}
-
-type SourceType string
-
-const (
-	SourceTypeSourceFactTable SourceType = "source_FactTable"
-	SourceTypeUnknown         SourceType = "Unknown"
-)
-
-type Source struct {
-	SourceFactTable *SourceFactTable `queryParam:"inline" union:"member"`
-	UnknownRaw      json.RawMessage  `json:"-" union:"unknown"`
-
-	Type SourceType
-}
-
-func CreateSourceSourceFactTable(sourceFactTable SourceFactTable) Source {
-	typ := SourceTypeSourceFactTable
-
-	return Source{
-		SourceFactTable: &sourceFactTable,
-		Type:            typ,
-	}
-}
-
-func CreateSourceUnknown(raw json.RawMessage) Source {
-	return Source{
-		UnknownRaw: raw,
-		Type:       SourceTypeUnknown,
-	}
-}
-
-func (u Source) GetUnknownRaw() json.RawMessage {
-	return u.UnknownRaw
-}
-
-func (u Source) IsUnknown() bool {
-	return u.Type == SourceTypeUnknown
-}
-
-func (u *Source) UnmarshalJSON(data []byte) error {
-
-	var candidates []utils.UnionCandidate
-
-	// Collect all valid candidates
-	var sourceFactTable SourceFactTable = SourceFactTable{}
-	if err := utils.UnmarshalJSON(data, &sourceFactTable, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  SourceTypeSourceFactTable,
-			Value: &sourceFactTable,
-		})
-	}
-
-	if len(candidates) == 0 {
-		u.UnknownRaw = json.RawMessage(data)
-		u.Type = SourceTypeUnknown
-		return nil
-	}
-
-	// Pick the best candidate using multi-stage filtering
-	best := utils.PickBestUnionCandidate(candidates, data)
-	if best == nil {
-		u.UnknownRaw = json.RawMessage(data)
-		u.Type = SourceTypeUnknown
-		return nil
-	}
-
-	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(SourceType)
-	switch best.Type {
-	case SourceTypeSourceFactTable:
-		u.SourceFactTable = best.Value.(*SourceFactTable)
-		return nil
-	}
-
-	u.UnknownRaw = json.RawMessage(data)
-	u.Type = SourceTypeUnknown
-	return nil
-}
-
-func (u Source) MarshalJSON() ([]byte, error) {
-	if u.SourceFactTable != nil {
-		return utils.MarshalJSON(u.SourceFactTable, "", true)
-	}
-
-	if u.UnknownRaw != nil {
-		return json.RawMessage(u.UnknownRaw), nil
-	}
-	return nil, errors.New("could not marshal union type Source: all fields are null")
+	return p.FactTableID
 }
 
 type PopulationOperator string
@@ -207,7 +116,7 @@ func (p *PopulationRowFilter) GetValues() []string {
 }
 
 type PopulationStep struct {
-	Source     Source                `json:"source"`
+	Source     PopulationSource      `json:"source"`
 	RowFilters []PopulationRowFilter `json:"rowFilters"`
 	// Conditions on each unit's total within the queried date range, such as ">=3" or ">=3,<10". Requires aggregateFilterColumn
 	AggregateFilter *string `json:"aggregateFilter,omitzero"`
@@ -215,9 +124,9 @@ type PopulationStep struct {
 	AggregateFilterColumn *string `json:"aggregateFilterColumn,omitzero"`
 }
 
-func (p *PopulationStep) GetSource() Source {
+func (p *PopulationStep) GetSource() PopulationSource {
 	if p == nil {
-		return Source{}
+		return PopulationSource{}
 	}
 	return p.Source
 }

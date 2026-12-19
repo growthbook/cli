@@ -29,8 +29,9 @@ growthbook holdouts update [flags]
   -g, --goal-metrics stringArray              list of values
       --hash-attribute string                 string value
   -h, --help                                  help for update
-      --holdout-size float                    Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). An equally sized comparison group is sampled from the remaining traffic for measurement, so 2× this value enters the holdout experiment in total. Must be greater than 0 and at most 0.5.
+      --holdout-size measurementSize          Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). Must be greater than 0 and at most 0.5. To change it, send it together with measurementSize.
   -i, --id string                             [required]
+  -m, --measurement-size holdoutSize          Proportion of traffic sampled from outside the holdout group to compare against it (e.g. 0.05 for 5%). Together with holdoutSize, at most 1. To change it, send it together with `holdoutSize`.
   -n, --name description                      Short display name. Put details in description.
       --owner string                          The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization.
   -p, --projects stringArray                  Project IDs this Holdout applies to. Send an empty array for All Projects.

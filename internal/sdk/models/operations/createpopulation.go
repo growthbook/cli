@@ -4,101 +4,37 @@ package operations
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"github.com/growthbook/cli/v5/internal/sdk/models/components"
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
-type CreatePopulationSourceFactTable struct {
+type CreatePopulationSource struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_       string `const:"factTable" json:"type"`
 	FactTableID string `json:"factTableId"`
 }
 
-func (c CreatePopulationSourceFactTable) MarshalJSON() ([]byte, error) {
+func (c CreatePopulationSource) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(c, "", false)
 }
 
-func (c *CreatePopulationSourceFactTable) UnmarshalJSON(data []byte) error {
+func (c *CreatePopulationSource) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *CreatePopulationSourceFactTable) GetType() string {
+func (c *CreatePopulationSource) GetType() string {
 	return "factTable"
 }
 
-func (c *CreatePopulationSourceFactTable) GetFactTableID() string {
+func (c *CreatePopulationSource) GetFactTableID() string {
 	if c == nil {
 		return ""
 	}
 	return c.FactTableID
-}
-
-type CreatePopulationSourceUnionType string
-
-const (
-	CreatePopulationSourceUnionTypeCreatePopulationSourceFactTable CreatePopulationSourceUnionType = "createPopulation_source_FactTable"
-)
-
-type CreatePopulationSourceUnion struct {
-	CreatePopulationSourceFactTable *CreatePopulationSourceFactTable `queryParam:"inline" union:"member"`
-
-	Type CreatePopulationSourceUnionType
-}
-
-func CreateCreatePopulationSourceUnionCreatePopulationSourceFactTable(createPopulationSourceFactTable CreatePopulationSourceFactTable) CreatePopulationSourceUnion {
-	typ := CreatePopulationSourceUnionTypeCreatePopulationSourceFactTable
-
-	return CreatePopulationSourceUnion{
-		CreatePopulationSourceFactTable: &createPopulationSourceFactTable,
-		Type:                            typ,
-	}
-}
-
-func (u *CreatePopulationSourceUnion) UnmarshalJSON(data []byte) error {
-
-	var candidates []utils.UnionCandidate
-
-	// Collect all valid candidates
-	var createPopulationSourceFactTable CreatePopulationSourceFactTable = CreatePopulationSourceFactTable{}
-	if err := utils.UnmarshalJSON(data, &createPopulationSourceFactTable, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CreatePopulationSourceUnionTypeCreatePopulationSourceFactTable,
-			Value: &createPopulationSourceFactTable,
-		})
-	}
-
-	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for CreatePopulationSourceUnion", string(data))
-	}
-
-	// Pick the best candidate using multi-stage filtering
-	best := utils.PickBestUnionCandidate(candidates, data)
-	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for CreatePopulationSourceUnion", string(data))
-	}
-
-	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(CreatePopulationSourceUnionType)
-	switch best.Type {
-	case CreatePopulationSourceUnionTypeCreatePopulationSourceFactTable:
-		u.CreatePopulationSourceFactTable = best.Value.(*CreatePopulationSourceFactTable)
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CreatePopulationSourceUnion", string(data))
-}
-
-func (u CreatePopulationSourceUnion) MarshalJSON() ([]byte, error) {
-	if u.CreatePopulationSourceFactTable != nil {
-		return utils.MarshalJSON(u.CreatePopulationSourceFactTable, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type CreatePopulationSourceUnion: all fields are null")
 }
 
 type CreatePopulationOperator string
@@ -226,7 +162,7 @@ func (c *CreatePopulationRowFilter) GetValues() []string {
 }
 
 type CreatePopulationStep struct {
-	Source     CreatePopulationSourceUnion `json:"source"`
+	Source     CreatePopulationSource      `json:"source"`
 	RowFilters []CreatePopulationRowFilter `json:"rowFilters,omitzero"`
 	// Conditions on each unit's total within the queried date range, such as ">=3" or ">=3,<10". Requires aggregateFilterColumn
 	AggregateFilter *string `json:"aggregateFilter,omitzero"`
@@ -245,9 +181,9 @@ func (c *CreatePopulationStep) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *CreatePopulationStep) GetSource() CreatePopulationSourceUnion {
+func (c *CreatePopulationStep) GetSource() CreatePopulationSource {
 	if c == nil {
-		return CreatePopulationSourceUnion{}
+		return CreatePopulationSource{}
 	}
 	return c.Source
 }
