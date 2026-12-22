@@ -28,6 +28,7 @@ func customRegister(rootCmd *cobra.Command) {
 
 	rootCmd.AddCommand(newGenerateTypesCmd())
 	rootCmd.AddCommand(newProfilesCmd())
+	registerOAuth(rootCmd)
 	pinShorthands(rootCmd)
 	addFlagAliases(rootCmd)
 	rejectPositionalArgs(rootCmd)

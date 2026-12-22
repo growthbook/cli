@@ -46,4 +46,5 @@ Subcommands:
 * [growthbook](growthbook.md)	 - GrowthBook REST API: A command-line interface for GrowthBook — manage feature flags, experiments, metrics, and more from your terminal
 * [growthbook auth login](growthbook_auth_login.md)	 - Interactively configure authentication credentials
 * [growthbook auth logout](growthbook_auth_logout.md)	 - Clear all stored authentication credentials
+* [growthbook auth token](growthbook_auth_token.md)	 - Print a valid access token from your browser sign-in
 * [growthbook auth whoami](growthbook_auth_whoami.md)	 - Display current authentication configuration

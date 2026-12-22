@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Browser sign-in: `growthbook auth login --web`.** Signs in through GrowthBook's OAuth consent
+  page instead of a pasted API key. The CLI stores a short-lived access token and its refresh token in the OS
+  keychain and renews the access token automatically. Works in agent mode, where the interactive `auth login` is blocked.
+  `--profile <name>` keeps the sign-in on a profile (created if missing), and `--no-browser`
+  prints the URL instead of opening a browser.
+- **`growthbook auth token`** prints a valid access token from the browser sign-in, renewing it
+  first if needed. It refuses when the sign-in belongs to a different server than the one selected.
+
+### Changed
+
+- `auth logout` and `profiles remove` also revoke a browser sign-in, and `whoami` shows one.
+- `whoami` substitutes `--domain` into the server it reports.
+- `profiles use|set|remove` and the CLI's own config writes are atomic and serialized across
+  concurrent `growthbook` processes.
+
 ## [5.1.0] - 2026-12-17
 
 ### Added

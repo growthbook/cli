@@ -191,6 +191,27 @@ growthbook configure
 Configuration is stored in `~/.config/growthbook/config.yaml`.
 <!-- End Authentication [security] -->
 
+## Browser sign-in
+
+Sign in through your browser instead of creating and pasting an API key:
+
+```bash
+growthbook auth login --web
+```
+
+The CLI opens GrowthBook's consent page, where you pick the organization and what the CLI may do, then stores a short-lived access token and the refresh token that renews it in your OS keychain (or, on a machine with no keychain, in the CLI's config file, readable only by you). Signing in types and prints nothing secret, so this is also the sign-in to use from a coding agent: it works in agent mode, with a person approving in the browser.
+
+```bash
+# Self-hosted, or several environments: keep each sign-in on a profile
+growthbook auth login --web --profile staging --server-url https://gb.staging.example.com/api
+
+growthbook auth login --web --no-browser   # print the sign-in URL instead of opening a browser
+growthbook auth token                      # print a valid access token (a secret), for scripts and other tools
+growthbook auth logout                     # revoke the sign-in (default and active profile) and clear stored credentials
+```
+
+A browser sign-in ranks below credentials given by flag or environment variable and above a stored API key, and is only ever sent to the server it was issued by. If it applies but has expired, been revoked, or cannot be read from the keychain, the command stops with an error instead of continuing as a stored API key. A profile holds one server's credentials: sign in to a different server under a different `--profile`. It needs GrowthBook Cloud or a self-hosted server with the OAuth authorization server enabled (the default) and reachable over https. The browser must be on the same machine as the CLI. API keys remain the way to authenticate in CI and other headless environments.
+
 ## Profiles
 
 Profiles let you switch between GrowthBook environments (e.g. cloud, staging, self-hosted), each with its own server URL and API key. Keys are stored in your OS keychain, not in plaintext config.

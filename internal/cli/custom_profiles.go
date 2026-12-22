@@ -65,15 +65,14 @@ func newProfilesUseCmd() *cobra.Command {
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			name := args[0]
-			f, err := customcfg.Load()
+			err := customcfg.Update(customcfg.CommandContext(cmd), func(f *customcfg.File) error {
+				if _, ok := f.Profiles[name]; !ok {
+					return fmt.Errorf("profile %q not found (see `growthbook profiles list`)", name)
+				}
+				f.Current = name
+				return nil
+			})
 			if err != nil {
-				return err
-			}
-			if _, ok := f.Profiles[name]; !ok {
-				return fmt.Errorf("profile %q not found (see `growthbook profiles list`)", name)
-			}
-			f.Current = name
-			if err := f.Save(); err != nil {
 				return err
 			}
 			fmt.Fprintf(cmd.OutOrStdout(), "Active profile is now %q\n", name)
@@ -92,22 +91,21 @@ func newProfilesSetCmd() *cobra.Command {
 		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			name := args[0]
-			f, err := customcfg.Load()
+			err := customcfg.Update(customcfg.CommandContext(cmd), func(f *customcfg.File) error {
+				if f.Profiles == nil {
+					f.Profiles = map[string]customcfg.Profile{}
+				}
+				prof := f.Profiles[name]
+				if serverURL, _ := cmd.Flags().GetString("server-url"); serverURL != "" {
+					prof.ServerURL = serverURL
+				}
+				f.Profiles[name] = prof
+				if f.Current == "" {
+					f.Current = name
+				}
+				return nil
+			})
 			if err != nil {
-				return err
-			}
-			if f.Profiles == nil {
-				f.Profiles = map[string]customcfg.Profile{}
-			}
-			prof := f.Profiles[name]
-			if serverURL, _ := cmd.Flags().GetString("server-url"); serverURL != "" {
-				prof.ServerURL = serverURL
-			}
-			f.Profiles[name] = prof
-			if f.Current == "" {
-				f.Current = name
-			}
-			if err := f.Save(); err != nil {
 				return err
 			}
 			// The secret comes from the inherited global --bearer-auth flag.
@@ -131,21 +129,25 @@ func newProfilesRemoveCmd() *cobra.Command {
 		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			name := args[0]
-			f, err := customcfg.Load()
+			ctx := customcfg.CommandContext(cmd)
+			// Before the profile is deleted: the sign-in's metadata lives on it.
+			if _, err := customcfg.LogoutOAuth(ctx, name); err != nil {
+				return err
+			}
+			err := customcfg.Update(ctx, func(f *customcfg.File) error {
+				if _, ok := f.Profiles[name]; !ok {
+					return fmt.Errorf("profile %q not found", name)
+				}
+				delete(f.Profiles, name)
+				if f.Current == name {
+					f.Current = ""
+				}
+				return nil
+			})
 			if err != nil {
 				return err
 			}
-			if _, ok := f.Profiles[name]; !ok {
-				return fmt.Errorf("profile %q not found", name)
-			}
-			delete(f.Profiles, name)
-			if f.Current == name {
-				f.Current = ""
-			}
 			_ = customcfg.DeleteProfileSecret(name)
-			if err := f.Save(); err != nil {
-				return err
-			}
 			fmt.Fprintf(cmd.OutOrStdout(), "Removed profile %q\n", name)
 			return nil
 		},

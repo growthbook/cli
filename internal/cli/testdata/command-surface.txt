@@ -61,8 +61,9 @@ growthbook audits get-event  [--id]
 growthbook audits list  [--before --entity-id --entity-type --limit]
 growthbook audits list-events  [--after --before --events --limit]
 growthbook auth
-growthbook auth login
+growthbook auth login  [--no-browser --web]
 growthbook auth logout
+growthbook auth token
 growthbook auth whoami
 growthbook auto-runs
 growthbook auto-runs append-artifact  [--body --body-param.action --body-param.by --body-param.detail --body-param.external-id --body-param.id --body-param.kind --body-param.label --id]
