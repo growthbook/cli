@@ -26,7 +26,8 @@ import (
 // Profile is one named environment. The secret is stored in the OS keychain
 // (key profileSecretKey(name)), not on disk.
 type Profile struct {
-	ServerURL string `yaml:"server_url,omitempty"`
+	ServerURL string        `yaml:"server_url,omitempty"`
+	OAuth     *OAuthSession `yaml:"oauth,omitempty"`
 }
 
 // File is the on-disk custom config, kept beside the generated config.yaml.
@@ -34,6 +35,8 @@ type File struct {
 	Current            string             `yaml:"current,omitempty"`
 	Profiles           map[string]Profile `yaml:"profiles,omitempty"`
 	MigratedFromLegacy bool               `yaml:"migrated_from_legacy,omitempty"`
+	// OAuth is the browser sign-in used when no profile is active.
+	OAuth *OAuthSession `yaml:"oauth,omitempty"`
 }
 
 // Path returns the on-disk location of the custom config (cli.yaml), where
@@ -74,7 +77,8 @@ func Load() (*File, error) {
 	return &f, nil
 }
 
-// Save writes the custom config (0600, dir 0700).
+// Save writes the custom config (0600, dir 0700). It replaces the file by
+// rename, so a concurrent Load never sees it half-written.
 func (f *File) Save() error {
 	p := filePath()
 	if p == "" {
@@ -87,7 +91,19 @@ func (f *File) Save() error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(p, data, 0o600)
+	tmp, err := os.CreateTemp(filepath.Dir(p), filepath.Base(p)+".*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name())
+	if _, err := tmp.Write(data); err != nil {
+		_ = tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), p)
 }
 
 // Names returns the profile names, sorted.
@@ -113,12 +129,13 @@ func SetProfileSecret(name, secret string) error {
 func DeleteProfileSecret(name string) error { return config.DeleteKeyringValue(profileSecretKey(name)) }
 
 // bearerFromProfile records whether applyProfile injected the bearer credential
-// from the active profile's keyring entry. whoami reads it to label the source
-// as keyring rather than env (env is only the injection mechanism).
+// from stored credentials: the active profile's keyring entry or a browser
+// sign-in. whoami reads it to label the source as keyring rather than env (env
+// is only the injection mechanism).
 var bearerFromProfile bool
 
-// BearerFromProfile reports whether the active profile supplied the bearer
-// credential during startup.
+// BearerFromProfile reports whether stored credentials (a profile key or a
+// browser sign-in) supplied the bearer credential during startup.
 func BearerFromProfile() bool { return bearerFromProfile }
 
 // activeProfileName resolves which profile applies: explicit --profile flag,
@@ -169,8 +186,9 @@ func warnIfDeprecated(cmd *cobra.Command) {
 	}
 }
 
-// applyProfile injects the active profile's server URL and secret, preserving
-// the precedence flag > env > profile.
+// applyProfile injects the active profile's server URL and credential,
+// preserving the precedence flag > env > browser sign-in > profile key. With no
+// active profile, only the default slot's browser sign-in applies.
 func applyProfile(cmd *cobra.Command) error {
 	f, err := Load()
 	if err != nil {
@@ -178,17 +196,19 @@ func applyProfile(cmd *cobra.Command) error {
 	}
 	name, explicit := activeProfileName(cmd, f)
 	if name == "" {
-		return nil
+		_, err := applyOAuth(cmd, f, "")
+		return err
 	}
 	prof, ok := f.Profiles[name]
 	if !ok {
-		if explicit {
+		// `auth login --web --profile <new>` creates the profile it signs in to.
+		if explicit && !isWebLogin(cmd) {
 			return fmt.Errorf("profile %q not found (see `growthbook profiles list`)", name)
 		}
 		return nil
 	}
 
-	if prof.ServerURL != "" && !serverSelectedByFlag(cmd) {
+	if prof.ServerURL != "" && !ServerSelectedByFlag(cmd) {
 		if fl := cmd.Flags().Lookup("server-url"); fl != nil {
 			if err := cmd.Flags().Set("server-url", prof.ServerURL); err != nil {
 				return err
@@ -196,7 +216,10 @@ func applyProfile(cmd *cobra.Command) error {
 		}
 	}
 
-	if !flagChanged(cmd, "bearer-auth") && os.Getenv("GBCLI_BEARER_AUTH") == "" {
+	if applied, err := applyOAuth(cmd, f, name); applied || err != nil {
+		return err
+	}
+	if !explicitCredentials(cmd) {
 		if secret := GetProfileSecret(name); secret != "" {
 			_ = os.Setenv("GBCLI_BEARER_AUTH", secret)
 			bearerFromProfile = true
@@ -205,7 +228,13 @@ func applyProfile(cmd *cobra.Command) error {
 	return nil
 }
 
-func serverSelectedByFlag(cmd *cobra.Command) bool {
+func isWebLogin(cmd *cobra.Command) bool {
+	return cmd.CommandPath() == cmd.Root().Name()+" auth login" && flagChanged(cmd, "web")
+}
+
+// ServerSelectedByFlag reports whether a server flag is set, either by the user
+// or by the active profile's injection.
+func ServerSelectedByFlag(cmd *cobra.Command) bool {
 	for _, name := range []string{"server-url", "server", "domain"} {
 		if flagChanged(cmd, name) {
 			return true

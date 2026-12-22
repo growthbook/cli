@@ -2,24 +2,11 @@
 package cli
 
 import (
-	"strconv"
-
-	"github.com/growthbook/cli/v5/internal/flagutil"
-	"github.com/growthbook/cli/v5/internal/sdk"
+	"github.com/growthbook/cli/v5/internal/customcfg"
 	"github.com/spf13/cobra"
 )
 
-// resolvedServerURL mirrors client.NewClient's server resolution so whoami can
-// report the server requests will actually go to: --server-url wins, then a
-// valid --server index into sdk.ServerList, otherwise the default (ServerList[0]).
+// resolvedServerURL reports the server requests will actually go to.
 func resolvedServerURL(cmd *cobra.Command) string {
-	if u, _ := flagutil.GetStringFlag(cmd, "server-url"); u != "" {
-		return u
-	}
-	if s, _ := flagutil.GetStringFlag(cmd, "server"); s != "" {
-		if idx, err := strconv.Atoi(s); err == nil && idx >= 0 && idx < len(sdk.ServerList) {
-			return sdk.ServerList[idx]
-		}
-	}
-	return sdk.ServerList[0]
+	return customcfg.ResolvedServerURL(cmd)
 }
