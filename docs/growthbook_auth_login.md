@@ -11,6 +11,12 @@ with a config file fallback.
 All fields are optional — press Enter to skip any field you don't need.
 Use the configure command for both authentication and global parameters.
 
+With --web, sign in through your browser instead: no API key is created or pasted.
+The CLI stores a short-lived token and renews it automatically. This also works in
+agent mode, where a person approves the sign-in in the browser. Combine with
+--profile <name> (and --server-url for self-hosted) to keep sign-ins for several
+GrowthBook environments.
+
 ```
 growthbook auth login [flags]
 ```
@@ -18,7 +24,9 @@ growthbook auth login [flags]
 ### Options
 
 ```
-  -h, --help   help for login
+  -h, --help         help for login
+      --no-browser   With --web, print the sign-in URL instead of opening a browser
+      --web          Sign in with your browser instead of entering an API key
 ```
 
 ### Options inherited from parent commands
