@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 4c8e0331-b838-4af2-bf59-101dac30ada4
 management:
-  docChecksum: 863f1b5b4ebd10c3ea921869741ebc06
+  docChecksum: c0eb9ff74db5827b90550b6b647b8643
   docVersion: 5.2.0
   speakeasyVersion: 1.794.0
   generationVersion: 2.930.0
-  releaseVersion: 5.1.0
-  configChecksum: f234fe96f20756380df1ea8d32eb8509
+  releaseVersion: 5.1.1
+  configChecksum: 2b70790ed3de03632f5b43dbf39e1878
   repoURL: https://github.com/growthbook/cli.git
   installationURL: https://github.com/growthbook/cli
 persistentEdits:
-  generation_id: e8b6f5d9-35c7-4e3a-88eb-f40df30febaa
-  pristine_commit_hash: 1e59e446c086abcb665a1fad37c04a7d8a8d4b5f
-  pristine_tree_hash: 55270f4bb5903ac5e7b508b8c20b794080818ff5
+  generation_id: 46fe8bfd-482d-40b1-8f61-a7e11bf461af
+  pristine_commit_hash: dc23b2223000951be755e613be33ff477b9ba415
+  pristine_tree_hash: 9dc77e35d6f70d6b2c13206626b0e8683e246e07
 features:
   cli:
     additionalProperties: 0.0.1
@@ -615,8 +615,8 @@ trackedFiles:
     pristine_git_object: 2e977f6618a10743ecc1cb780aa8d357b7164def
   internal/cli/customfields/createcustomfield.go:
     id: 40aa17332554
-    last_write_checksum: sha1:8f249cab6317fd48569d700b990d165a104ea283
-    pristine_git_object: 60007895ea46595b7df71b5ec08360856463de45
+    last_write_checksum: sha1:4f9d3c4ea85fd2069cc3b3cc652baf30521393e5
+    pristine_git_object: 071b86de4020a8497d9835d1d612a4055cc5b72b
   internal/cli/customfields/deletecustomfield.go:
     id: fcc0a9d43de2
     last_write_checksum: sha1:7e491a30ea82be0d0f03946f657b9908acc1909a
@@ -635,8 +635,8 @@ trackedFiles:
     pristine_git_object: b963e436fee6c94225f9aac7ebedd8988673b970
   internal/cli/customfields/updatecustomfield.go:
     id: c9edb3c6deb3
-    last_write_checksum: sha1:743d2d86c396b88db4809c6cef226e99b80dfe01
-    pristine_git_object: 8ab1da65b88ed7f708a03e23a7787f7ea0e5e62a
+    last_write_checksum: sha1:c9880f9caff6cf79ef456f481d59847126fe8361
+    pristine_git_object: 162a2d5f34047d45179bc638cbdfb24d394ccdd6
   internal/cli/customhooks/create.go:
     id: bf3b925c83f9
     last_write_checksum: sha1:e2d9d00db0d8bd16f0518ecf35252a61b2044ce9
@@ -667,8 +667,8 @@ trackedFiles:
     pristine_git_object: 6c0fc4b228b726ade8c6a6b00f2c546f08794bcd
   internal/cli/customhooks/testcustomhook.go:
     id: 6435e5f53496
-    last_write_checksum: sha1:f5a5d040abbdc873cd74b4d54ebcb4843fa0259e
-    pristine_git_object: 1aac7a6965a840519b595a9cfecf4479440c3992
+    last_write_checksum: sha1:16f12783541aa2d63bd6c3ec36013dbacbc2b328
+    pristine_git_object: b29ef5e3df8e3cd1f27b92b4550878e7d7c1ff78
   internal/cli/customhooks/updatecustomhook.go:
     id: 79a90da75a92
     last_write_checksum: sha1:21071e0937714ed2e29afa3b077bfcae4ae6e562
@@ -987,8 +987,8 @@ trackedFiles:
     pristine_git_object: 88b0c156e07a7f92f5dd0922b4b60656550158c2
   internal/cli/factmetrics/create.go:
     id: 2be35afee8be
-    last_write_checksum: sha1:c401a0e0601526ff0ae6e0915ec03481711e835e
-    pristine_git_object: 3ead0aa94f9fa25b30753243789a800f0a700c44
+    last_write_checksum: sha1:cfd8f53c004c56b34bb1634adaf4c2ca75748167
+    pristine_git_object: 79926a11c6c085e4b842df0ad5711b368cdb9764
   internal/cli/factmetrics/createanalysis.go:
     id: 843449db3307
     last_write_checksum: sha1:8b37addbd03f2fa85b3b31a4efd59881a81c7e73
@@ -1011,8 +1011,8 @@ trackedFiles:
     pristine_git_object: d15d2ccd203643326a68481159da1e08ae64b7f9
   internal/cli/factmetrics/updatefactmetric.go:
     id: bccd2fde5452
-    last_write_checksum: sha1:353d394f0a8b88d7bf92699737ab1d32bb2e9e39
-    pristine_git_object: 2fe79e74280e1a4ae534671ba210970e8938ca53
+    last_write_checksum: sha1:7f34afe42eb05a64ad72d86e1a78293805251aac
+    pristine_git_object: 5cf04e7fe21452b3f9d638eaf07a7892a62609fa
   internal/cli/facttables/bulkimport.go:
     id: c8f7d1068918
     last_write_checksum: sha1:d0ab75295e97bd4284a6a0d43774f5b6218ace00
@@ -1407,8 +1407,8 @@ trackedFiles:
     pristine_git_object: c5390261cbe667511099fd4a21b70b1a5bdf6ebd
   internal/cli/holdouts/createholdout.go:
     id: d34d7dd1bf05
-    last_write_checksum: sha1:f78a627d7b9fd0294b4a629fb1e7461c9ea8a90d
-    pristine_git_object: c6bf5a679150dc2b18fe9bed8c2d9cdbc90736c1
+    last_write_checksum: sha1:8a2da2404851af64e6175097bacb0f382a0586d2
+    pristine_git_object: f572f0e1620dd61596411cca51ed7a1d78a544fc
   internal/cli/holdouts/getholdout.go:
     id: 965da5989878
     last_write_checksum: sha1:4a760c26face34894e79b7abdab7f0b7ed8440a5
@@ -1435,8 +1435,8 @@ trackedFiles:
     pristine_git_object: 5fecd7edb000359dbd456949f514de4b367295ee
   internal/cli/holdouts/updateholdout.go:
     id: 9c609b5469af
-    last_write_checksum: sha1:e2c6346773f1f4cc7c55c0f0a6a7481a943d7b09
-    pristine_git_object: 7a4d4ff045f5666a6193b09c9d66b4089fae9da0
+    last_write_checksum: sha1:5d53ae403d4a49cd6b68ca30cf30c0606260b362
+    pristine_git_object: cb1424220cb75fa2f29d7afe6c559e277975f31d
   internal/cli/informationschematables/refresh.go:
     id: e7b5183f73be
     last_write_checksum: sha1:624b4c5eea3454cd4486b00b482eb361fc232826
@@ -1695,8 +1695,8 @@ trackedFiles:
     pristine_git_object: b18d811e1718571e1eb5ea79f5fdc41024156806
   internal/cli/populations/createpopulation.go:
     id: 0a8329f59966
-    last_write_checksum: sha1:f2e13d309c50340713e30094107a0af27d2241c0
-    pristine_git_object: 327cd5f40f86444ae86c176cf811714d09098713
+    last_write_checksum: sha1:73b96402fe90be9b36405bde3991fd46c1e66d8a
+    pristine_git_object: d7117e1241e6c503f82dc61be1ca23b4e8e7dcf4
   internal/cli/populations/deletepopulation.go:
     id: bab815dce2a6
     last_write_checksum: sha1:60b3231cea43334782e5b57b01208deb27dba2e6
@@ -1715,8 +1715,8 @@ trackedFiles:
     pristine_git_object: 5bff9a1aafafb8d900deb9783151b723b0d4d1c7
   internal/cli/populations/updatepopulation.go:
     id: fbadb5652a59
-    last_write_checksum: sha1:7e0695302bafaed0c7a416ba7ffa1650c3c07cb0
-    pristine_git_object: 39c83711ab93b8f0d1e3f933d0dfa9dcb7d2545c
+    last_write_checksum: sha1:1b22fde1920710343bafa8fd30c3f6bd62f88b13
+    pristine_git_object: 00aa7233bf1369d44a1f0d9f2e05d9987ef19d5e
   internal/cli/projects/create.go:
     id: f6ad4fffabe8
     last_write_checksum: sha1:dcb63da268ee43f0417f02096d0d24062eb678c5
@@ -2311,8 +2311,8 @@ trackedFiles:
     pristine_git_object: 59c3025103d54c2122f7ec06ed7ff87e5399be61
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:f0af8bef3ea7ba93680d64bc3a55502db3425a69
-    pristine_git_object: 83be51e4e82a7eededa4d80c74548ddb890045df
+    last_write_checksum: sha1:edaa3084e90c2dde759ddab5338b3c681b2327ad
+    pristine_git_object: 21374b5507535533fa1b39b67cb8884e9e18fc67
   internal/cli/visualchangesets/addvisualchange.go:
     id: fdbcb9d69b23
     last_write_checksum: sha1:e443b9c3364fe6a4135e4779d861d7d17eeaa162
@@ -2523,8 +2523,8 @@ trackedFiles:
     pristine_git_object: 2060bd7a29b4491f0ddff959f0bee4802a836296
   internal/sdk/factmetrics.go:
     id: d5b6acf33cbd
-    last_write_checksum: sha1:09aa532a1980ab79f29598a66e46c4dfc81c96b1
-    pristine_git_object: dcca8021a7b91c74f81eb68202d649bb40c1a15e
+    last_write_checksum: sha1:66a9d46a2a0cd640e7607eb75527b664407fa5ac
+    pristine_git_object: ac9d7da4594d51aacdbae7926d880a45ec8194ad
   internal/sdk/facttables.go:
     id: 60ea14bdf5f5
     last_write_checksum: sha1:4c2a7dd1631dce881470e41db4ac9b213a10923a
@@ -2615,8 +2615,8 @@ trackedFiles:
     pristine_git_object: 497d40ab498a6652c0de73387e4b7b98bc33cfa7
   internal/sdk/models/components/analyticsexploration.go:
     id: 535ee3746a4e
-    last_write_checksum: sha1:34eed005966c1cc214ca3b7d133a6dbce2df6341
-    pristine_git_object: 86589a2c3426a0a62ba0f31536bfe8196287a05d
+    last_write_checksum: sha1:ff3dd8fc5ec9a1e98f45e370af4bae4faeb7e860
+    pristine_git_object: 55698b6eebb6bc303024e80ca8a90770fa989c2a
   internal/sdk/models/components/apierrorchecklistincompletedetails.go:
     id: 1c37c25ed222
     last_write_checksum: sha1:bc78e7d002587306ffa2a0374c42800183e5615d
@@ -2685,6 +2685,10 @@ trackedFiles:
     id: 4eb23b5e78d8
     last_write_checksum: sha1:6a8017fcd6190118fc1aafddd6fdb994fe2d316d
     pristine_git_object: 4b81d8d998f4599af10def717056a6fc0caad20f
+  internal/sdk/models/components/blockdategranularitymetric.go:
+    id: a023ffc44588
+    last_write_checksum: sha1:b003969284933cf50f6a7750859765ee346c4880
+    pristine_git_object: eec8b15524d4807006137b1c09b85d7695a8cd33
   internal/sdk/models/components/bulkimporterror.go:
     id: b8d152b3e65f
     last_write_checksum: sha1:5a5f947e66fc3adf751a64d110e440e3167f1786
@@ -2811,40 +2815,36 @@ trackedFiles:
     pristine_git_object: 8f7391052a65b5c379475145b8881a2f4044f3b6
   internal/sdk/models/components/customfield.go:
     id: 97c8e44eb72d
-    last_write_checksum: sha1:845447c1f0ca42774d723e3796c02081b0876bcd
-    pristine_git_object: 2016302b3cb96c8d132116046927b0d4852b3f63
+    last_write_checksum: sha1:9bb92cd5676e7c57df731cd988afcf48326b5845
+    pristine_git_object: 3fdda64c32d2a6e6455b6372877d7c7126aae4c2
   internal/sdk/models/components/customhook.go:
     id: b688dd288848
     last_write_checksum: sha1:65d717e9e8f363a488f017a17704ba5f48bd00f5
     pristine_git_object: 506bd9268508d692454ce507de7ef68fd62660ac
   internal/sdk/models/components/dashboard.go:
     id: 109e32a9f261
-    last_write_checksum: sha1:7677b4b8db175661d0a04fca9bfe85e33c0fec8f
-    pristine_git_object: 2c5cbb730f014c47729c2659088ddde2e1980939
+    last_write_checksum: sha1:3a8807b5d06185ab5f00b3c657fbdc0917ea123e
+    pristine_git_object: 3142281dba423c112961e07036c07dba4acee8df
   internal/sdk/models/components/dashboardblock.go:
     id: d1e4196dc774
-    last_write_checksum: sha1:4d5fe62b18ad5258b40dc3a7d08711b76680bf63
-    pristine_git_object: db0571544b09df5f2ab600bc84b58d61c7a8bf00
+    last_write_checksum: sha1:6ac622eb933eeb8343da0adc9c746616cd685bf7
+    pristine_git_object: 13ec71271f2cc16a585e08cbfae21e34667e19a0
   internal/sdk/models/components/dashboardblockinput.go:
     id: 680a61e982f1
-    last_write_checksum: sha1:d0444670f7de713a0dabf18bd4b0baff4704b2fa
-    pristine_git_object: e844f96b225c2b8e3b751bd1314fe77c514f1281
-  internal/sdk/models/components/dashboardblockinputshowasmetric2.go:
-    id: 06c285a7e132
-    last_write_checksum: sha1:e0ea47be806d244655cfbd4c1600fad5c80bc413
-    pristine_git_object: 658b7fd4e761196969e1ab04ffc6fb17ce4dbdf2
-  internal/sdk/models/components/dashboardblockshowasmetric2.go:
-    id: d4beb363bd40
-    last_write_checksum: sha1:b45494097497178766a1e19bd2c86e2f73bf3fda
-    pristine_git_object: b7203a40bc054a6f762c4eec1ad15fa57b2ddf27
+    last_write_checksum: sha1:c303c1528d0db78ae4ba67d9000c231e4902f994
+    pristine_git_object: 2dfeea335ada45da1e607f56f2e435df5e5de132
+  internal/sdk/models/components/dashboardblockinputlayout12.go:
+    id: cdcab83c81ad
+    last_write_checksum: sha1:8bdf981693665943021435769af3b9ff2a9b4497
+    pristine_git_object: a6d7134981f239752bd5353106da8fa3a782d389
+  internal/sdk/models/components/dashboardblocklayout12.go:
+    id: 675c359137af
+    last_write_checksum: sha1:3668cfe2c5c04f1a8bf4157d7265f8cbbed529ed
+    pristine_git_object: b61e8a770e97b9a08357743ffe35e314b6015ef5
   internal/sdk/models/components/dashboarddraft.go:
     id: d434a8bca068
     last_write_checksum: sha1:b9e10dc0ce3fa65a6cb90d7004db6be8eea7e2d2
     pristine_git_object: d031d7ac3ad90a685c6c9005736ae10c03e91267
-  internal/sdk/models/components/dashboardslicemetric.go:
-    id: d2a37cc331be
-    last_write_checksum: sha1:6e6fcc475ce3d05c81217ad78564b3f10b6ee1c1
-    pristine_git_object: 0f940a7186af79a00777643b0b7856d3313ccc4c
   internal/sdk/models/components/databricksconnection.go:
     id: 99291d90ebb1
     last_write_checksum: sha1:8588f58a227626327c9c162a1605008136567dd1
@@ -2891,8 +2891,8 @@ trackedFiles:
     pristine_git_object: 007d91a554eecf536bae1d8846c79de46fc9a269
   internal/sdk/models/components/experiment.go:
     id: 7aecb7ad7e2c
-    last_write_checksum: sha1:64d2494c551aeee7f8c821e1d4c51794ca2482dc
-    pristine_git_object: 2439c0937be0c7b29536c5c7af7bfdfa1fa21358
+    last_write_checksum: sha1:77127dacc4ca0224f5e46e6ba29e9d6c3a86ce02
+    pristine_git_object: 67dea2fa11c38e75af5c60bc6001617dd7a326fe
   internal/sdk/models/components/experimentanalysissettings.go:
     id: d6ce8157dd69
     last_write_checksum: sha1:a7b7aaa47a42dbc9fb15be83e2b9b48308489f4f
@@ -2931,12 +2931,12 @@ trackedFiles:
     pristine_git_object: 1e204c59fb62ee7835ac78a8310e63b79a99c7c0
   internal/sdk/models/components/experimentwithenhancedstatus.go:
     id: e48231cf9d2a
-    last_write_checksum: sha1:ba9d39b90027e66aa4623d32811006befa534814
-    pristine_git_object: 8c4cc01adb2072af31cb0e263e2cd7678d921233
+    last_write_checksum: sha1:1f43ff8298eee63f602cebe8571a5dad2e5bb457
+    pristine_git_object: 878b1f4da5ebfef67b0eb23bfa1879a72f4647da
   internal/sdk/models/components/explorationpopulationunion.go:
     id: 7ddde1aa9043
-    last_write_checksum: sha1:c06ce92f6336dd1d47f01f1a3e77bd8f326dfbcc
-    pristine_git_object: 7a99e8a86033d1fbf8eac08eaf9606683fee7480
+    last_write_checksum: sha1:6c5a69450a2b8f38fd51f1948227f527c7fbfa2b
+    pristine_git_object: 3c5af0c48e94e0b0d1c361f856929f931b6ca39f
   internal/sdk/models/components/factmetric.go:
     id: b69202d41e56
     last_write_checksum: sha1:2df56202ae5c42bfa6f4e465e7332a363677541d
@@ -3051,8 +3051,8 @@ trackedFiles:
     pristine_git_object: fd90aaa94f34200c5cda3772cbdfecaeb636777d
   internal/sdk/models/components/holdout.go:
     id: 5a1dc194aac4
-    last_write_checksum: sha1:b7b66c1f5f0cffc0eca40a6562d8d246e98b6c0c
-    pristine_git_object: 8ecc2ce1d87c22b047469463402dae11fc523597
+    last_write_checksum: sha1:06c2e2f9e0b090f2633deeac113ed49c567d8e57
+    pristine_git_object: f01c3a967ce9cda777cac478f5935275a1c0fa23
   internal/sdk/models/components/httpmetadata.go:
     id: 2e30cdb779b3
     last_write_checksum: sha1:01a20fcff33179809ff9920ee431c7adabbd98f1
@@ -3163,8 +3163,8 @@ trackedFiles:
     pristine_git_object: 8f837e526cc580645607f1cf1359c98c40171a93
   internal/sdk/models/components/population.go:
     id: 0001bd64e2c9
-    last_write_checksum: sha1:39af73af9fef11b432f421ef32a6fd270d9d0358
-    pristine_git_object: 1d9784c7387152ce5ee50fb52d73269e5b6867cf
+    last_write_checksum: sha1:b3fafd212c06e64b17a01492f096097ccafc29eb
+    pristine_git_object: e94d46b653c6f5d9f0f1ee87bc654bfaeb236a57
   internal/sdk/models/components/postgresconnection.go:
     id: b15f40c3be5d
     last_write_checksum: sha1:47300add771ed88320f78ea749d5f192fc1f3b44
@@ -3483,32 +3483,32 @@ trackedFiles:
     pristine_git_object: bb4db61835ffff44169248b9e57331002d94d4fe
   internal/sdk/models/operations/createcustomfield.go:
     id: 3b9d74d0cf95
-    last_write_checksum: sha1:32c9bea3a0a088cafbf0a8a272374507c52fdb6a
-    pristine_git_object: 5ea5df8aedb274ec63c8205a5dfd68565571740e
-  internal/sdk/models/operations/createdashboarddimensionmetricslice.go:
-    id: 8867dd76905b
-    last_write_checksum: sha1:848596090baa52a9154f0316b51c3c7f41b0a01b
-    pristine_git_object: e28f595247ee3e44050d5dbf17ed5fb02bb2d6e4
+    last_write_checksum: sha1:f71a862f926659968f86267b1b7ad394ab0fc0a8
+    pristine_git_object: 34330235d731b61e55eaeb45f1e1c45be2088863
+  internal/sdk/models/operations/createdashboarddimensionmetricdate.go:
+    id: 9a80e118efaa
+    last_write_checksum: sha1:c68ad7ad7ce4d615ca08bb1c3833e6ee303693d6
+    pristine_git_object: 491792c0b026a617576eecd570aed004341e2b5b
   internal/sdk/models/operations/createdashboardresponse.go:
     id: b3848a0e1b2c
-    last_write_checksum: sha1:62da875eb43e1c9539c7cbeb44b315fbe8d1b83b
-    pristine_git_object: 658db4d20765c29812f5a85b46511fda0051156f
-  internal/sdk/models/operations/createdashboardv2dimensionmetricslice.go:
-    id: 6f9f6d06cf8e
-    last_write_checksum: sha1:3fc8d84ba1e43ee25fa5c559a0c170fcd611455a
-    pristine_git_object: d055128b516cb4c12b5b7eb5cbe048f7fcbe5002
+    last_write_checksum: sha1:5356cd1da90e62cdfdbc14ba3ee96a7f599be034
+    pristine_git_object: 06c920171847f0fe271c32d006dc49857424aac3
+  internal/sdk/models/operations/createdashboardv2dimensionmetricdate.go:
+    id: 3faf07fdb32c
+    last_write_checksum: sha1:2b28beedac98cca31f9fe6b7b637003308e0a796
+    pristine_git_object: 6420a6fb7dc1f81cb9c71c866918af7ab4a7cb4b
   internal/sdk/models/operations/createdashboardv2response.go:
     id: 8bb980955135
-    last_write_checksum: sha1:2e90647b56e1524799f5c22ec673b23462959130
-    pristine_git_object: 4e94521571f070439bfb2942965c020ff13df4fb
+    last_write_checksum: sha1:bf616407e14b1005306daf1cc126067431a33c42
+    pristine_git_object: bb6be5be4d1386fb6354142ac29a1540c4cb66d1
   internal/sdk/models/operations/createexperimenttemplate.go:
     id: aec74dde47aa
     last_write_checksum: sha1:a2836bd3416b9c0b8904e44f6c26d0663f38e6d3
     pristine_git_object: bbd087d3450ab1dca67c4ee4bfeb3271b760a81c
   internal/sdk/models/operations/createholdout.go:
     id: 869c29b0688d
-    last_write_checksum: sha1:34fdd7667d3f2b8126f896e0e4ab0a1cbcfa2bae
-    pristine_git_object: eab0e0a9dc1b4090e0c80e6cdf1c578f2c0cca90
+    last_write_checksum: sha1:26b8a6cd94547e5990ababc79c46cfe3aeb73304
+    pristine_git_object: d0ee3e46505de8e3b785f3e0221832f23f950e5f
   internal/sdk/models/operations/createinterleaving.go:
     id: f45e84f3fca4
     last_write_checksum: sha1:ddcaf158419ef62e502897c29d1b0d50c8272311
@@ -3527,8 +3527,8 @@ trackedFiles:
     pristine_git_object: 27bd186895e9d6e1fdba0c742f0de2f2aba6746f
   internal/sdk/models/operations/createpopulation.go:
     id: e8457bb838f6
-    last_write_checksum: sha1:cf53e1b8b50632fae5225e44c7af8111a9860827
-    pristine_git_object: d11d1d690b44d42985732b61f26318779f2b224f
+    last_write_checksum: sha1:02a03954c9319eadc76fb19bca362e2db6afbd6e
+    pristine_git_object: 0b1d122959acf72800217ccf8f86a3862152537c
   internal/sdk/models/operations/createrampscheduletemplate.go:
     id: f6491ad8760e
     last_write_checksum: sha1:18b5104b6e6a016e0658ddd94809c2092ce06cbb
@@ -3843,8 +3843,8 @@ trackedFiles:
     pristine_git_object: c5e00f9dcd27e012718435ac901468efae6bf60c
   internal/sdk/models/operations/getcontextualbanditresults.go:
     id: 77c6e8a346fc
-    last_write_checksum: sha1:f322f256bd6908d716b3ac0f09cbe4ecb8dd83a5
-    pristine_git_object: fbeea2aaa574873ff5a98e45a6b5a7ad877c8530
+    last_write_checksum: sha1:6fd614f4f41a2146c2038befc6d3bf8d733e1825
+    pristine_git_object: 491101017e193229cadb282800f15a9e0c5cee9b
   internal/sdk/models/operations/getcontextualbanditsnapshot.go:
     id: 455c86a36001
     last_write_checksum: sha1:1ed20dde6e63a9a0d6c145610691bd6208212a00
@@ -4587,8 +4587,8 @@ trackedFiles:
     pristine_git_object: 1fd60dea0c66744c37bfb24184b01665d516f11a
   internal/sdk/models/operations/postdatasourceexploration.go:
     id: 6c879d0cf2c3
-    last_write_checksum: sha1:ad75cd864d703a5c2a09cbf869f3090de63169fa
-    pristine_git_object: 43750d13381c4597d061cf02e54ad8de99c52bdf
+    last_write_checksum: sha1:2f32915bb39ef459e9ce377ab27e23dbf886d78b
+    pristine_git_object: b35272729a309abf6ffc107c55fc01d689b9ef18
   internal/sdk/models/operations/postdatasourceinformationschemarefresh.go:
     id: 7687682c50ca
     last_write_checksum: sha1:b53bd885cf8a67ce872396e56a413bc08eb9cab8
@@ -4611,8 +4611,8 @@ trackedFiles:
     pristine_git_object: e713c8cbb10775ab4da2221ce789fbaa16840bfe
   internal/sdk/models/operations/postexperiment.go:
     id: 627b78d51960
-    last_write_checksum: sha1:393ffbcab626b081094057002534fb9699af4bcb
-    pristine_git_object: ebab291cdda7aaa261ecf16d41122e615f983b83
+    last_write_checksum: sha1:6ca4e2939e953aeae00649751605fadbaf049750
+    pristine_git_object: cf8da35816bf36f6f724d048d94a4120f0c66b89
   internal/sdk/models/operations/postexperimentarchive.go:
     id: 5115fcc2196f
     last_write_checksum: sha1:fe44e8bcba02f75e0ecf28114948145c5f9f3e18
@@ -4659,8 +4659,8 @@ trackedFiles:
     pristine_git_object: 5ad46cbe035b541e2242a47bc58449dba823c03d
   internal/sdk/models/operations/postfacttableexploration.go:
     id: 57b5b33196ad
-    last_write_checksum: sha1:4d39aaedd0c509835599635d99d1cfd1294e6dc6
-    pristine_git_object: fa8cf8e4846e6a69c3fb809d6f4b0387abf1a9e6
+    last_write_checksum: sha1:aa0ebc5e2da34ee7622a0d80b76ab3f58c84dfd6
+    pristine_git_object: a5d81e9124975dbb406848bec7efab2af7f09ec4
   internal/sdk/models/operations/postfacttablefilter.go:
     id: 93b8eacca6e4
     last_write_checksum: sha1:79b0837f95d1a7eb6ce7aad21c03a8b385dd0e4d
@@ -4779,24 +4779,24 @@ trackedFiles:
     pristine_git_object: 656abba85b44ce8c182f38724a2afedaa25f66af
   internal/sdk/models/operations/postfunnelexploration.go:
     id: 449e5f49551a
-    last_write_checksum: sha1:bf6c3a8a5a1839054cdf3cc3dccb9659bbd35664
-    pristine_git_object: d3023e31574e3191d740cac80f407a852eec305c
+    last_write_checksum: sha1:0c3214f405e6478bef1f28daf1bb45508af26660
+    pristine_git_object: 5db5193ba473059bdf364ec5741af67481b04079
   internal/sdk/models/operations/postinformationschematablerefresh.go:
     id: 6f7f2aaac6c1
     last_write_checksum: sha1:2d395d6309f6981a2a90b7a3502123af0f25c9b2
     pristine_git_object: 83224ceb047b7ae185c499a4a03ca5cc81da4c78
   internal/sdk/models/operations/postjourneyexploration.go:
     id: 970bdda314ca
-    last_write_checksum: sha1:21bec3e0d5a73b32093c4e290e63b3837f8d48fd
-    pristine_git_object: 17aa7ca24b344733651bdc9a6e708ed34266c33a
+    last_write_checksum: sha1:64ff8670d4cf6a00ea30919c48a0f7c9f38fffc7
+    pristine_git_object: 4af72fc4785165e8b293fe0277184a5cad2b3a36
   internal/sdk/models/operations/postmetric.go:
     id: cf733cf0a5ff
-    last_write_checksum: sha1:d0547404289f379523e90ef596fd9e49e1e30b51
-    pristine_git_object: d6615c1c04ee5eb58ca93ace119625769567b349
+    last_write_checksum: sha1:0a0d7ff06d154880bbff3864c05188bfdd684d3b
+    pristine_git_object: 080f113a0d7e8873b2eb69c7a78d354887a62f5a
   internal/sdk/models/operations/postmetricexploration.go:
     id: 59293604a362
-    last_write_checksum: sha1:4dc2fdd036ff0141fdd8ffd7d43ef182748f5906
-    pristine_git_object: 0be8c28aab30fcdd037d2da45736a1f9b02355cf
+    last_write_checksum: sha1:011b02c4487e761bb627c0787c7d5ba04a6c2657
+    pristine_git_object: c76217c4e3f40ad2d6b2486635af8cd0cca593da
   internal/sdk/models/operations/postnamespace.go:
     id: 3391ad305b24
     last_write_checksum: sha1:03f983867dca3e938b048a126cb06f1ceb46a8f0
@@ -4967,8 +4967,8 @@ trackedFiles:
     pristine_git_object: cc696f36fb40e837f19cb4125aef44a158066ad3
   internal/sdk/models/operations/postsqlexploration.go:
     id: 4f627738188b
-    last_write_checksum: sha1:d76f47213f7124046ae0c2c5bee5c306d5aeb57c
-    pristine_git_object: 3d630d78bf03ff880903686a5e865004c7299018
+    last_write_checksum: sha1:7ace53e71058700b8171229a4212d508a67ff559
+    pristine_git_object: d1e74cf3d6726d1ec86c4a2776f734a3aa993ce6
   internal/sdk/models/operations/posttopvaluesrefresh.go:
     id: 1b08de10ff47
     last_write_checksum: sha1:7f95bba3351b967764248802c10689b1c7084bc6
@@ -5115,8 +5115,8 @@ trackedFiles:
     pristine_git_object: 1e14755985dcf57619de50fa5a4027ace943496c
   internal/sdk/models/operations/putmetric.go:
     id: df887bc82d8a
-    last_write_checksum: sha1:c30787b217c67146eb0d1d86691b6e972746ad0d
-    pristine_git_object: 3737414714e191005a51cd2a9233e1ddace36891
+    last_write_checksum: sha1:9dc1c88481ce1a09b3b9175e13ca2c48ac2b39b1
+    pristine_git_object: 588d9703269653a47c7a2aeee798dad8ba3c8a71
   internal/sdk/models/operations/putnamespace.go:
     id: cdcb2131e548
     last_write_checksum: sha1:7ec2ecdffd95235f8771e30d25c70e1a204488a3
@@ -5307,8 +5307,8 @@ trackedFiles:
     pristine_git_object: 7825dc8d87c8fb2e1902c6b631b11ec1cf58b40a
   internal/sdk/models/operations/testcustomhook.go:
     id: d7e80283eee2
-    last_write_checksum: sha1:6825861e3cad938c8cca26a54ff369e7a3759be1
-    pristine_git_object: 42153b2890ee56c4d43a401578fbdd14d251c1e5
+    last_write_checksum: sha1:b2e413377411cbed8b14428696a5f0bbf6cc2740
+    pristine_git_object: 5c8535e16cd536a6d0def9ba6b12a3ce29370c32
   internal/sdk/models/operations/togglefeature.go:
     id: b95f36b15fa2
     last_write_checksum: sha1:00e7531629a7ad771a2d6867300debb10d08a09a
@@ -5363,32 +5363,32 @@ trackedFiles:
     pristine_git_object: 0bf951ff60e51aabf2b502cb2a78c00522273193
   internal/sdk/models/operations/updatecustomfield.go:
     id: 99f0a783aedb
-    last_write_checksum: sha1:f08c72d3842e6b6896b7b80314b0e9dc1f681795
-    pristine_git_object: c8ec62435c1faea98f0a1eacc978dc4d1af6966d
+    last_write_checksum: sha1:efd6fd77e9f9dd486dee1c7a81357478aeec4e9e
+    pristine_git_object: 450aceabf6a0bc86a85b1da4aefd53dc1c1b40e1
   internal/sdk/models/operations/updatecustomhook.go:
     id: 853788850d0a
     last_write_checksum: sha1:4414d0709e52a4c4e62213de1520c80cc79d4e42
     pristine_git_object: abd6f63c8f94b804fd65be88febc4d226c034edb
-  internal/sdk/models/operations/updatedashboardblockprevioustimeframelookbackunit2.go:
-    id: 937caaa9c8dc
-    last_write_checksum: sha1:80a4accd72c0820de2890a58db188dbfb81f5b56
-    pristine_git_object: 493282b93e867fa366a88609b84533f9322d0353
-  internal/sdk/models/operations/updatedashboarddimensionmetricslice2.go:
-    id: 9314d82b3d21
-    last_write_checksum: sha1:204cad8572128102d3806e2638d407f68b718187
-    pristine_git_object: d41c95cb8718e623d6e87564be8cf3640fc8667b
+  internal/sdk/models/operations/updatedashboardblockprevioustimeframepredefined1.go:
+    id: 004b54741fda
+    last_write_checksum: sha1:b2192ec084f921404c9c6f18abb6306da71c04d5
+    pristine_git_object: 6644c07be638d7b7a3f3517fc14891e744c6681d
+  internal/sdk/models/operations/updatedashboarddimensionmetricdate2.go:
+    id: 1eacdb891fb6
+    last_write_checksum: sha1:603787bfec78c8e38aa0d7e8bdbeb281c7be326d
+    pristine_git_object: 4278652ecc54eb4eb1db4f8d75093c82803517d1
   internal/sdk/models/operations/updatedashboarddraft.go:
     id: e369b57d566f
     last_write_checksum: sha1:df66bc82e7854f510788ea8c10aca569b9b05a28
     pristine_git_object: 1e3b3547dcecdb759c68c3d92de1bcfeb7f7baab
-  internal/sdk/models/operations/updatedashboardpredefinedfunnel1.go:
-    id: dda06eb0aa2b
-    last_write_checksum: sha1:15f036f00d9f3d550ed9a24b102b2bbca192a0c2
-    pristine_git_object: e0525db2c4d6e3c0b1d9aa540d22bf8d25289c89
   internal/sdk/models/operations/updatedashboardresponse.go:
     id: 5fcf5b593ffb
-    last_write_checksum: sha1:72584c46006060758d8d53d7634a4c67366b5745
-    pristine_git_object: e1f10d353d5d370e12f5f7fffa1ddb707729b1c0
+    last_write_checksum: sha1:ac699fd443831b22abd14aed0b5f784e71c74c3e
+    pristine_git_object: e103c12caaa08aa3e642b705395d3771e6e498da
+  internal/sdk/models/operations/updatedashboardrowfilterfunnel1.go:
+    id: 6779aa485493
+    last_write_checksum: sha1:756a50ca4eb4bab5a567ff21850e169cc32ead0c
+    pristine_git_object: e6f5df669048b7c155ab3714d8a3741d3f4f8e10
   internal/sdk/models/operations/updatedatasource.go:
     id: 1bc8de261306
     last_write_checksum: sha1:2c3befde2943a1b9a7f9157719a4f6c79d2a98e3
@@ -5399,8 +5399,8 @@ trackedFiles:
     pristine_git_object: 613185b31d9f531d616c84b11af6f6478b932305
   internal/sdk/models/operations/updateexperiment.go:
     id: c49b3a9ef5c0
-    last_write_checksum: sha1:c1792b737b70e7d707bc533ed024e1555c202a61
-    pristine_git_object: 9159cc29dcb9f2562650e116176ac0cb691c01b3
+    last_write_checksum: sha1:635028306b9c789a092e07cbf03a479e35af221b
+    pristine_git_object: c5cf690e3c27bdeb88ba6b4820573a137e76be17
   internal/sdk/models/operations/updateexperimenttemplate.go:
     id: 3f6f77c9eeba
     last_write_checksum: sha1:e07c802a23877938d0191f29cf7eda7e6bb31ebb
@@ -5431,8 +5431,8 @@ trackedFiles:
     pristine_git_object: af307bfbb611c847be746bf4b9e93d1d9ad98db6
   internal/sdk/models/operations/updateholdout.go:
     id: b2ef4585cd9e
-    last_write_checksum: sha1:ab8441189b12ed91996240c2d2badbd0432e734c
-    pristine_git_object: 19920d67ef9d0f53f7e70c4e905fcc3efc7e8b6a
+    last_write_checksum: sha1:f009902e39d02356cd84605ea583da473ea25a97
+    pristine_git_object: c3f3a8dc48b06e775c3b0ebcae76963fccf34e93
   internal/sdk/models/operations/updateinterleaving.go:
     id: b22a829fe95f
     last_write_checksum: sha1:61736872931afe7ee13cec8bd84753d2565ccbbd
@@ -5455,8 +5455,8 @@ trackedFiles:
     pristine_git_object: 7a099718243a16e4cd465a12dff5d31451aa43f9
   internal/sdk/models/operations/updatepopulation.go:
     id: 8a922cac3527
-    last_write_checksum: sha1:abcad83b4435e42db0c6ef96d2636f2e8a6c7818
-    pristine_git_object: ed1bf7e73b75739aa8a7d123668b3771e99462c3
+    last_write_checksum: sha1:c1c1cd95b489f3327b3fd25110e8f6c558ee06f0
+    pristine_git_object: 4e943c7ddd1aa8780b4d2c569d8c15d658156beb
   internal/sdk/models/operations/updaterampschedule.go:
     id: adb936f1b2b1
     last_write_checksum: sha1:4cc71ca6c57cbd634dae030bc41b2c46c2cca009
@@ -5743,8 +5743,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:a3bae298747af103be5bd58289615dfd8414b3ce
-    pristine_git_object: 1df2e840c779341814337dce5eeec15609ba3973
+    last_write_checksum: sha1:93f7b2228c7390e5ebf07e7b55a514bede3f4858
+    pristine_git_object: 4fa78a2a94897bacc978ece7d7f6ff59ddb4406f
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:f9df93912e2b5d20eaffddbdb2708ce76ec06445
@@ -8723,7 +8723,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"contextualBanditSnapshot": {"attributes": [], "responses": []}, "overallWeights": [], "results": {"attributes": ["<value 1>", "<value 2>"], "sseTrajectory": [{"numSplits": 774399, "totalSse": 7047.59}], "overall": {"variations": []}, "leaves": [{"leafId": 897096, "updateMessage": "<value>", "error": "<value>", "clauses": [], "variations": [], "contexts": [{"attributes": {"key": "<value>", "key1": "<value>"}, "variations": [{"variationId": "<id>", "users": 2496.21, "mean": 4468.76, "variance": 5665.44}]}]}], "snapshotId": "<id>", "dateCreated": "<value>", "health": {"variations": [], "traffic": null, "srm": {"statistic": 4490.81, "pValue": 3980.85, "degreesOfFreedom": 573440}, "multipleExposures": 7743.99}}, "latest": {"id": "<id>", "status": "error", "error": "<value>", "queries": [{"query": "<value>", "status": "queued", "name": "<value>"}], "runStarted": "<value>", "dateCreated": "<value>", "multipleExposures": 5056.52, "type": "<value>", "triggeredBy": "<value>"}}
+          application/json: {"contextualBanditSnapshot": {"attributes": [], "responses": []}, "overallWeights": [], "results": {"attributes": ["<value 1>", "<value 2>"], "sseTrajectory": [{"numSplits": 774399, "totalSse": 7047.59}], "overall": {"variations": []}, "leaves": [{"leafId": 897096, "updateMessage": "<value>", "error": "<value>", "clauses": [], "variations": [], "contexts": [{"attributes": {"key": "<value>", "key1": "<value>"}, "variations": [{"variationId": "<id>", "users": 2496.21, "mean": 4468.76, "variance": 5665.44}]}]}], "snapshotId": "<id>", "dateCreated": "<value>", "health": {"variations": [], "traffic": null, "srm": {"statistic": 4490.81, "pValue": 3980.85, "degreesOfFreedom": 573440}, "multipleExposures": 7743.99}, "unknownVariations": []}, "latest": {"id": "<id>", "status": "error", "error": "<value>", "queries": [{"query": "<value>", "status": "queued", "name": "<value>"}], "runStarted": "<value>", "dateCreated": "<value>", "multipleExposures": 5056.52, "type": "<value>", "triggeredBy": "<value>"}}
   getContextualBanditLinkedFeatures:
     speakeasy-default-get-contextual-bandit-linked-features:
       parameters:
@@ -10002,7 +10002,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-06-17T10:33:29.173Z", "dateUpdated": "2025-05-03T11:16:53.642Z", "name": "<value>", "description": "fatally and round overspend", "projects": ["<value 1>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>"], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 7429.79, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 4867.15, "coverage": 4456.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-02-24T21:36:00.701Z"}]}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-06-17T10:33:29.173Z", "dateUpdated": "2025-05-03T11:16:53.642Z", "name": "<value>", "description": "fatally and round overspend", "projects": ["<value 1>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>"], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 7429.79, "measurementSize": 4867.15, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 4867.15, "coverage": 4456.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-02-24T21:36:00.701Z"}]}}
   updateHoldout:
     speakeasy-default-update-holdout:
       parameters:
@@ -10012,7 +10012,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-16T19:16:22.108Z", "dateUpdated": "2025-03-10T07:13:27.337Z", "name": "<value>", "description": "punctuation if aw", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": true, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 9965.92, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 144.18, "coverage": 3962.6, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": [], "variations": [], "environments": {}, "linkedFeatures": [{"id": "<id>", "dateAdded": "2026-05-07T21:56:25.710Z"}], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-16T19:16:22.108Z", "dateUpdated": "2025-03-10T07:13:27.337Z", "name": "<value>", "description": "punctuation if aw", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": true, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 9965.92, "measurementSize": 144.18, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 144.18, "coverage": 3962.6, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": [], "variations": [], "environments": {}, "linkedFeatures": [{"id": "<id>", "dateAdded": "2026-05-07T21:56:25.710Z"}], "linkedExperiments": []}}
         "202":
           application/json: {"confirmation": {"id": "<id>", "status": "pending", "actions": [], "summary": "<value>", "url": "https://secondary-mom.name/", "expiresAt": "1759717626891", "response": {"status": 8823.35}, "note": "<value>"}, "message": "<value>"}
   createHoldout:
@@ -10021,7 +10021,7 @@ examples:
         application/json: {"name": "<value>"}
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-03-08T03:13:38.041Z", "dateUpdated": "2025-08-30T22:42:08.422Z", "name": "<value>", "description": "presume that catalyst impact till ugh", "projects": [], "owner": "<value>", "tags": [], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 8853.65, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7273.13, "coverage": 5546.95, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {"key": {"enabled": false}}, "linkedFeatures": [], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-03-08T03:13:38.041Z", "dateUpdated": "2025-08-30T22:42:08.422Z", "name": "<value>", "description": "presume that catalyst impact till ugh", "projects": [], "owner": "<value>", "tags": [], "archived": true, "stage": "running", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 8853.65, "measurementSize": 7273.13, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7273.13, "coverage": 5546.95, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {"key": {"enabled": false}}, "linkedFeatures": [], "linkedExperiments": []}}
         "202":
           application/json: {"confirmation": {"id": "<id>", "status": "rejected", "actions": [{"action": "config.delete", "environments": ["<value 1>", "<value 2>", "<value 3>"]}], "summary": "<value>", "url": "https://evil-underneath.com/", "expiresAt": "1738066023943", "response": {"status": 6912.99}, "note": "<value>"}, "message": "<value>"}
   listHoldouts:
@@ -10036,7 +10036,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-19T01:47:53.740Z", "dateUpdated": "2026-10-31T17:12:34.286Z", "name": "<value>", "description": "till geez provided wonderfully", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 9468.71, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 164.91, "coverage": 9440.85, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {"key": {"enabled": true}}, "linkedFeatures": [], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2024-01-19T01:47:53.740Z", "dateUpdated": "2026-10-31T17:12:34.286Z", "name": "<value>", "description": "till geez provided wonderfully", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 9468.71, "measurementSize": 164.91, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 164.91, "coverage": 9440.85, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": null}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>", "<value 3>"], "variations": [], "environments": {"key": {"enabled": true}}, "linkedFeatures": [], "linkedExperiments": []}}
         "409":
           application/json: {"message": "<value>", "code": "invalid_status", "details": {"currentStatus": "<value>", "expectedStatuses": ["<value 1>", "<value 2>", "<value 3>"]}}
         "202":
@@ -10048,7 +10048,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-04-16T07:53:26.367Z", "dateUpdated": "2026-04-17T12:58:28.559Z", "name": "<value>", "description": "for along gadzooks um intermix inquisitively ouch regularly reckless", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 6733.47, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7630.74, "coverage": 7641.8, "trafficSplit": [{"variationId": "<id>", "weight": 8967.83}], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>"], "secondaryMetrics": [], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {}, "linkedFeatures": [], "linkedExperiments": []}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2026-04-16T07:53:26.367Z", "dateUpdated": "2026-04-17T12:58:28.559Z", "name": "<value>", "description": "for along gadzooks um intermix inquisitively ouch regularly reckless", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": ["<value 1>", "<value 2>", "<value 3>"], "archived": false, "stage": "stopped", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": false, "holdoutSize": 6733.47, "measurementSize": 7630.74, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 7630.74, "coverage": 7641.8, "trafficSplit": [{"variationId": "<id>", "weight": 8967.83}], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>"], "secondaryMetrics": [], "variations": [{"variationId": "<id>", "key": "<key>", "name": "<value>"}], "environments": {}, "linkedFeatures": [], "linkedExperiments": []}}
         "409":
           application/json: {"message": "<value>", "code": "invalid_status", "details": {"currentStatus": "<value>", "expectedStatuses": ["<value 1>", "<value 2>", "<value 3>"]}}
         "202":
@@ -10060,7 +10060,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-10-17T04:58:19.835Z", "dateUpdated": "2026-10-28T07:37:09.468Z", "name": "<value>", "description": "lone custody wonderfully although yippee", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": false, "stage": "analysis-period", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 6511.19, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 5978.17, "coverage": 9409.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-04-30T06:33:58.057Z"}]}}
+          application/json: {"holdout": {"id": "<id>", "dateCreated": "2025-10-17T04:58:19.835Z", "dateUpdated": "2026-10-28T07:37:09.468Z", "name": "<value>", "description": "lone custody wonderfully although yippee", "projects": ["<value 1>", "<value 2>", "<value 3>"], "owner": "<value>", "tags": [], "archived": false, "stage": "analysis-period", "trackingKey": "<value>", "experimentId": "<id>", "skipAsDefaultHoldout": true, "holdoutSize": 6511.19, "measurementSize": 5978.17, "hashAttribute": "<value>", "seed": "<value>", "hashVersion": 5978.17, "coverage": 9409.84, "trafficSplit": [], "targetingCondition": "<value>", "datasourceId": "<id>", "assignmentQuery": {"id": "<id>", "identifierType": "<value>"}, "assignmentQueryId": "<id>", "goalMetrics": ["<value 1>", "<value 2>", "<value 3>"], "secondaryMetrics": ["<value 1>", "<value 2>"], "variations": [], "environments": {}, "linkedFeatures": [], "linkedExperiments": [{"id": "<id>", "dateAdded": "2026-04-30T06:33:58.057Z"}]}}
         "409":
           application/json: {"message": "<value>", "code": "invalid_status", "details": {"currentStatus": "<value>", "expectedStatuses": []}}
         "202":
@@ -11139,3 +11139,4 @@ examples:
         "200":
           application/json: {"topValuesRun": {"runId": "<id>", "assignmentQueryId": "<id>", "status": "running", "error": "<value>", "applyWhenFinished": true, "columns": [{"column": "<value>", "topValues": [{"value": "<value>", "share": 6322.55}]}]}}
 examplesVersion: 1.0.2
+releaseNotes: "## Cli SDK Changes:\n* `Growthbook.AnalyticsExplorations.RunFunnel()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n  *  `response.Exploration.Config.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.RunJourney()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n  *  `response.Exploration.Config.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n* `Growthbook.Populations.UpdatePopulation()`: \n  *  `request.Request.Body.Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Population.Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Populations.GetPopulation()`:  `response.Population.Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Populations.CreatePopulation()`: \n  *  `request.Request.Steps[]` **Changed** (Breaking ⚠️)\n  *  `response.Population.Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Populations.ListPopulations()`:  `response.Populations[].Steps[]` **Changed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.Get()`:  `response.Exploration.Config` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.RemoveDraftBlock()`:  `response.Draft.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.RunSql()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n  *  `response.Exploration.Config.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ListForExperiment()`:  `response.Dashboards[].Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.RunFactTable()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n  *  `response.Exploration.Config.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.RunMetric()`: \n  *  `request.Request.Body` **Changed** (Breaking ⚠️)\n  *  `response.Exploration.Config` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.PublishDraft()`:  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.GetDashboard()`:  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.UpdateDashboard()`: \n  *  `request.Request.Body.Blocks[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.CreateV1()`: \n  *  `request.Request.Blocks[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ListDashboards()`:  `response.Dashboards[].Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.Create()`: \n  *  `request.Request.Blocks[]` **Changed** (Breaking ⚠️)\n  *  `response.Dashboard.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.GetDraft()`:  `response.Draft.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.UpdateDraft()`:  `response.Draft.Blocks[]` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.AddDraftBlock()`: \n  *  `request.Request.Body` **Changed** (Breaking ⚠️)\n  *  `response.Block` **Changed** (Breaking ⚠️)\n* `Growthbook.Dashboards.ReplaceDraftBlock()`: \n  *  `request.Request.Body` **Changed** (Breaking ⚠️)\n  *  `response.Block` **Changed** (Breaking ⚠️)\n* `Growthbook.AnalyticsExplorations.RunDataSource()`: \n  *  `request.Request.Body.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n  *  `response.Exploration.Config.ChartSettings.BigNumberStyle` **Removed** (Breaking ⚠️)\n* `Growthbook.Experiments.Archive()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.VisualChangesets.GetVisualChangeset()`:  `response.Experiment.union(standard).Phases[].CustomFields` **Added**\n* `Growthbook.CustomFields.CreateCustomField()`: \n  *  `request.Request.Sections[].Enum(phase)` **Added**\n  *  `response.CustomField.Sections[].Enum(phase)` **Added**\n* `Growthbook.CustomFields.ListCustomFields()`:  `response.[].Sections[].Enum(phase)` **Added**\n* `Growthbook.CustomFields.GetCustomField()`:  `response.CustomField.Sections[].Enum(phase)` **Added**\n* `Growthbook.CustomFields.UpdateCustomField()`: \n  *  `request.Request.Body.Sections[].Enum(phase)` **Added**\n  *  `response.CustomField.Sections[].Enum(phase)` **Added**\n* `Growthbook.ContextualBandits.GetResults()`:  `response.Results.UnknownVariations` **Added**\n* `Growthbook.Experiments.ModifyTemporaryRollout()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.SetSchedule()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.Stop()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.Create()`: \n  *  `request.Request.Phases[].CustomFields` **Added**\n  *  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.ListExperiments()`:  `response.Experiments[].Phases[].CustomFields` **Added**\n* `Growthbook.Holdouts.ListHoldouts()`:  `response.Holdouts[].MeasurementSize` **Added**\n* `Growthbook.Experiments.Start()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Holdouts.UpdateHoldout()`: \n  *  `request.Request.Body.MeasurementSize` **Added**\n  *  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.CreateHoldout()`: \n  *  `request.Request.MeasurementSize` **Added**\n  *  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.GetHoldout()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.StartHoldout()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.StartAnalysis()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Holdouts.StopHoldout()`:  `response.Holdout.MeasurementSize` **Added**\n* `Growthbook.Experiments.Unarchive()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.Results()`:  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.UpdateExperiment()`: \n  *  `request.Request.Body.Phases[].CustomFields` **Added**\n  *  `response.Experiment.Phases[].CustomFields` **Added**\n* `Growthbook.Experiments.GetExperiment()`:  `response.Experiment.Phases[].CustomFields` **Added**\n"

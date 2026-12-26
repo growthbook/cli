@@ -674,33 +674,6 @@ func (e *PostMetricExplorationShowAsRequest1) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// PostMetricExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-type PostMetricExplorationBigNumberStyleRequest string
-
-const (
-	PostMetricExplorationBigNumberStyleRequestCards PostMetricExplorationBigNumberStyleRequest = "cards"
-	PostMetricExplorationBigNumberStyleRequestTiles PostMetricExplorationBigNumberStyleRequest = "tiles"
-)
-
-func (e PostMetricExplorationBigNumberStyleRequest) ToPointer() *PostMetricExplorationBigNumberStyleRequest {
-	return &e
-}
-func (e *PostMetricExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "cards":
-		fallthrough
-	case "tiles":
-		*e = PostMetricExplorationBigNumberStyleRequest(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for PostMetricExplorationBigNumberStyleRequest: %v", v)
-	}
-}
-
 type PostMetricExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -708,8 +681,6 @@ type PostMetricExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
-	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-	BigNumberStyle *PostMetricExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostMetricExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -738,13 +709,6 @@ func (p *PostMetricExplorationChartSettingsRequest) GetSeparateValueCharts() *bo
 		return nil
 	}
 	return p.SeparateValueCharts
-}
-
-func (p *PostMetricExplorationChartSettingsRequest) GetBigNumberStyle() *PostMetricExplorationBigNumberStyleRequest {
-	if p == nil {
-		return nil
-	}
-	return p.BigNumberStyle
 }
 
 type PostMetricExplorationRowFilterOperatorRequest string
@@ -2190,29 +2154,6 @@ func (e *PostMetricExplorationShowAsResponse1) IsExact() bool {
 	return false
 }
 
-// PostMetricExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-type PostMetricExplorationBigNumberStyleResponse string
-
-const (
-	PostMetricExplorationBigNumberStyleResponseCards PostMetricExplorationBigNumberStyleResponse = "cards"
-	PostMetricExplorationBigNumberStyleResponseTiles PostMetricExplorationBigNumberStyleResponse = "tiles"
-)
-
-func (e PostMetricExplorationBigNumberStyleResponse) ToPointer() *PostMetricExplorationBigNumberStyleResponse {
-	return &e
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PostMetricExplorationBigNumberStyleResponse) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "cards", "tiles":
-			return true
-		}
-	}
-	return false
-}
-
 type PostMetricExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2220,8 +2161,6 @@ type PostMetricExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
-	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-	BigNumberStyle *PostMetricExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostMetricExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2250,13 +2189,6 @@ func (p *PostMetricExplorationChartSettingsResponse) GetSeparateValueCharts() *b
 		return nil
 	}
 	return p.SeparateValueCharts
-}
-
-func (p *PostMetricExplorationChartSettingsResponse) GetBigNumberStyle() *PostMetricExplorationBigNumberStyleResponse {
-	if p == nil {
-		return nil
-	}
-	return p.BigNumberStyle
 }
 
 type PostMetricExplorationExplorationRowFilterOperator string
