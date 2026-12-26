@@ -10,6 +10,77 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
+type UpdatePopulationSourceExperimentExposure struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_        string `const:"experimentExposure" json:"type"`
+	ExperimentID string `json:"experimentId"`
+}
+
+func (u UpdatePopulationSourceExperimentExposure) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdatePopulationSourceExperimentExposure) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdatePopulationSourceExperimentExposure) GetType() string {
+	return "experimentExposure"
+}
+
+func (u *UpdatePopulationSourceExperimentExposure) GetExperimentID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ExperimentID
+}
+
+type UpdatePopulationStep2 struct {
+	Source UpdatePopulationSourceExperimentExposure `json:"source"`
+	// Index of the experiment phase. Omit to follow the latest phase
+	Phase *int64 `json:"phase,omitzero"`
+	// Limit members to these variations. Omit to include all
+	VariationIds []string `json:"variationIds,omitzero"`
+}
+
+func (u UpdatePopulationStep2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdatePopulationStep2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdatePopulationStep2) GetSource() UpdatePopulationSourceExperimentExposure {
+	if u == nil {
+		return UpdatePopulationSourceExperimentExposure{}
+	}
+	return u.Source
+}
+
+func (u *UpdatePopulationStep2) GetPhase() *int64 {
+	if u == nil {
+		return nil
+	}
+	return u.Phase
+}
+
+func (u *UpdatePopulationStep2) GetVariationIds() []string {
+	if u == nil {
+		return nil
+	}
+	return u.VariationIds
+}
+
+// #region class-body-updatepopulationstep2
+// #endregion class-body-updatepopulationstep2
+
 type UpdatePopulationSourceFactTable struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_       string `const:"factTable" json:"type"`
@@ -36,69 +107,6 @@ func (u *UpdatePopulationSourceFactTable) GetFactTableID() string {
 		return ""
 	}
 	return u.FactTableID
-}
-
-type UpdatePopulationSourceUnionType string
-
-const (
-	UpdatePopulationSourceUnionTypeUpdatePopulationSourceFactTable UpdatePopulationSourceUnionType = "updatePopulation_source_FactTable"
-)
-
-type UpdatePopulationSourceUnion struct {
-	UpdatePopulationSourceFactTable *UpdatePopulationSourceFactTable `queryParam:"inline" union:"member"`
-
-	Type UpdatePopulationSourceUnionType
-}
-
-func CreateUpdatePopulationSourceUnionUpdatePopulationSourceFactTable(updatePopulationSourceFactTable UpdatePopulationSourceFactTable) UpdatePopulationSourceUnion {
-	typ := UpdatePopulationSourceUnionTypeUpdatePopulationSourceFactTable
-
-	return UpdatePopulationSourceUnion{
-		UpdatePopulationSourceFactTable: &updatePopulationSourceFactTable,
-		Type:                            typ,
-	}
-}
-
-func (u *UpdatePopulationSourceUnion) UnmarshalJSON(data []byte) error {
-
-	var candidates []utils.UnionCandidate
-
-	// Collect all valid candidates
-	var updatePopulationSourceFactTable UpdatePopulationSourceFactTable = UpdatePopulationSourceFactTable{}
-	if err := utils.UnmarshalJSON(data, &updatePopulationSourceFactTable, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  UpdatePopulationSourceUnionTypeUpdatePopulationSourceFactTable,
-			Value: &updatePopulationSourceFactTable,
-		})
-	}
-
-	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdatePopulationSourceUnion", string(data))
-	}
-
-	// Pick the best candidate using multi-stage filtering
-	best := utils.PickBestUnionCandidate(candidates, data)
-	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdatePopulationSourceUnion", string(data))
-	}
-
-	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(UpdatePopulationSourceUnionType)
-	switch best.Type {
-	case UpdatePopulationSourceUnionTypeUpdatePopulationSourceFactTable:
-		u.UpdatePopulationSourceFactTable = best.Value.(*UpdatePopulationSourceFactTable)
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdatePopulationSourceUnion", string(data))
-}
-
-func (u UpdatePopulationSourceUnion) MarshalJSON() ([]byte, error) {
-	if u.UpdatePopulationSourceFactTable != nil {
-		return utils.MarshalJSON(u.UpdatePopulationSourceFactTable, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type UpdatePopulationSourceUnion: all fields are null")
 }
 
 type UpdatePopulationOperator string
@@ -225,64 +233,156 @@ func (u *UpdatePopulationRowFilter) GetValues() []string {
 	return u.Values
 }
 
-type UpdatePopulationStep struct {
-	Source     UpdatePopulationSourceUnion `json:"source"`
-	RowFilters []UpdatePopulationRowFilter `json:"rowFilters,omitzero"`
+type UpdatePopulationStep1 struct {
+	Source     UpdatePopulationSourceFactTable `json:"source"`
+	RowFilters []UpdatePopulationRowFilter     `json:"rowFilters,omitzero"`
 	// Conditions on each unit's total within the queried date range, such as ">=3" or ">=3,<10". Requires aggregateFilterColumn
 	AggregateFilter *string `json:"aggregateFilter,omitzero"`
 	// Numeric column to total, or "$$count" to count rows. Requires aggregateFilter
 	AggregateFilterColumn *string `json:"aggregateFilterColumn,omitzero"`
 }
 
-func (u UpdatePopulationStep) MarshalJSON() ([]byte, error) {
+func (u UpdatePopulationStep1) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(u, "", false)
 }
 
-func (u *UpdatePopulationStep) UnmarshalJSON(data []byte) error {
+func (u *UpdatePopulationStep1) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (u *UpdatePopulationStep) GetSource() UpdatePopulationSourceUnion {
+func (u *UpdatePopulationStep1) GetSource() UpdatePopulationSourceFactTable {
 	if u == nil {
-		return UpdatePopulationSourceUnion{}
+		return UpdatePopulationSourceFactTable{}
 	}
 	return u.Source
 }
 
-func (u *UpdatePopulationStep) GetRowFilters() []UpdatePopulationRowFilter {
+func (u *UpdatePopulationStep1) GetRowFilters() []UpdatePopulationRowFilter {
 	if u == nil {
 		return nil
 	}
 	return u.RowFilters
 }
 
-func (u *UpdatePopulationStep) GetAggregateFilter() *string {
+func (u *UpdatePopulationStep1) GetAggregateFilter() *string {
 	if u == nil {
 		return nil
 	}
 	return u.AggregateFilter
 }
 
-func (u *UpdatePopulationStep) GetAggregateFilterColumn() *string {
+func (u *UpdatePopulationStep1) GetAggregateFilterColumn() *string {
 	if u == nil {
 		return nil
 	}
 	return u.AggregateFilterColumn
 }
 
+// #region class-body-updatepopulationstep1
+// #endregion class-body-updatepopulationstep1
+
+type UpdatePopulationStepUnionType string
+
+const (
+	UpdatePopulationStepUnionTypeUpdatePopulationStep1 UpdatePopulationStepUnionType = "updatePopulation_step_1"
+	UpdatePopulationStepUnionTypeUpdatePopulationStep2 UpdatePopulationStepUnionType = "updatePopulation_step_2"
+)
+
+type UpdatePopulationStepUnion struct {
+	UpdatePopulationStep1 *UpdatePopulationStep1 `queryParam:"inline" union:"member"`
+	UpdatePopulationStep2 *UpdatePopulationStep2 `queryParam:"inline" union:"member"`
+
+	Type UpdatePopulationStepUnionType
+}
+
+func CreateUpdatePopulationStepUnionUpdatePopulationStep1(updatePopulationStep1 UpdatePopulationStep1) UpdatePopulationStepUnion {
+	typ := UpdatePopulationStepUnionTypeUpdatePopulationStep1
+
+	return UpdatePopulationStepUnion{
+		UpdatePopulationStep1: &updatePopulationStep1,
+		Type:                  typ,
+	}
+}
+
+func CreateUpdatePopulationStepUnionUpdatePopulationStep2(updatePopulationStep2 UpdatePopulationStep2) UpdatePopulationStepUnion {
+	typ := UpdatePopulationStepUnionTypeUpdatePopulationStep2
+
+	return UpdatePopulationStepUnion{
+		UpdatePopulationStep2: &updatePopulationStep2,
+		Type:                  typ,
+	}
+}
+
+func (u *UpdatePopulationStepUnion) UnmarshalJSON(data []byte) error {
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var updatePopulationStep1 UpdatePopulationStep1 = UpdatePopulationStep1{}
+	if err := utils.UnmarshalJSON(data, &updatePopulationStep1, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  UpdatePopulationStepUnionTypeUpdatePopulationStep1,
+			Value: &updatePopulationStep1,
+		})
+	}
+
+	var updatePopulationStep2 UpdatePopulationStep2 = UpdatePopulationStep2{}
+	if err := utils.UnmarshalJSON(data, &updatePopulationStep2, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  UpdatePopulationStepUnionTypeUpdatePopulationStep2,
+			Value: &updatePopulationStep2,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdatePopulationStepUnion", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdatePopulationStepUnion", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(UpdatePopulationStepUnionType)
+	switch best.Type {
+	case UpdatePopulationStepUnionTypeUpdatePopulationStep1:
+		u.UpdatePopulationStep1 = best.Value.(*UpdatePopulationStep1)
+		return nil
+	case UpdatePopulationStepUnionTypeUpdatePopulationStep2:
+		u.UpdatePopulationStep2 = best.Value.(*UpdatePopulationStep2)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdatePopulationStepUnion", string(data))
+}
+
+func (u UpdatePopulationStepUnion) MarshalJSON() ([]byte, error) {
+	if u.UpdatePopulationStep1 != nil {
+		return utils.MarshalJSON(u.UpdatePopulationStep1, "", true)
+	}
+
+	if u.UpdatePopulationStep2 != nil {
+		return utils.MarshalJSON(u.UpdatePopulationStep2, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UpdatePopulationStepUnion: all fields are null")
+}
+
 // UpdatePopulationRequestBody - Update a Population
 type UpdatePopulationRequestBody struct {
 	Name        *string `json:"name,omitzero"`
 	Description *string `json:"description,omitzero"`
-	// Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects
+	// Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source, every fact table and every experiment must be in each of these Projects, or in all Projects
 	Projects []string `json:"projects,omitzero"`
-	// Identifier types the Population can be joined on. Every step's fact table must support all of them
+	// Identifier types the Population can be joined on. Every step's fact table or experiment assignment query must support all of them
 	UserIDTypes []string `json:"userIdTypes,omitzero"`
-	// Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon.
-	Steps []UpdatePopulationStep `json:"steps,omitzero"`
+	// Steps a unit must complete, in order, to be included. A fact table step's members are the units with matching rows in each date bucket. An experiment exposure step's members are the units exposed to a standard experiment during one phase, from their first exposure on. Currently limited to 1 step with support for multiple steps coming soon.
+	Steps []UpdatePopulationStepUnion `json:"steps,omitzero"`
 	// The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization.
 	Owner *string `json:"owner,omitzero"`
 }
@@ -326,7 +426,7 @@ func (u *UpdatePopulationRequestBody) GetUserIDTypes() []string {
 	return u.UserIDTypes
 }
 
-func (u *UpdatePopulationRequestBody) GetSteps() []UpdatePopulationStep {
+func (u *UpdatePopulationRequestBody) GetSteps() []UpdatePopulationStepUnion {
 	if u == nil {
 		return nil
 	}

@@ -25,9 +25,9 @@ growthbook populations create [flags]
   -h, --help                        help for create
   -n, --name string                 [required]
       --owner string                The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. When omitted, it defaults to the requesting member: a personal access token's owner, or the member an organization API key assumes. An organization API key acting as itself must send it, or the request fails with a 400.
-  -p, --projects stringArray        Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects
-  -s, --steps string                Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon. [required]
-  -u, --user-id-types stringArray   Identifier types the Population can be joined on. Every step's fact table must support all of them [required]
+  -p, --projects stringArray        Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source, every fact table and every experiment must be in each of these Projects, or in all Projects
+  -s, --steps string                Steps a unit must complete, in order, to be included. A fact table step's members are the units with matching rows in each date bucket. An experiment exposure step's members are the units exposed to a standard experiment during one phase, from their first exposure on. Currently limited to 1 step with support for multiple steps coming soon. [required]
+  -u, --user-id-types stringArray   Identifier types the Population can be joined on. Every step's fact table or experiment assignment query must support all of them [required]
 ```
 
 ### Options inherited from parent commands

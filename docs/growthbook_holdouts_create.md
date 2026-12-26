@@ -28,7 +28,8 @@ growthbook holdouts create [flags]
   -g, --goal-metrics stringArray              list of values
       --hash-attribute string                 string value
   -h, --help                                  help for create
-      --holdout-size float                    Proportion of traffic held out, expressed as a decimal (e.g. 0.05 for 5%). An equally-sized control group is bucketed alongside it. Defaults to 0.05. Maximum 0.5.
+      --holdout-size float                    Proportion of traffic held out, expressed as a decimal (e.g. 0.05 for 5%). Defaults to 0.05. Maximum 0.5.
+  -m, --measurement-size holdoutSize          Proportion of traffic sampled from outside the holdout group to compare against it, expressed as a decimal (e.g. 0.05 for 5%). Defaults to holdoutSize. Together with `holdoutSize`, at most 1.
   -n, --name description                      Short display name. Put details in description. [required]
       --owner string                          The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization.
   -p, --projects stringArray                  Project IDs this Holdout applies to. Omit or send an empty array for All Projects.

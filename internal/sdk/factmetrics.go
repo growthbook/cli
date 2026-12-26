@@ -226,6 +226,7 @@ func (s *FactMetrics) ListFactMetrics(ctx context.Context, request *operations.L
 }
 
 // Create a single fact metric
+// Accepts some legacy metric field names. See [Legacy Names on the Fact Metrics API](/app/metrics/legacy#legacy-names-on-the-fact-metrics-api).
 func (s *FactMetrics) Create(ctx context.Context, request operations.PostFactMetricRequest, opts ...operations.Option) (*operations.PostFactMetricResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -546,6 +547,7 @@ func (s *FactMetrics) GetFactMetric(ctx context.Context, request operations.GetF
 }
 
 // UpdateFactMetric - Update a single fact metric
+// Accepts some legacy metric field names. See [Legacy Names on the Fact Metrics API](/app/metrics/legacy#legacy-names-on-the-fact-metrics-api).
 func (s *FactMetrics) UpdateFactMetric(ctx context.Context, request operations.UpdateFactMetricRequest, opts ...operations.Option) (*operations.UpdateFactMetricResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -44,7 +44,7 @@ func (e *TestCustomHookEntityType) UnmarshalJSON(data []byte) error {
 type TestCustomHookRequest struct {
 	// JavaScript function body to execute in the sandbox
 	FunctionBody string `json:"functionBody"`
-	// Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`, `sdkConnection`, `sdkWebhooks`)
+	// Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`, `sdkConnection`, `sdkWebhooks`). A Feature Flag hook that reads `attributes`, `savedGroups`, `prerequisites`, `dependents` or `dependentExperiments` needs them here too.
 	FunctionArgs map[string]any `json:"functionArgs,omitzero"`
 	// State before the change. When supplied, the hook also runs against it and Incremental Changes Only suppression is applied to the result.
 	OriginalFunctionArgs map[string]any            `json:"originalFunctionArgs,omitzero"`
