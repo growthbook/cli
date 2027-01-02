@@ -315,6 +315,7 @@ const (
 	UpdateCustomFieldSectionFeature    UpdateCustomFieldSection = "feature"
 	UpdateCustomFieldSectionExperiment UpdateCustomFieldSection = "experiment"
 	UpdateCustomFieldSectionAttribute  UpdateCustomFieldSection = "attribute"
+	UpdateCustomFieldSectionPhase      UpdateCustomFieldSection = "phase"
 )
 
 func (e UpdateCustomFieldSection) ToPointer() *UpdateCustomFieldSection {
@@ -331,6 +332,8 @@ func (e *UpdateCustomFieldSection) UnmarshalJSON(data []byte) error {
 	case "experiment":
 		fallthrough
 	case "attribute":
+		fallthrough
+	case "phase":
 		*e = UpdateCustomFieldSection(v)
 		return nil
 	default:
@@ -350,7 +353,7 @@ type UpdateCustomFieldRequestBody struct {
 	Creatable *bool    `json:"creatable,omitzero"`
 	Required  *bool    `json:"required,omitzero"`
 	Projects  []string `json:"projects,omitzero"`
-	// What types of objects this custom field is applicable to (feature, experiment, attribute)
+	// What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required.
 	Sections []UpdateCustomFieldSection `json:"sections,omitzero"`
 	Active   *bool                      `json:"active,omitzero"`
 }

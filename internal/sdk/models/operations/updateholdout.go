@@ -176,8 +176,10 @@ type UpdateHoldoutRequestBody struct {
 	Archived *bool    `json:"archived,omitzero"`
 	// When true, this Holdout is not selected automatically when creating Feature Flags or Experiments in Projects assigned to the Holdout.
 	SkipAsDefaultHoldout *bool `json:"skipAsDefaultHoldout,omitzero"`
-	// Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). An equally sized comparison group is sampled from the remaining traffic for measurement, so 2× this value enters the holdout experiment in total. Must be greater than 0 and at most 0.5.
-	HoldoutSize         *float64                           `json:"holdoutSize,omitzero"`
+	// Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). Must be greater than 0 and at most 0.5. To change it, send it together with `measurementSize`.
+	HoldoutSize *float64 `json:"holdoutSize,omitzero"`
+	// Proportion of traffic sampled from outside the holdout group to compare against it (e.g. 0.05 for 5%). Together with `holdoutSize`, at most 1. To change it, send it together with `holdoutSize`.
+	MeasurementSize     *float64                           `json:"measurementSize,omitzero"`
 	HashAttribute       *string                            `json:"hashAttribute,omitzero"`
 	TargetingCondition  *string                            `json:"targetingCondition,omitzero"`
 	SavedGroupTargeting []UpdateHoldoutSavedGroupTargeting `json:"savedGroupTargeting,omitzero"`
@@ -262,6 +264,13 @@ func (u *UpdateHoldoutRequestBody) GetHoldoutSize() *float64 {
 		return nil
 	}
 	return u.HoldoutSize
+}
+
+func (u *UpdateHoldoutRequestBody) GetMeasurementSize() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.MeasurementSize
 }
 
 func (u *UpdateHoldoutRequestBody) GetHashAttribute() *string {

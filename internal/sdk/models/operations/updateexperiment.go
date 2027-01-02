@@ -723,6 +723,8 @@ type UpdateExperimentPhase struct {
 	VariationWeights []float64 `json:"variationWeights,omitzero"`
 	// Per-variation weights. Mirrors the GET response.
 	TrafficSplit []UpdateExperimentTrafficSplit `json:"trafficSplit,omitzero"`
+	// Values for custom fields that apply to phases. Omit to keep the existing values of the phase at the same position. Required for every phase when removing phases from an experiment whose phases have custom field values.
+	CustomFields map[string]string `json:"customFields,omitzero"`
 }
 
 func (u UpdateExperimentPhase) MarshalJSON() ([]byte, error) {
@@ -839,6 +841,13 @@ func (u *UpdateExperimentPhase) GetTrafficSplit() []UpdateExperimentTrafficSplit
 		return nil
 	}
 	return u.TrafficSplit
+}
+
+func (u *UpdateExperimentPhase) GetCustomFields() map[string]string {
+	if u == nil {
+		return nil
+	}
+	return u.CustomFields
 }
 
 type UpdateExperimentShareLevel string

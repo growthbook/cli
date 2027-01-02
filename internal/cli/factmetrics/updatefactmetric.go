@@ -49,7 +49,7 @@ func initUpdateFactMetricCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "update",
 		Short:   "Update a single fact metric",
-		Long:    "Update a single fact metric",
+		Long:    "Accepts some legacy metric field names. See [Legacy Names on the Fact Metrics API](/app/metrics/legacy#legacy-names-on-the-fact-metrics-api).",
 		Example: "  growthbook fact-metrics update --id <id>",
 		RunE:    runUpdateFactMetricCmd,
 	}

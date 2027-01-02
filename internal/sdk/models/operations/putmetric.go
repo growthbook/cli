@@ -393,11 +393,11 @@ type PutMetricBehavior struct {
 	CapValue *float64 `json:"capValue,omitzero"`
 	// Controls the conversion window for the metric
 	WindowSettings *PutMetricWindowSettings `json:"windowSettings,omitzero"`
-	// The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither.
+	// The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ConversionWindowStart *float64 `json:"conversionWindowStart,omitzero"`
-	// The end of a [Conversion Window](/app/metrics/legacy/#conversion-window) relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay) + Conversion Window Hours settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither.
+	// The end of a [Conversion Window](/app/metrics/legacy#metric-windows) relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay) + Conversion Window settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	ConversionWindowEnd *float64 `json:"conversionWindowEnd,omitzero"`
@@ -520,7 +520,7 @@ type PutMetricSQL struct {
 	ConversionSQL   *string  `json:"conversionSQL,omitzero"`
 	// Custom user level aggregation for your metric (default: `SUM(value)`)
 	UserAggregationSQL *string `json:"userAggregationSQL,omitzero"`
-	// The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy/#denominator-ratio--funnel-metrics)
+	// The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy#denominator-ratio-funnel-metrics)
 	DenominatorMetricID *string `json:"denominatorMetricId,omitzero"`
 }
 

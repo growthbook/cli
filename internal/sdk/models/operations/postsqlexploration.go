@@ -674,33 +674,6 @@ func (e *PostSQLExplorationShowAsRequest) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// PostSQLExplorationBigNumberStyleRequest - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-type PostSQLExplorationBigNumberStyleRequest string
-
-const (
-	PostSQLExplorationBigNumberStyleRequestCards PostSQLExplorationBigNumberStyleRequest = "cards"
-	PostSQLExplorationBigNumberStyleRequestTiles PostSQLExplorationBigNumberStyleRequest = "tiles"
-)
-
-func (e PostSQLExplorationBigNumberStyleRequest) ToPointer() *PostSQLExplorationBigNumberStyleRequest {
-	return &e
-}
-func (e *PostSQLExplorationBigNumberStyleRequest) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "cards":
-		fallthrough
-	case "tiles":
-		*e = PostSQLExplorationBigNumberStyleRequest(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for PostSQLExplorationBigNumberStyleRequest: %v", v)
-	}
-}
-
 type PostSQLExplorationChartSettingsRequest struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -708,8 +681,6 @@ type PostSQLExplorationChartSettingsRequest struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
-	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-	BigNumberStyle *PostSQLExplorationBigNumberStyleRequest `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostSQLExplorationChartSettingsRequest) GetCategoryAxisLabel() *string {
@@ -738,13 +709,6 @@ func (p *PostSQLExplorationChartSettingsRequest) GetSeparateValueCharts() *bool 
 		return nil
 	}
 	return p.SeparateValueCharts
-}
-
-func (p *PostSQLExplorationChartSettingsRequest) GetBigNumberStyle() *PostSQLExplorationBigNumberStyleRequest {
-	if p == nil {
-		return nil
-	}
-	return p.BigNumberStyle
 }
 
 type PostSQLExplorationColumnTypesRequest string
@@ -2236,29 +2200,6 @@ func (e *PostSQLExplorationShowAsResponse) IsExact() bool {
 	return false
 }
 
-// PostSQLExplorationBigNumberStyleResponse - Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-type PostSQLExplorationBigNumberStyleResponse string
-
-const (
-	PostSQLExplorationBigNumberStyleResponseCards PostSQLExplorationBigNumberStyleResponse = "cards"
-	PostSQLExplorationBigNumberStyleResponseTiles PostSQLExplorationBigNumberStyleResponse = "tiles"
-)
-
-func (e PostSQLExplorationBigNumberStyleResponse) ToPointer() *PostSQLExplorationBigNumberStyleResponse {
-	return &e
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PostSQLExplorationBigNumberStyleResponse) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "cards", "tiles":
-			return true
-		}
-	}
-	return false
-}
-
 type PostSQLExplorationChartSettingsResponse struct {
 	CategoryAxisLabel *string `json:"categoryAxisLabel,omitzero"`
 	ValueAxisLabel    *string `json:"valueAxisLabel,omitzero"`
@@ -2266,8 +2207,6 @@ type PostSQLExplorationChartSettingsResponse struct {
 	AnchorYAxisToZero *bool `json:"anchorYAxisToZero,omitzero"`
 	// Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.
 	SeparateValueCharts *bool `json:"separateValueCharts,omitzero"`
-	// Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period.
-	BigNumberStyle *PostSQLExplorationBigNumberStyleResponse `json:"bigNumberStyle,omitzero"`
 }
 
 func (p *PostSQLExplorationChartSettingsResponse) GetCategoryAxisLabel() *string {
@@ -2296,13 +2235,6 @@ func (p *PostSQLExplorationChartSettingsResponse) GetSeparateValueCharts() *bool
 		return nil
 	}
 	return p.SeparateValueCharts
-}
-
-func (p *PostSQLExplorationChartSettingsResponse) GetBigNumberStyle() *PostSQLExplorationBigNumberStyleResponse {
-	if p == nil {
-		return nil
-	}
-	return p.BigNumberStyle
 }
 
 type PostSQLExplorationColumnTypesResponse string

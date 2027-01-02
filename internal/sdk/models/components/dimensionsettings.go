@@ -123,7 +123,7 @@ func (d *DimensionSettingsTraffic) GetShare() float64 {
 type DimensionSettingsAssignmentQuery struct {
 	// The assignment query's id
 	ID string `json:"id"`
-	// Read-only for now. True when the dimension is pre-computed and has values on this assignment query. Experiments on the assignment query then try to post-stratify on it, and one that is over its cell limit can still drop it
+	// Read-only. Whether experiments on this assignment query post-stratify by the dimension. An experiment over its cell limit can still drop it
 	PostStratified bool `json:"postStratified"`
 	// `topValues`: the most common values from a refresh. `custom`: a list someone set
 	ValuesSource ValuesSource `json:"valuesSource"`

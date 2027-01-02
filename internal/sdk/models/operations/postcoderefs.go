@@ -78,7 +78,7 @@ func (p *PostCodeRefsRequestBody) GetRefs() []Ref {
 }
 
 type PostCodeRefsRequest struct {
-	// Whether to delete code references that are no longer present in the submitted data
+	// Whether to delete code references that are no longer present in the submitted data. References for Feature Flags the API key can't manage are kept.
 	DeleteMissing *bool                   `default:"false" queryParam:"style=form,explode=true,name=deleteMissing"`
 	Body          PostCodeRefsRequestBody `request:"mediaType=application/json"`
 }

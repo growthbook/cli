@@ -12,10 +12,6 @@ type ExplorationPopulationSource struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_        string `const:"experimentExposure" json:"type"`
 	ExperimentID string `json:"experimentId"`
-	// Index of the experiment phase. Omit to follow the latest phase
-	Phase *int64 `json:"phase,omitzero"`
-	// Limit members to these variations. Omit to include all
-	VariationIds []string `json:"variationIds,omitzero"`
 }
 
 func (e ExplorationPopulationSource) MarshalJSON() ([]byte, error) {
@@ -40,22 +36,12 @@ func (e *ExplorationPopulationSource) GetExperimentID() string {
 	return e.ExperimentID
 }
 
-func (e *ExplorationPopulationSource) GetPhase() *int64 {
-	if e == nil {
-		return nil
-	}
-	return e.Phase
-}
-
-func (e *ExplorationPopulationSource) GetVariationIds() []string {
-	if e == nil {
-		return nil
-	}
-	return e.VariationIds
-}
-
 type ExplorationPopulationStep struct {
 	Source ExplorationPopulationSource `json:"source"`
+	// Index of the experiment phase. Omit to follow the latest phase
+	Phase *int64 `json:"phase,omitzero"`
+	// Limit members to these variations. Omit to include all
+	VariationIds []string `json:"variationIds,omitzero"`
 }
 
 func (e ExplorationPopulationStep) MarshalJSON() ([]byte, error) {
@@ -74,6 +60,20 @@ func (e *ExplorationPopulationStep) GetSource() ExplorationPopulationSource {
 		return ExplorationPopulationSource{}
 	}
 	return e.Source
+}
+
+func (e *ExplorationPopulationStep) GetPhase() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.Phase
+}
+
+func (e *ExplorationPopulationStep) GetVariationIds() []string {
+	if e == nil {
+		return nil
+	}
+	return e.VariationIds
 }
 
 type ExplorationPopulation2 struct {
