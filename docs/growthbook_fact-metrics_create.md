@@ -4,7 +4,7 @@ Create a single fact metric
 
 ### Synopsis
 
-Create a single fact metric
+Accepts some legacy metric field names. See [Legacy Names on the Fact Metrics API](/app/metrics/legacy#legacy-names-on-the-fact-metrics-api).
 
 ```
 growthbook fact-metrics create [flags]

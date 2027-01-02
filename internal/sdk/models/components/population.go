@@ -9,6 +9,193 @@ import (
 	"time"
 )
 
+type PopulationSourceExperimentExposure struct {
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_        string `const:"experimentExposure" json:"type"`
+	ExperimentID string `json:"experimentId"`
+}
+
+func (p PopulationSourceExperimentExposure) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PopulationSourceExperimentExposure) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PopulationSourceExperimentExposure) GetType() string {
+	return "experimentExposure"
+}
+
+func (p *PopulationSourceExperimentExposure) GetExperimentID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ExperimentID
+}
+
+type PhaseType string
+
+const (
+	PhaseTypeInteger PhaseType = "integer"
+	PhaseTypeStr     PhaseType = "str"
+	PhaseTypeUnknown PhaseType = "Unknown"
+)
+
+// Phase - Index of the experiment phase, or "deleted" if that phase was deleted. Omit to follow the latest phase
+type Phase struct {
+	Integer    *int64          `queryParam:"inline" union:"member"`
+	Str        *string         `queryParam:"inline" union:"member"`
+	UnknownRaw json.RawMessage `json:"-" union:"unknown"`
+
+	Type PhaseType
+}
+
+func CreatePhaseInteger(integer int64) Phase {
+	typ := PhaseTypeInteger
+
+	return Phase{
+		Integer: &integer,
+		Type:    typ,
+	}
+}
+
+func CreatePhaseStr(str string) Phase {
+	typ := PhaseTypeStr
+
+	return Phase{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePhaseUnknown(raw json.RawMessage) Phase {
+	return Phase{
+		UnknownRaw: raw,
+		Type:       PhaseTypeUnknown,
+	}
+}
+
+func (u Phase) GetUnknownRaw() json.RawMessage {
+	return u.UnknownRaw
+}
+
+func (u Phase) IsUnknown() bool {
+	return u.Type == PhaseTypeUnknown
+}
+
+func (u *Phase) UnmarshalJSON(data []byte) error {
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  PhaseTypeInteger,
+			Value: &integer,
+		})
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  PhaseTypeStr,
+			Value: &str,
+		})
+	}
+
+	if len(candidates) == 0 {
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = PhaseTypeUnknown
+		return nil
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = PhaseTypeUnknown
+		return nil
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(PhaseType)
+	switch best.Type {
+	case PhaseTypeInteger:
+		u.Integer = best.Value.(*int64)
+		return nil
+	case PhaseTypeStr:
+		u.Str = best.Value.(*string)
+		return nil
+	}
+
+	u.UnknownRaw = json.RawMessage(data)
+	u.Type = PhaseTypeUnknown
+	return nil
+}
+
+func (u Phase) MarshalJSON() ([]byte, error) {
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.UnknownRaw != nil {
+		return json.RawMessage(u.UnknownRaw), nil
+	}
+	return nil, errors.New("could not marshal union type Phase: all fields are null")
+}
+
+type PopulationStep2 struct {
+	Source PopulationSourceExperimentExposure `json:"source"`
+	// Index of the experiment phase, or "deleted" if that phase was deleted. Omit to follow the latest phase
+	Phase *Phase `json:"phase,omitzero"`
+	// Limit members to these variations. Omit to include all
+	VariationIds []string `json:"variationIds,omitzero"`
+}
+
+func (p PopulationStep2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PopulationStep2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PopulationStep2) GetSource() PopulationSourceExperimentExposure {
+	if p == nil {
+		return PopulationSourceExperimentExposure{}
+	}
+	return p.Source
+}
+
+func (p *PopulationStep2) GetPhase() *Phase {
+	if p == nil {
+		return nil
+	}
+	return p.Phase
+}
+
+func (p *PopulationStep2) GetVariationIds() []string {
+	if p == nil {
+		return nil
+	}
+	return p.VariationIds
+}
+
+// #region class-body-populationstep2
+// #endregion class-body-populationstep2
+
 type SourceFactTable struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_       string `const:"factTable" json:"type"`
@@ -35,95 +222,6 @@ func (s *SourceFactTable) GetFactTableID() string {
 		return ""
 	}
 	return s.FactTableID
-}
-
-type SourceType string
-
-const (
-	SourceTypeSourceFactTable SourceType = "source_FactTable"
-	SourceTypeUnknown         SourceType = "Unknown"
-)
-
-type Source struct {
-	SourceFactTable *SourceFactTable `queryParam:"inline" union:"member"`
-	UnknownRaw      json.RawMessage  `json:"-" union:"unknown"`
-
-	Type SourceType
-}
-
-func CreateSourceSourceFactTable(sourceFactTable SourceFactTable) Source {
-	typ := SourceTypeSourceFactTable
-
-	return Source{
-		SourceFactTable: &sourceFactTable,
-		Type:            typ,
-	}
-}
-
-func CreateSourceUnknown(raw json.RawMessage) Source {
-	return Source{
-		UnknownRaw: raw,
-		Type:       SourceTypeUnknown,
-	}
-}
-
-func (u Source) GetUnknownRaw() json.RawMessage {
-	return u.UnknownRaw
-}
-
-func (u Source) IsUnknown() bool {
-	return u.Type == SourceTypeUnknown
-}
-
-func (u *Source) UnmarshalJSON(data []byte) error {
-
-	var candidates []utils.UnionCandidate
-
-	// Collect all valid candidates
-	var sourceFactTable SourceFactTable = SourceFactTable{}
-	if err := utils.UnmarshalJSON(data, &sourceFactTable, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  SourceTypeSourceFactTable,
-			Value: &sourceFactTable,
-		})
-	}
-
-	if len(candidates) == 0 {
-		u.UnknownRaw = json.RawMessage(data)
-		u.Type = SourceTypeUnknown
-		return nil
-	}
-
-	// Pick the best candidate using multi-stage filtering
-	best := utils.PickBestUnionCandidate(candidates, data)
-	if best == nil {
-		u.UnknownRaw = json.RawMessage(data)
-		u.Type = SourceTypeUnknown
-		return nil
-	}
-
-	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(SourceType)
-	switch best.Type {
-	case SourceTypeSourceFactTable:
-		u.SourceFactTable = best.Value.(*SourceFactTable)
-		return nil
-	}
-
-	u.UnknownRaw = json.RawMessage(data)
-	u.Type = SourceTypeUnknown
-	return nil
-}
-
-func (u Source) MarshalJSON() ([]byte, error) {
-	if u.SourceFactTable != nil {
-		return utils.MarshalJSON(u.SourceFactTable, "", true)
-	}
-
-	if u.UnknownRaw != nil {
-		return json.RawMessage(u.UnknownRaw), nil
-	}
-	return nil, errors.New("could not marshal union type Source: all fields are null")
 }
 
 type PopulationOperator string
@@ -206,8 +304,8 @@ func (p *PopulationRowFilter) GetValues() []string {
 	return p.Values
 }
 
-type PopulationStep struct {
-	Source     Source                `json:"source"`
+type PopulationStep1 struct {
+	Source     SourceFactTable       `json:"source"`
 	RowFilters []PopulationRowFilter `json:"rowFilters"`
 	// Conditions on each unit's total within the queried date range, such as ">=3" or ">=3,<10". Requires aggregateFilterColumn
 	AggregateFilter *string `json:"aggregateFilter,omitzero"`
@@ -215,32 +313,161 @@ type PopulationStep struct {
 	AggregateFilterColumn *string `json:"aggregateFilterColumn,omitzero"`
 }
 
-func (p *PopulationStep) GetSource() Source {
+func (p PopulationStep1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PopulationStep1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PopulationStep1) GetSource() SourceFactTable {
 	if p == nil {
-		return Source{}
+		return SourceFactTable{}
 	}
 	return p.Source
 }
 
-func (p *PopulationStep) GetRowFilters() []PopulationRowFilter {
+func (p *PopulationStep1) GetRowFilters() []PopulationRowFilter {
 	if p == nil {
 		return []PopulationRowFilter{}
 	}
 	return p.RowFilters
 }
 
-func (p *PopulationStep) GetAggregateFilter() *string {
+func (p *PopulationStep1) GetAggregateFilter() *string {
 	if p == nil {
 		return nil
 	}
 	return p.AggregateFilter
 }
 
-func (p *PopulationStep) GetAggregateFilterColumn() *string {
+func (p *PopulationStep1) GetAggregateFilterColumn() *string {
 	if p == nil {
 		return nil
 	}
 	return p.AggregateFilterColumn
+}
+
+// #region class-body-populationstep1
+// #endregion class-body-populationstep1
+
+type StepType string
+
+const (
+	StepTypePopulationStep1 StepType = "Population_step_1"
+	StepTypePopulationStep2 StepType = "Population_step_2"
+	StepTypeUnknown         StepType = "Unknown"
+)
+
+type Step struct {
+	PopulationStep1 *PopulationStep1 `queryParam:"inline" union:"member"`
+	PopulationStep2 *PopulationStep2 `queryParam:"inline" union:"member"`
+	UnknownRaw      json.RawMessage  `json:"-" union:"unknown"`
+
+	Type StepType
+}
+
+func CreateStepPopulationStep1(populationStep1 PopulationStep1) Step {
+	typ := StepTypePopulationStep1
+
+	return Step{
+		PopulationStep1: &populationStep1,
+		Type:            typ,
+	}
+}
+
+func CreateStepPopulationStep2(populationStep2 PopulationStep2) Step {
+	typ := StepTypePopulationStep2
+
+	return Step{
+		PopulationStep2: &populationStep2,
+		Type:            typ,
+	}
+}
+
+func CreateStepUnknown(raw json.RawMessage) Step {
+	return Step{
+		UnknownRaw: raw,
+		Type:       StepTypeUnknown,
+	}
+}
+
+func (u Step) GetUnknownRaw() json.RawMessage {
+	return u.UnknownRaw
+}
+
+func (u Step) IsUnknown() bool {
+	return u.Type == StepTypeUnknown
+}
+
+func (u *Step) UnmarshalJSON(data []byte) error {
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var populationStep1 PopulationStep1 = PopulationStep1{}
+	if err := utils.UnmarshalJSON(data, &populationStep1, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  StepTypePopulationStep1,
+			Value: &populationStep1,
+		})
+	}
+
+	var populationStep2 PopulationStep2 = PopulationStep2{}
+	if err := utils.UnmarshalJSON(data, &populationStep2, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  StepTypePopulationStep2,
+			Value: &populationStep2,
+		})
+	}
+
+	if len(candidates) == 0 {
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = StepTypeUnknown
+		return nil
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = StepTypeUnknown
+		return nil
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(StepType)
+	switch best.Type {
+	case StepTypePopulationStep1:
+		u.PopulationStep1 = best.Value.(*PopulationStep1)
+		return nil
+	case StepTypePopulationStep2:
+		u.PopulationStep2 = best.Value.(*PopulationStep2)
+		return nil
+	}
+
+	u.UnknownRaw = json.RawMessage(data)
+	u.Type = StepTypeUnknown
+	return nil
+}
+
+func (u Step) MarshalJSON() ([]byte, error) {
+	if u.PopulationStep1 != nil {
+		return utils.MarshalJSON(u.PopulationStep1, "", true)
+	}
+
+	if u.PopulationStep2 != nil {
+		return utils.MarshalJSON(u.PopulationStep2, "", true)
+	}
+
+	if u.UnknownRaw != nil {
+		return json.RawMessage(u.UnknownRaw), nil
+	}
+	return nil, errors.New("could not marshal union type Step: all fields are null")
 }
 
 type Population struct {
@@ -251,12 +478,12 @@ type Population struct {
 	// The userId of the owner (or raw owner name/email for legacy records). An owner set by email comes back here as its userId; compare against `ownerEmail` instead.
 	Owner string `json:"owner"`
 	// The email address of the owner, when the owner can be resolved to a known user. Matches an `owner` that was sent as an email address.
-	OwnerEmail  *string          `json:"ownerEmail,omitzero"`
-	Name        string           `json:"name"`
-	Description string           `json:"description"`
-	Datasource  string           `json:"datasource"`
-	UserIDTypes []string         `json:"userIdTypes"`
-	Steps       []PopulationStep `json:"steps"`
+	OwnerEmail  *string  `json:"ownerEmail,omitzero"`
+	Name        string   `json:"name"`
+	Description string   `json:"description"`
+	Datasource  string   `json:"datasource"`
+	UserIDTypes []string `json:"userIdTypes"`
+	Steps       []Step   `json:"steps"`
 }
 
 func (p Population) MarshalJSON() ([]byte, error) {
@@ -340,9 +567,9 @@ func (p *Population) GetUserIDTypes() []string {
 	return p.UserIDTypes
 }
 
-func (p *Population) GetSteps() []PopulationStep {
+func (p *Population) GetSteps() []Step {
 	if p == nil {
-		return []PopulationStep{}
+		return []Step{}
 	}
 	return p.Steps
 }

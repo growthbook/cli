@@ -369,6 +369,7 @@ const (
 	CustomFieldSectionFeature    CustomFieldSection = "feature"
 	CustomFieldSectionExperiment CustomFieldSection = "experiment"
 	CustomFieldSectionAttribute  CustomFieldSection = "attribute"
+	CustomFieldSectionPhase      CustomFieldSection = "phase"
 )
 
 func (e CustomFieldSection) ToPointer() *CustomFieldSection {
@@ -379,7 +380,7 @@ func (e CustomFieldSection) ToPointer() *CustomFieldSection {
 func (e *CustomFieldSection) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "feature", "experiment", "attribute":
+		case "feature", "experiment", "attribute", "phase":
 			return true
 		}
 	}

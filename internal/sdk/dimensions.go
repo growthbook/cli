@@ -1042,7 +1042,7 @@ func (s *Dimensions) GetSettings(ctx context.Context, request operations.GetData
 //
 // The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values.
 //
-// For now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update.
+// Turning an Exposure Dimension's pre-compute on also post-stratifies by it wherever it has values, and turning it off stops that everywhere. Results of running experiments change at their next update.
 //
 // Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field.
 func (s *Dimensions) UpdateSettings(ctx context.Context, request operations.PostDataSourceDimensionSettingsRequest, opts ...operations.Option) (*operations.PostDataSourceDimensionSettingsResponse, error) {

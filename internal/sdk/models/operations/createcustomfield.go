@@ -366,6 +366,7 @@ const (
 	CreateCustomFieldSectionFeature    CreateCustomFieldSection = "feature"
 	CreateCustomFieldSectionExperiment CreateCustomFieldSection = "experiment"
 	CreateCustomFieldSectionAttribute  CreateCustomFieldSection = "attribute"
+	CreateCustomFieldSectionPhase      CreateCustomFieldSection = "phase"
 )
 
 func (e CreateCustomFieldSection) ToPointer() *CreateCustomFieldSection {
@@ -382,6 +383,8 @@ func (e *CreateCustomFieldSection) UnmarshalJSON(data []byte) error {
 	case "experiment":
 		fallthrough
 	case "attribute":
+		fallthrough
+	case "phase":
 		*e = CreateCustomFieldSection(v)
 		return nil
 	default:
@@ -405,7 +408,7 @@ type CreateCustomFieldRequest struct {
 	Creatable *bool    `json:"creatable,omitzero"`
 	Required  bool     `json:"required"`
 	Projects  []string `json:"projects,omitzero"`
-	// What types of objects this custom field is applicable to (feature, experiment, attribute)
+	// What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required.
 	Sections []CreateCustomFieldSection `json:"sections"`
 }
 

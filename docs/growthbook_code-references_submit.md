@@ -21,7 +21,7 @@ growthbook code-references submit [flags]
 ```
       --body string        Request body as JSON (alternative to individual flags). Can also be provided via stdin.
   -b, --branch string      [required]
-      --delete-missing     Whether to delete code references that are no longer present in the submitted data
+      --delete-missing     Whether to delete code references that are no longer present in the submitted data. References for Feature Flags the API key can't manage are kept.
   -h, --help               help for submit
       --refs string        [required]
       --repo-name string   [required]

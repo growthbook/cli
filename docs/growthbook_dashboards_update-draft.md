@@ -20,6 +20,7 @@ growthbook dashboards update-draft [flags]
 
 ```
       --body string              Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -c, --comparison string        JSON object
   -g, --global-controls string   JSON object
   -h, --help                     help for update-draft
   -i, --id string                [required]

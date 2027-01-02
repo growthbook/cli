@@ -733,13 +733,14 @@ func (h *Health) GetMultipleExposures() *float64 {
 }
 
 type GetContextualBanditResultsResults struct {
-	Attributes    []string        `json:"attributes"`
-	SseTrajectory []SseTrajectory `json:"sseTrajectory"`
-	Overall       Overall         `json:"overall"`
-	Leaves        []Leaf          `json:"leaves"`
-	SnapshotID    string          `json:"snapshotId"`
-	DateCreated   string          `json:"dateCreated"`
-	Health        *Health         `json:"health"`
+	Attributes        []string        `json:"attributes"`
+	SseTrajectory     []SseTrajectory `json:"sseTrajectory"`
+	Overall           Overall         `json:"overall"`
+	Leaves            []Leaf          `json:"leaves"`
+	SnapshotID        string          `json:"snapshotId"`
+	DateCreated       string          `json:"dateCreated"`
+	Health            *Health         `json:"health"`
+	UnknownVariations []string        `json:"unknownVariations"`
 }
 
 func (g *GetContextualBanditResultsResults) GetAttributes() []string {
@@ -789,6 +790,13 @@ func (g *GetContextualBanditResultsResults) GetHealth() *Health {
 		return nil
 	}
 	return g.Health
+}
+
+func (g *GetContextualBanditResultsResults) GetUnknownVariations() []string {
+	if g == nil {
+		return []string{}
+	}
+	return g.UnknownVariations
 }
 
 type GetContextualBanditResultsStatus string

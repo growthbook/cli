@@ -10,24 +10,24 @@ import (
 	"github.com/growthbook/cli/v5/internal/sdk/sdkinternal/utils"
 )
 
-type UpdateDashboardDraftPredefined string
+type UpdateDashboardDraftGlobalControlsPredefined string
 
 const (
-	UpdateDashboardDraftPredefinedToday            UpdateDashboardDraftPredefined = "today"
-	UpdateDashboardDraftPredefinedYesterday        UpdateDashboardDraftPredefined = "yesterday"
-	UpdateDashboardDraftPredefinedLast7Days        UpdateDashboardDraftPredefined = "last7Days"
-	UpdateDashboardDraftPredefinedLast30Days       UpdateDashboardDraftPredefined = "last30Days"
-	UpdateDashboardDraftPredefinedLast90Days       UpdateDashboardDraftPredefined = "last90Days"
-	UpdateDashboardDraftPredefinedLast12Months     UpdateDashboardDraftPredefined = "last12Months"
-	UpdateDashboardDraftPredefinedLastCalendarYear UpdateDashboardDraftPredefined = "lastCalendarYear"
-	UpdateDashboardDraftPredefinedCustomLookback   UpdateDashboardDraftPredefined = "customLookback"
-	UpdateDashboardDraftPredefinedCustomDateRange  UpdateDashboardDraftPredefined = "customDateRange"
+	UpdateDashboardDraftGlobalControlsPredefinedToday            UpdateDashboardDraftGlobalControlsPredefined = "today"
+	UpdateDashboardDraftGlobalControlsPredefinedYesterday        UpdateDashboardDraftGlobalControlsPredefined = "yesterday"
+	UpdateDashboardDraftGlobalControlsPredefinedLast7Days        UpdateDashboardDraftGlobalControlsPredefined = "last7Days"
+	UpdateDashboardDraftGlobalControlsPredefinedLast30Days       UpdateDashboardDraftGlobalControlsPredefined = "last30Days"
+	UpdateDashboardDraftGlobalControlsPredefinedLast90Days       UpdateDashboardDraftGlobalControlsPredefined = "last90Days"
+	UpdateDashboardDraftGlobalControlsPredefinedLast12Months     UpdateDashboardDraftGlobalControlsPredefined = "last12Months"
+	UpdateDashboardDraftGlobalControlsPredefinedLastCalendarYear UpdateDashboardDraftGlobalControlsPredefined = "lastCalendarYear"
+	UpdateDashboardDraftGlobalControlsPredefinedCustomLookback   UpdateDashboardDraftGlobalControlsPredefined = "customLookback"
+	UpdateDashboardDraftGlobalControlsPredefinedCustomDateRange  UpdateDashboardDraftGlobalControlsPredefined = "customDateRange"
 )
 
-func (e UpdateDashboardDraftPredefined) ToPointer() *UpdateDashboardDraftPredefined {
+func (e UpdateDashboardDraftGlobalControlsPredefined) ToPointer() *UpdateDashboardDraftGlobalControlsPredefined {
 	return &e
 }
-func (e *UpdateDashboardDraftPredefined) UnmarshalJSON(data []byte) error {
+func (e *UpdateDashboardDraftGlobalControlsPredefined) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -50,26 +50,26 @@ func (e *UpdateDashboardDraftPredefined) UnmarshalJSON(data []byte) error {
 	case "customLookback":
 		fallthrough
 	case "customDateRange":
-		*e = UpdateDashboardDraftPredefined(v)
+		*e = UpdateDashboardDraftGlobalControlsPredefined(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for UpdateDashboardDraftPredefined: %v", v)
+		return fmt.Errorf("invalid value for UpdateDashboardDraftGlobalControlsPredefined: %v", v)
 	}
 }
 
-type UpdateDashboardDraftLookbackUnit string
+type UpdateDashboardDraftGlobalControlsLookbackUnit string
 
 const (
-	UpdateDashboardDraftLookbackUnitHour  UpdateDashboardDraftLookbackUnit = "hour"
-	UpdateDashboardDraftLookbackUnitDay   UpdateDashboardDraftLookbackUnit = "day"
-	UpdateDashboardDraftLookbackUnitWeek  UpdateDashboardDraftLookbackUnit = "week"
-	UpdateDashboardDraftLookbackUnitMonth UpdateDashboardDraftLookbackUnit = "month"
+	UpdateDashboardDraftGlobalControlsLookbackUnitHour  UpdateDashboardDraftGlobalControlsLookbackUnit = "hour"
+	UpdateDashboardDraftGlobalControlsLookbackUnitDay   UpdateDashboardDraftGlobalControlsLookbackUnit = "day"
+	UpdateDashboardDraftGlobalControlsLookbackUnitWeek  UpdateDashboardDraftGlobalControlsLookbackUnit = "week"
+	UpdateDashboardDraftGlobalControlsLookbackUnitMonth UpdateDashboardDraftGlobalControlsLookbackUnit = "month"
 )
 
-func (e UpdateDashboardDraftLookbackUnit) ToPointer() *UpdateDashboardDraftLookbackUnit {
+func (e UpdateDashboardDraftGlobalControlsLookbackUnit) ToPointer() *UpdateDashboardDraftGlobalControlsLookbackUnit {
 	return &e
 }
-func (e *UpdateDashboardDraftLookbackUnit) UnmarshalJSON(data []byte) error {
+func (e *UpdateDashboardDraftGlobalControlsLookbackUnit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -82,24 +82,24 @@ func (e *UpdateDashboardDraftLookbackUnit) UnmarshalJSON(data []byte) error {
 	case "week":
 		fallthrough
 	case "month":
-		*e = UpdateDashboardDraftLookbackUnit(v)
+		*e = UpdateDashboardDraftGlobalControlsLookbackUnit(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for UpdateDashboardDraftLookbackUnit: %v", v)
+		return fmt.Errorf("invalid value for UpdateDashboardDraftGlobalControlsLookbackUnit: %v", v)
 	}
 }
 
 type UpdateDashboardDraftDateRange struct {
-	Predefined    UpdateDashboardDraftPredefined                                      `json:"predefined"`
-	LookbackValue optionalnullable.OptionalNullable[float64]                          `json:"lookbackValue,omitzero"`
-	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardDraftLookbackUnit] `json:"lookbackUnit,omitzero"`
-	StartDate     optionalnullable.OptionalNullable[string]                           `json:"startDate,omitzero"`
-	EndDate       optionalnullable.OptionalNullable[string]                           `json:"endDate,omitzero"`
+	Predefined    UpdateDashboardDraftGlobalControlsPredefined                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                                        `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardDraftGlobalControlsLookbackUnit] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                                         `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                                         `json:"endDate,omitzero"`
 }
 
-func (u *UpdateDashboardDraftDateRange) GetPredefined() UpdateDashboardDraftPredefined {
+func (u *UpdateDashboardDraftDateRange) GetPredefined() UpdateDashboardDraftGlobalControlsPredefined {
 	if u == nil {
-		return UpdateDashboardDraftPredefined("")
+		return UpdateDashboardDraftGlobalControlsPredefined("")
 	}
 	return u.Predefined
 }
@@ -111,7 +111,7 @@ func (u *UpdateDashboardDraftDateRange) GetLookbackValue() optionalnullable.Opti
 	return u.LookbackValue
 }
 
-func (u *UpdateDashboardDraftDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardDraftLookbackUnit] {
+func (u *UpdateDashboardDraftDateRange) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardDraftGlobalControlsLookbackUnit] {
 	if u == nil {
 		return nil
 	}
@@ -216,9 +216,205 @@ func (u *UpdateDashboardDraftGlobalControls) GetExperimentSearchString() *string
 	return u.ExperimentSearchString
 }
 
+type UpdateDashboardDraftMode string
+
+const (
+	UpdateDashboardDraftModePreviousPeriod               UpdateDashboardDraftMode = "previousPeriod"
+	UpdateDashboardDraftModePreviousPeriodMatchDayOfWeek UpdateDashboardDraftMode = "previousPeriodMatchDayOfWeek"
+	UpdateDashboardDraftModePreviousYear                 UpdateDashboardDraftMode = "previousYear"
+	UpdateDashboardDraftModePreviousYearMatchDayOfWeek   UpdateDashboardDraftMode = "previousYearMatchDayOfWeek"
+	UpdateDashboardDraftModeCustom                       UpdateDashboardDraftMode = "custom"
+)
+
+func (e UpdateDashboardDraftMode) ToPointer() *UpdateDashboardDraftMode {
+	return &e
+}
+func (e *UpdateDashboardDraftMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "previousPeriod":
+		fallthrough
+	case "previousPeriodMatchDayOfWeek":
+		fallthrough
+	case "previousYear":
+		fallthrough
+	case "previousYearMatchDayOfWeek":
+		fallthrough
+	case "custom":
+		*e = UpdateDashboardDraftMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardDraftMode: %v", v)
+	}
+}
+
+type UpdateDashboardDraftPreviousTimeFramePredefined string
+
+const (
+	UpdateDashboardDraftPreviousTimeFramePredefinedToday            UpdateDashboardDraftPreviousTimeFramePredefined = "today"
+	UpdateDashboardDraftPreviousTimeFramePredefinedYesterday        UpdateDashboardDraftPreviousTimeFramePredefined = "yesterday"
+	UpdateDashboardDraftPreviousTimeFramePredefinedLast7Days        UpdateDashboardDraftPreviousTimeFramePredefined = "last7Days"
+	UpdateDashboardDraftPreviousTimeFramePredefinedLast30Days       UpdateDashboardDraftPreviousTimeFramePredefined = "last30Days"
+	UpdateDashboardDraftPreviousTimeFramePredefinedLast90Days       UpdateDashboardDraftPreviousTimeFramePredefined = "last90Days"
+	UpdateDashboardDraftPreviousTimeFramePredefinedLast12Months     UpdateDashboardDraftPreviousTimeFramePredefined = "last12Months"
+	UpdateDashboardDraftPreviousTimeFramePredefinedLastCalendarYear UpdateDashboardDraftPreviousTimeFramePredefined = "lastCalendarYear"
+	UpdateDashboardDraftPreviousTimeFramePredefinedCustomLookback   UpdateDashboardDraftPreviousTimeFramePredefined = "customLookback"
+	UpdateDashboardDraftPreviousTimeFramePredefinedCustomDateRange  UpdateDashboardDraftPreviousTimeFramePredefined = "customDateRange"
+)
+
+func (e UpdateDashboardDraftPreviousTimeFramePredefined) ToPointer() *UpdateDashboardDraftPreviousTimeFramePredefined {
+	return &e
+}
+func (e *UpdateDashboardDraftPreviousTimeFramePredefined) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "today":
+		fallthrough
+	case "yesterday":
+		fallthrough
+	case "last7Days":
+		fallthrough
+	case "last30Days":
+		fallthrough
+	case "last90Days":
+		fallthrough
+	case "last12Months":
+		fallthrough
+	case "lastCalendarYear":
+		fallthrough
+	case "customLookback":
+		fallthrough
+	case "customDateRange":
+		*e = UpdateDashboardDraftPreviousTimeFramePredefined(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardDraftPreviousTimeFramePredefined: %v", v)
+	}
+}
+
+type UpdateDashboardDraftPreviousTimeFrameLookbackUnit string
+
+const (
+	UpdateDashboardDraftPreviousTimeFrameLookbackUnitHour  UpdateDashboardDraftPreviousTimeFrameLookbackUnit = "hour"
+	UpdateDashboardDraftPreviousTimeFrameLookbackUnitDay   UpdateDashboardDraftPreviousTimeFrameLookbackUnit = "day"
+	UpdateDashboardDraftPreviousTimeFrameLookbackUnitWeek  UpdateDashboardDraftPreviousTimeFrameLookbackUnit = "week"
+	UpdateDashboardDraftPreviousTimeFrameLookbackUnitMonth UpdateDashboardDraftPreviousTimeFrameLookbackUnit = "month"
+)
+
+func (e UpdateDashboardDraftPreviousTimeFrameLookbackUnit) ToPointer() *UpdateDashboardDraftPreviousTimeFrameLookbackUnit {
+	return &e
+}
+func (e *UpdateDashboardDraftPreviousTimeFrameLookbackUnit) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "hour":
+		fallthrough
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		*e = UpdateDashboardDraftPreviousTimeFrameLookbackUnit(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateDashboardDraftPreviousTimeFrameLookbackUnit: %v", v)
+	}
+}
+
+type UpdateDashboardDraftPreviousTimeFrame struct {
+	Predefined    UpdateDashboardDraftPreviousTimeFramePredefined                                      `json:"predefined"`
+	LookbackValue optionalnullable.OptionalNullable[float64]                                           `json:"lookbackValue,omitzero"`
+	LookbackUnit  optionalnullable.OptionalNullable[UpdateDashboardDraftPreviousTimeFrameLookbackUnit] `json:"lookbackUnit,omitzero"`
+	StartDate     optionalnullable.OptionalNullable[string]                                            `json:"startDate,omitzero"`
+	EndDate       optionalnullable.OptionalNullable[string]                                            `json:"endDate,omitzero"`
+}
+
+func (u *UpdateDashboardDraftPreviousTimeFrame) GetPredefined() UpdateDashboardDraftPreviousTimeFramePredefined {
+	if u == nil {
+		return UpdateDashboardDraftPreviousTimeFramePredefined("")
+	}
+	return u.Predefined
+}
+
+func (u *UpdateDashboardDraftPreviousTimeFrame) GetLookbackValue() optionalnullable.OptionalNullable[float64] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackValue
+}
+
+func (u *UpdateDashboardDraftPreviousTimeFrame) GetLookbackUnit() optionalnullable.OptionalNullable[UpdateDashboardDraftPreviousTimeFrameLookbackUnit] {
+	if u == nil {
+		return nil
+	}
+	return u.LookbackUnit
+}
+
+func (u *UpdateDashboardDraftPreviousTimeFrame) GetStartDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.StartDate
+}
+
+func (u *UpdateDashboardDraftPreviousTimeFrame) GetEndDate() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.EndDate
+}
+
+type UpdateDashboardDraftComparison struct {
+	Enabled           bool                                   `json:"enabled"`
+	Mode              *UpdateDashboardDraftMode              `json:"mode,omitzero"`
+	PreviousTimeFrame *UpdateDashboardDraftPreviousTimeFrame `json:"previousTimeFrame,omitzero"`
+}
+
+func (u UpdateDashboardDraftComparison) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateDashboardDraftComparison) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateDashboardDraftComparison) GetEnabled() bool {
+	if u == nil {
+		return false
+	}
+	return u.Enabled
+}
+
+func (u *UpdateDashboardDraftComparison) GetMode() *UpdateDashboardDraftMode {
+	if u == nil {
+		return nil
+	}
+	return u.Mode
+}
+
+func (u *UpdateDashboardDraftComparison) GetPreviousTimeFrame() *UpdateDashboardDraftPreviousTimeFrame {
+	if u == nil {
+		return nil
+	}
+	return u.PreviousTimeFrame
+}
+
 type UpdateDashboardDraftRequestBody struct {
 	Title          *string                             `json:"title,omitzero"`
 	GlobalControls *UpdateDashboardDraftGlobalControls `json:"globalControls,omitzero"`
+	Comparison     *UpdateDashboardDraftComparison     `json:"comparison,omitzero"`
 }
 
 func (u UpdateDashboardDraftRequestBody) MarshalJSON() ([]byte, error) {
@@ -244,6 +440,13 @@ func (u *UpdateDashboardDraftRequestBody) GetGlobalControls() *UpdateDashboardDr
 		return nil
 	}
 	return u.GlobalControls
+}
+
+func (u *UpdateDashboardDraftRequestBody) GetComparison() *UpdateDashboardDraftComparison {
+	if u == nil {
+		return nil
+	}
+	return u.Comparison
 }
 
 type UpdateDashboardDraftRequest struct {

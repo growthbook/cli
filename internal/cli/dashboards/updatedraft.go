@@ -18,6 +18,7 @@ var updateDraftCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", Shorthand: "i", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
 	{FlagName: "title", Shorthand: "t", FieldPath: "Body.Title", Kind: flagutil.FlagKindString, Optional: true, Description: "string value"},
 	{FlagName: "global-controls", Shorthand: "g", FieldPath: "Body.GlobalControls", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"globalControls,omitempty"`, Description: "JSON object"},
+	{FlagName: "comparison", Shorthand: "c", FieldPath: "Body.Comparison", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"comparison,omitempty"`, Description: "JSON object"},
 }
 
 // initUpdateDraftCmd initializes the update-draft command.

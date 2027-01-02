@@ -363,15 +363,17 @@ type Holdout struct {
 	ExperimentID string `json:"experimentId"`
 	// When true, this Holdout is not selected automatically when creating Feature Flags or experiments in Projects assigned to the Holdout.
 	SkipAsDefaultHoldout bool `json:"skipAsDefaultHoldout"`
-	// Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). An equally sized comparison group is sampled from the remaining traffic for measurement, so 2× this value enters the holdout experiment in total. Must be greater than 0 and at most 0.5.
+	// Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). Must be greater than 0 and at most 0.5.
 	HoldoutSize float64 `json:"holdoutSize"`
+	// Proportion of traffic sampled from outside the holdout group to compare against it (e.g. 0.05 for 5%). Together with `holdoutSize`, at most 1.
+	MeasurementSize float64 `json:"measurementSize"`
 	// Attribute used to assign users to the Holdout.
 	HashAttribute string `json:"hashAttribute"`
 	// Seed for the hash function. Defaults to the tracking key.
 	Seed string `json:"seed"`
 	// Hash algorithm version for bucketing.
 	HashVersion float64 `json:"hashVersion"`
-	// Proportion of traffic included in the Holdout experiment: the holdout group plus the equally sized comparison group, so 2× `holdoutSize`.
+	// Proportion of traffic included in the Holdout experiment: `holdoutSize` plus `measurementSize`.
 	Coverage float64 `json:"coverage"`
 	// Per-variation weights, in the same order as `variations`. The first variation is the holdout group.
 	TrafficSplit []HoldoutTrafficSplit `json:"trafficSplit"`
@@ -518,6 +520,13 @@ func (h *Holdout) GetHoldoutSize() float64 {
 		return 0.0
 	}
 	return h.HoldoutSize
+}
+
+func (h *Holdout) GetMeasurementSize() float64 {
+	if h == nil {
+		return 0.0
+	}
+	return h.MeasurementSize
 }
 
 func (h *Holdout) GetHashAttribute() string {
